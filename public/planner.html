@@ -124,7 +124,7 @@ select.sel{border:0;border-bottom:1px solid var(--line-2);background:transparent
 
 .ifs{display:grid;gap:10px}
 .if{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);padding:14px 16px}
-.if .gain{font-family:var(--display);font-size:1.9rem;line-height:1;color:var(--gold);min-width:2.6ch;text-align:center}
+.if .gain{font-family:var(--display);font-size:1.9rem;line-height:1;color:var(--gold);min-width:3.4ch;text-align:center}
 .if .gain small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
 .if p{font-size:.95rem}
 .if p span{display:block;font-size:.84rem;color:var(--muted)}
@@ -144,6 +144,32 @@ select.sel{border:0;border-bottom:1px solid var(--line-2);background:transparent
 .assume b{font-family:var(--display);font-weight:500;font-size:1.5rem;color:var(--navy)}
 .fine{font-size:.78rem;color:var(--muted);display:grid;gap:8px;max-width:66em}
 
+/* spend history */
+.spend{background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:16px;box-shadow:0 12px 32px rgba(70,45,30,.05)}
+.spend .big{font-family:var(--display);font-weight:500;font-size:2.6rem;line-height:1;color:var(--navy)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:92px}
+.bars i{display:block;background:var(--gold);min-height:2px}
+.barlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center}
+.facts3{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:.95rem}
+.facts3 li{padding-left:16px;position:relative}
+.facts3 li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--gold)}
+.connect{background:var(--navy);color:var(--on-navy);padding:24px;display:grid;gap:12px}
+.connect h3{color:var(--on-navy)}
+.connect p{opacity:.85;max-width:36em}
+.found{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;border-radius:0}
+.found .box{width:22px;height:22px;border:1px solid var(--line-2);display:grid;place-items:center;font-size:.9rem;color:var(--on-navy)}
+.found[aria-pressed="true"] .box{background:var(--navy);border-color:var(--navy)}
+.found .nm{font-weight:600}
+.found .when{font-size:.84rem;color:var(--muted)}
+.found .px{font-family:var(--mono);font-size:.9rem;text-align:right}
+/* chat */
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--gold);color:var(--navy);border:0;padding:14px 18px;font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px rgba(70,45,30,.25)}
+.msgs{display:grid;gap:10px;align-content:start;min-height:160px;max-height:46vh;overflow:auto}
+.msg{padding:11px 14px;max-width:88%;font-size:.97rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{background:var(--navy);color:var(--on-navy);justify-self:end}
+.msg.assistant{background:var(--bg-2);justify-self:start}
+.ask{display:flex;gap:8px;align-items:center}
+.ask input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line-2);background:transparent;padding:10px 0;border-radius:0}
 /* sheet */
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(21,36,48,.55);display:grid;place-items:end center}
 .sheet{background:var(--card);width:min(540px,100%);padding:26px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:grid;gap:18px;max-height:92%;overflow:auto}
@@ -164,6 +190,7 @@ select.sel{border:0;border-bottom:1px solid var(--line-2);background:transparent
   .budget .eyebrow{display:none}
   .budget .amt{font-size:1.7rem}
   .assume{grid-template-columns:1fr 1fr}
+  .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:480px){
   .bar .state{display:none}
@@ -209,6 +236,8 @@ select.sel{border:0;border-bottom:1px solid var(--line-2);background:transparent
   </aside>
 
   <div class="main">
+    <section class="sec" id="spendSec"></section>
+
     <section class="sec">
       <header><h2>Big goals</h2><button class="btn sm ghost" id="addGoal">Add a goal</button>
         <p>The procedures worth saving for. Each one shows its full cost, how far along you are, and the month the money will be there.</p></header>
@@ -239,13 +268,15 @@ select.sel{border:0;border-bottom:1px solid var(--line-2);background:transparent
         <div><span class="lbl">Interest, next 12 months</span><b class="num" id="interest">$0</b></div>
       </div>
       <div class="fine">
-        <p>Design preview. Nothing here opens an account or moves money, and your plan is kept only in this browser.</p>
+        <p>Design preview. Nothing here opens an account or moves money, and your plan is kept only in this browser. Connecting accounts is a demonstration with sample transactions: no bank is contacted. The live product would use a read-only bank-data provider.</p>
         <p>Face Fund is a financial technology company, not a bank. Savings would sit in your own account at a partner bank, Member FDIC. The savings rate is a placeholder you can change; it is not an offer, and real rates vary.</p>
         <p>Prices are typical estimates and surgical figures are all-in estimates. Your provider's quote is the real number: type it in. Not medical or financial advice.</p>
       </div>
     </section>
   </div>
 </main>
+
+<button class="fab" id="askBtn">Ask about my plan</button>
 
 <div class="scrim" id="scrim" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
 
@@ -269,10 +300,18 @@ const BIG = [
 ];
 const FREQ = {52:"a week", 26:"every two weeks", 24:"twice a month", 12:"a month"};
 const EVERY = {0:"Just once", 1:"Every month", 2:"Every 2 months", 3:"Every 3 months", 4:"Every 4 months", 5:"Every 5 months", 6:"Every 6 months", 12:"Every year"};
+// Sample transactions for the connect demo. Invented merchants; months counted back from today.
+const SPEND = [
+  {id:"b", merchant:"Atelier Skin", what:"Botox or Dysport", k:"botox", count:3, each:650, every:4, last:3, on:true, tag:"Med spa"},
+  {id:"l", merchant:"Atelier Skin", what:"Lip filler", k:"lip", count:1, each:975, every:12, last:7, on:true, tag:"Med spa"},
+  {id:"h", merchant:"The Quiet Room", what:"HydraFacial", k:"hydra", count:9, each:295, every:1, last:1, on:true, tag:"Facials"},
+  {id:"m", merchant:"L. Marin MD PLLC", what:"Doctor's office visit", k:null, count:1, each:450, every:0, last:5, on:false, tag:"Not sure", ask:"We can't tell if this was cosmetic. Include it only if it was."},
+  {id:"g", merchant:"Glossbar Salon", what:"Hair colour", k:"custom", count:6, each:185, every:2, last:1, on:false, tag:"Hair", ask:"Not part of a face plan unless you want it there."}
+];
 const KEY = "facefund-planner-v2";
 const D = new Date(), NOW = D.getFullYear()*12 + D.getMonth();
 const price = (list,k,c) => Math.round(list.find(x=>x.k===k).p*MULT[c]/5)*5;
-const example = () => ({city:"ny", freq:26, per:220, bal:1200, apy:4, edited:false, seq:10,
+const example = () => ({city:"ny", freq:26, per:220, bal:1200, apy:4, edited:false, seq:10, spend:null,
   routine:[
     {id:1, k:"botox", nm:"Botox or Dysport", price:price(ROUTINE,"botox","ny"), am:NOW+2, every:4, custom:false},
     {id:2, k:"lip", nm:"Lip filler", price:price(ROUTINE,"lip","ny"), am:NOW+5, every:12, custom:false}],
@@ -319,12 +358,18 @@ function plan(st){
 }
 // what-ifs: change one thing, see how many months sooner the first unfunded goal lands
 function whatIfs(st, base){
-  const gi = base.ready.findIndex(r => r === null || r > 0); if (gi < 0 || base.short) return [];
+  if (base.short){   // the routine itself costs more than she sets aside: show what each trim frees per payday
+    const res = [], trim = (label, fn) => { const c = JSON.parse(JSON.stringify(st)); fn(c); const sv = base.routinePer - plan(c).routinePer; if (sv >= 1) res.push({label, sub:"Your routine would take " + fmt(base.routinePer - sv) + " " + FREQ[st.freq], save:sv, gain:null, fn}); };
+    st.routine.forEach(it => { if (it.every >= 1 && it.every < 6) trim(`Stretch ${it.nm} to every ${it.every+1} months`, c => { c.routine.find(x => x.id === it.id).every = it.every+1; }); });
+    st.routine.forEach(it => trim(`Pause ${it.nm} for now`, c => { c.routine = c.routine.filter(x => x.id !== it.id); }));
+    return res.slice(0, 5);   // stretches before pauses
+  }
+  const gi = base.ready.findIndex(r => r === null || r > 0); if (gi < 0) return [];
   const cur = base.ready[gi], step = st.freq === 12 ? 50 : 25, out = [];
   const tryIt = (label, sub, fn) => { const c = JSON.parse(JSON.stringify(st)); fn(c); const r = plan(c).ready[gi]; if (r === null) return; const gain = (cur === null ? 481 : cur) - r; if (gain >= 1) out.push({label, sub, gain: cur === null ? null : gain, fn}); };
   tryIt(`Set aside ${fmt(step)} more ${FREQ[st.freq]}`, `${fmt(step*st.freq)} more a year`, c => { c.per += step; });
   tryIt("Put a $1,000 bonus or tax refund toward it", "One time", c => { c.bal += 1000; });
-  st.routine.forEach(it => { if (it.every >= 3 && it.every < 6) tryIt(`Stretch ${it.nm} to every ${it.every+1} months`, `Frees about ${fmt(it.price*12/it.every - it.price*12/(it.every+1))} a year`, c => { c.routine.find(x => x.id === it.id).every = it.every+1; }); });
+  st.routine.forEach(it => { if (it.every >= 1 && it.every < 6) tryIt(`Stretch ${it.nm} to every ${it.every+1} months`, `Frees about ${fmt(it.price*12/it.every - it.price*12/(it.every+1))} a year`, c => { c.routine.find(x => x.id === it.id).every = it.every+1; }); });
   st.routine.forEach(it => tryIt(`Pause ${it.nm} until it's funded`, `Frees about ${fmt(it.every ? it.price*12/it.every : it.price)} a year`, c => { c.routine = c.routine.filter(x => x.id !== it.id); }));
   return out.slice(0, 5);   // gentlest first: add, one-time money, stretch, then pause
 }
@@ -380,6 +425,8 @@ function render(){
   $("startOwn").textContent = S.edited ? "Start over" : "Start my plan";
   $("interest").textContent = "+" + fmt(P.int);
 
+  renderSpend();
+
   // goals
   $("goals").innerHTML = hasG ? S.goals.map((g,k) => {
     const c = P.costs[k], r = P.ready[k], t = P.targets[k], pct = c ? Math.min(100, P.have[k]/c*100) : 0;
@@ -404,8 +451,9 @@ function render(){
   // what-ifs
   $("ifSec").hidden = !IFS.length;
   if (IFS.length){ const k = P.ready.findIndex(r => r === null || r > 0);
-    $("ifNote").textContent = `Ways to bring ${S.goals[k].nm} closer. Tap one to try it on your plan.`;
-    $("ifs").innerHTML = IFS.map((w,i) => `<div class="if"><div class="gain num">${w.gain === null ? "✓" : w.gain}<small>${w.gain === null ? "in reach" : w.gain === 1 ? "month sooner" : "months sooner"}</small></div><p>${esc(w.label)}<span>${esc(w.sub)}</span></p><button class="btn sm ghost" data-if="${i}">Try it</button></div>`).join(""); }
+    document.querySelector("#ifSec h2").textContent = P.short ? "Make it fit" : "Get there sooner";
+    $("ifNote").textContent = P.short ? `Your routine costs ${fmt(P.routinePer - S.per)} more ${FREQ[S.freq]} than you set aside. Each of these brings it down. Tap one to try it.` : `Ways to bring ${S.goals[k].nm} closer. Tap one to try it on your plan.`;
+    $("ifs").innerHTML = IFS.map((w,i) => `<div class="if"><div class="gain num">${w.save ? fmt(w.save) : w.gain === null ? "✓" : w.gain}<small>${w.save ? "less a payday" : w.gain === null ? "in reach" : w.gain === 1 ? "month sooner" : "months sooner"}</small></div><p>${esc(w.label)}<span>${esc(w.sub)}</span></p><button class="btn sm ghost" data-if="${i}">Try it</button></div>`).join(""); }
 
   // timeline
   const ev = P.occ.map(o => ({m:o.m, t:o.nm, a:fmt(o.cost), cls:o.ok ? "" : "slip", note:o.ok ? "" : "not covered"}));
@@ -525,6 +573,124 @@ $("routine").addEventListener("click", e => { const b = e.target.closest("[data-
 $("goals").addEventListener("click", e => { const n = e.target.closest("[data-newgoal]"); if (n) return newGoal(n.dataset.newgoal);
   const b = e.target.closest("[data-goal]"); if (!b) return; mode = "goal"; draft = Object.assign({}, S.goals.find(x => String(x.id) === b.dataset.goal)); goalSheet(); });
 $("startOwn").onclick = () => { mode = "setup"; stepN = 0; setup = {r:new Set(), g:null, w:24, city:S.city, per:150, freq:S.freq, bal:0}; setupSheet(); };
+
+// ---------- connect accounts (demo with sample data) ----------
+const picked = () => SPEND.filter(g => (S.spend && S.spend.on ? S.spend.on : SPEND.filter(x => x.on).map(x => x.id)).includes(g.id));
+function spendStats(groups){
+  const monthly = Array(12).fill(0); let total = 0, visits = 0;
+  groups.forEach(g => { for (let i = 0; i < g.count; i++){ const ago = g.last + i*(g.every || 0); if (ago <= 11){ monthly[11-ago] += g.each; total += g.each; visits++; } } });
+  return {monthly, total, visits};
+}
+function renderSpend(){
+  if (!S.spend){ $("spendSec").innerHTML = `<div class="connect"><p class="eyebrow" style="color:var(--gold)">Start from what you already spend</p><h3>See your last 12 months of beauty spend.</h3>
+    <p>Connect a card and the planner finds your treatments, what each one cost and how often you go, then builds your routine from it. Read-only. It can never move money.</p>
+    <div class="acts"><button class="btn gold" id="connectBtn">Connect my accounts</button></div><p class="small" style="color:inherit;opacity:.7">Demo: uses sample transactions.</p></div>`; return; }
+  const gs = picked(), st = spendStats(gs), max = Math.max(1, ...st.monthly), top = [...gs].sort((a,b) => b.each*b.count - a.each*a.count)[0];
+  const lab = Array.from({length:12}, (_,i) => mon(i-11).slice(0,1));
+  $("spendSec").innerHTML = `<header><h2>What you already spend</h2><span class="chip none">Sample data</span></header>
+    <div class="spend"><div><p class="big num">${fmt(st.total)}</p><p class="small num">${st.visits} visits in the last 12 months · ${fmt(st.total/12)} a month on average</p></div>
+      <div><div class="bars" role="img" aria-label="Spend by month, last 12 months">${st.monthly.map(v => `<i style="height:${v/max*100}%" title="${fmt(v)}"></i>`).join("")}</div><div class="barlab">${lab.map(l => `<span>${l}</span>`).join("")}</div></div>
+      <ul class="facts3">${top ? `<li>${esc(top.what)} at ${esc(top.merchant)} is your biggest line: <b class="num">${fmt(top.each*top.count)}</b> across ${top.count} ${top.count > 1 ? "visits" : "visit"}.</li>` : ""}
+        <li>Your routine below is built from these, so the number above reflects what you really pay.</li>
+        ${IFS.length ? `<li>Quickest lever: ${esc(IFS[0].label.charAt(0).toLowerCase() + IFS[0].label.slice(1))}, which ${IFS[0].save ? "frees " + fmt(IFS[0].save) + " a payday" : "brings " + esc(S.goals[0].nm) + (IFS[0].gain ? " " + IFS[0].gain + (IFS[0].gain > 1 ? " months" : " month") + " closer" : " within reach")}.</li>` : ""}</ul>
+      <div class="acts"><button class="btn sm ghost" id="reviewBtn">Review what we found</button><button class="link" id="disconnectBtn">Disconnect</button></div></div>`;
+}
+let conn = null;
+function connectSheet(){
+  if (conn.step === 0) return openSheet(`<h2>Connect an account</h2><p class="small">In the live product this opens a secure bank connection. Here, pick a sample account to see how it works. Nothing real is connected.</p>
+    <div class="picks"><button class="pick" data-bank="Northlight Rewards Card">Northlight Rewards Card<small>sample</small></button><button class="pick" data-bank="Harbor Checking">Harbor Checking<small>sample</small></button></div>
+    <div class="acts"><button class="link" data-close>Cancel</button></div>`);
+  const gs = SPEND.filter(g => conn.on.has(g.id)), st = spendStats(gs);
+  openSheet(`<h2>Here's what we found</h2><p class="small">${esc(conn.bank)} · last 12 months · sample data. Tick what belongs in your plan. We ask about anything we can't place.</p>
+    <div>${SPEND.map(g => `<button class="found" data-found="${g.id}" aria-pressed="${conn.on.has(g.id)}"><span class="box">${conn.on.has(g.id) ? "✓" : ""}</span>
+      <span><span class="nm">${esc(g.what)}</span> <span class="chip ${g.ask ? "late" : "none"}">${esc(g.tag)}</span><br><span class="when">${esc(g.merchant)} · ${g.count} ${g.count > 1 ? "visits" : "visit"}${g.every ? " · about " + EVERY[g.every].toLowerCase() : ""}${g.ask ? "<br>" + esc(g.ask) : ""}</span></span>
+      <span class="px num">${fmt(g.each*g.count)}</span></button>`).join("")}</div>
+    <div class="total"><span class="lbl">In your plan</span><b class="num">${fmt(st.total)}</b></div>
+    <p class="small">This replaces the routine on your plan. Your big goals stay as they are.</p>
+    <div class="acts"><button class="btn gold" data-build>Build my routine from this</button><button class="link" data-close>Cancel</button></div>`);
+}
+function buildFromSpend(){
+  let id = S.seq;
+  S.routine = SPEND.filter(g => conn.on.has(g.id) && g.every).map(g => { let rel = g.every - g.last; while (rel < 0) rel += g.every;
+    return {id:++id, k:g.k || "custom", nm:g.what, price:g.each, am:NOW + rel, every:g.every, custom:true}; });
+  S.seq = id; S.spend = {bank:conn.bank, on:[...conn.on]}; closeSheet(); commit();
+}
+$("spendSec").addEventListener("click", e => {
+  if (e.target.id === "connectBtn"){ mode = "connect"; conn = {step:0, bank:"", on:new Set(SPEND.filter(g => g.on).map(g => g.id))}; connectSheet(); }
+  if (e.target.id === "reviewBtn"){ mode = "connect"; conn = {step:1, bank:S.spend.bank, on:new Set(S.spend.on)}; connectSheet(); }
+  if (e.target.id === "disconnectBtn"){ S.spend = null; commit(); }
+});
+
+// ---------- chat ----------
+let CHAT = [], sampler = null, undo = null, busy = false;
+(async () => { try { sampler = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch(e) { sampler = null; } })();
+const QUICK = ["What's the fastest way to my goal?", "Can I add a treatment and still hit my date?", "What if I waited one more year?"];
+const brief = () => ({ today: monYr(0), set_aside: S.per, how_often: FREQ[S.freq], already_saved: Math.round(S.bal),
+  number_needed: P.needPer, routine_share: P.routinePer, routine_covered: !P.short,
+  routine: S.routine.map(it => ({name: it.nm, price: it.price, every_months: it.every, next: monYr(Math.max(0, nextOf(it))), per_year: Math.round(it.every ? it.price*12/it.every : it.price)})),
+  goals: S.goals.map((g,k) => ({name: g.nm, full_cost: P.costs[k], saved_toward_it: Math.round(P.have[k]), money_is_there: P.ready[k] === null ? "not reachable at this amount" : monYr(P.ready[k]), wanted_by: P.targets[k] === null ? "no date" : monYr(P.targets[k])})),
+  suggested_changes: IFS.map(w => w.save ? ({change: w.label, frees_per_payday: w.save}) : ({change: w.label, months_sooner: w.gain})),
+  last_12_months_spend: S.spend ? {sample_data: true, total: spendStats(picked()).total, lines: picked().map(g => ({what: g.what, where: g.merchant, visits: g.count, each: g.each}))} : "accounts not connected" });
+const RULES = `You are the Face Fund concierge inside a savings planner for cosmetic treatments. The user is looking at her own plan.
+Answer only from the CURRENT PLAN data. Never invent a price, date or policy. Money and scheduling only: for anything medical (is a treatment right for me, risks, recovery) say that is a question for her provider. You are not giving financial advice; you are doing the arithmetic on her plan.
+Write 2 to 4 short sentences in plain, warm language, with the actual dollar amounts and months. No lists, no markdown, no emoji.
+If she asks you to change something, or says yes to a change you suggested, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical "what if": answer from the numbers, and offer to make the change.`;
+const find = (list, name) => list.find(x => x.nm.toLowerCase().includes(String(name || "").toLowerCase().split(" ")[0]));
+const changed = () => { commit(); return {done: true, plan_now: brief()}; };
+const keep = () => { if (!undo) undo = JSON.stringify(S); };
+const TOOLS = [
+  {name:"set_amount", description:"Change how much she sets aside each pay period.", inputSchema:{type:"object", properties:{amount:{type:"number"}}, required:["amount"]},
+   execute: i => { const a = Math.round(Number(i.amount)); if (!(a >= 0 && a < 100000)) throw new Error("amount out of range"); keep(); S.per = a; return changed(); }},
+  {name:"set_goal_date", description:"Move the date she wants a big goal by. months_from_now is counted from today; use null for no date.", inputSchema:{type:"object", properties:{goal:{type:"string"}, months_from_now:{type:["number","null"]}}, required:["goal","months_from_now"]},
+   execute: i => { const g = find(S.goals, i.goal); if (!g) throw new Error("no such goal"); keep(); g.am = i.months_from_now === null ? null : NOW + Math.max(0, Math.min(240, Math.round(Number(i.months_from_now)))); return changed(); }},
+  {name:"change_treatment", description:"Change how often a routine treatment happens (every_months 1 to 12), or remove it from the routine with every_months 0.", inputSchema:{type:"object", properties:{treatment:{type:"string"}, every_months:{type:"number"}}, required:["treatment","every_months"]},
+   execute: i => { const t = find(S.routine, i.treatment); if (!t) throw new Error("no such treatment"); const e = Math.round(Number(i.every_months)); if (!(e >= 0 && e <= 12)) throw new Error("every_months out of range"); keep(); if (e === 0) S.routine = S.routine.filter(x => x !== t); else t.every = e; return changed(); }},
+  {name:"add_savings", description:"Add a one-time amount to what she has already saved, such as a bonus or tax refund.", inputSchema:{type:"object", properties:{amount:{type:"number"}}, required:["amount"]},
+   execute: i => { const a = Math.round(Number(i.amount)); if (!(a > 0 && a < 1000000)) throw new Error("amount out of range"); keep(); S.bal += a; return changed(); }}
+];
+function localAnswer(){
+  const g = S.goals[0], k = 0;
+  let t = `The concierge isn't connected in this preview, so here is the short version from your plan. Your number is ${fmt(P.needPer)} ${FREQ[S.freq]}, of which ${fmt(P.routinePer)} keeps up your routine.`;
+  if (g) t += ` ${g.nm} is ${P.ready[k] === null ? "out of reach at what you set aside now" : "funded in " + monYr(P.ready[k])}.`;
+  if (IFS[0]) t += ` Your quickest lever: ${IFS[0].label.toLowerCase()}${IFS[0].save ? ", which frees " + fmt(IFS[0].save) + " a payday" : IFS[0].gain ? ", " + IFS[0].gain + (IFS[0].gain > 1 ? " months" : " month") + " sooner" : ""}.`;
+  return t;
+}
+function chatSheet(){
+  openSheet(`<h2>Ask about your plan</h2><div class="msgs" id="msgs"></div>
+    <div class="picks" id="quickQ">${QUICK.map((q,i) => `<button class="pick" data-q="${i}">${esc(q)}</button>`).join("")}</div>
+    <div class="ask"><input id="chatIn" maxlength="300" placeholder="Ask about money or timing" autocomplete="off"><button class="btn gold sm" data-send>Send</button></div>
+    <div class="acts"><span class="small">Answers come from your plan. Not medical or financial advice.</span><button class="link" data-close>Close</button></div>`);
+  paintChat();
+}
+function paintChat(){
+  const box = $("msgs"); if (!box) return; box.textContent = "";
+  if (!CHAT.length){ const d = document.createElement("p"); d.className = "small"; d.textContent = "Ask what a change would do to your dates, or tell it to make one."; box.appendChild(d); }
+  CHAT.forEach(m => { const d = document.createElement("div"); d.className = "msg " + m.role; d.textContent = m.content || (m.pending ? "Thinking…" : ""); box.appendChild(d); });
+  if (undo && !busy){ const b = document.createElement("button"); b.className = "link"; b.dataset.undo = ""; b.textContent = "Undo the change to my plan"; b.style.justifySelf = "start"; box.appendChild(b); }
+  box.scrollTop = box.scrollHeight; $("quickQ").hidden = CHAT.length > 0;
+}
+async function ask(q){
+  q = String(q || "").trim(); if (!q || busy) return; busy = true; undo = null;
+  CHAT.push({role:"user", content:q}); const a = {role:"assistant", content:"", pending:true}; CHAT.push(a); paintChat();
+  if (!sampler){ a.content = localAnswer(); }
+  else try {
+    const hist = CHAT.slice(0, -1).filter(m => m.content), last = hist.length - 1;
+    const msgs = hist.map((m,i) => ({role:m.role, content:(i === 0 ? RULES + "\n\n" : "") + (i === last ? "CURRENT PLAN:\n" + JSON.stringify(brief()) + "\n\nHER MESSAGE: " : "") + m.content}));
+    const r = await sampler(msgs, {cache:false, tools:TOOLS, onText:u => { a.content = u.text; paintChat(); }});
+    a.content = r.text || a.content || "Done.";
+  } catch(e) { a.content = e && e.code === "not_granted" ? "Chat is switched off for this page." : e && e.code === "rate_limited" ? "Too many questions at once. Give it a minute and ask again." : (e && e.text) || "That didn't go through. Ask again."; }
+  a.pending = false; busy = false; paintChat();
+}
+$("askBtn").onclick = () => { mode = "chat"; chatSheet(); const i = $("chatIn"); if (i && innerWidth > 900) i.focus(); };
+$("sheet").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "chatIn"){ const v = e.target.value; e.target.value = ""; ask(v); } });
+$("sheet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.q !== undefined) return ask(QUICK[+d.q]);
+  if ("send" in d){ const i = $("chatIn"), v = i.value; i.value = ""; return ask(v); }
+  if ("undo" in d){ S = JSON.parse(undo); undo = null; commit(); CHAT.push({role:"assistant", content:"Undone. Your plan is back to how it was."}); return paintChat(); }
+  if (d.bank){ conn.bank = d.bank; conn.step = 1; return connectSheet(); }
+  if (d.found){ conn.on.has(d.found) ? conn.on.delete(d.found) : conn.on.add(d.found); return connectSheet(); }
+  if ("build" in d) return buildFromSpend();
+});
 
 render();
 </script>
