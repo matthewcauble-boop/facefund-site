@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" style="height:100%">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,275 +8,229 @@
 <title>Face Fund Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
-html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0;min-height:100%}img{max-width:100%}[hidden]{display:none!important}
 
-/* Layout: phone first. One navy "your number" card, then Big goals, My routine, Get there sooner, What happens when.
-   The budget stepper is a fixed bar at the thumb on phones and sits under the number on desktop.
-   Look: Gil's private-bank redesign (gldoron/facefund-site): ivory, navy, one gold accent, square corners. Single light theme, as on the site. */
+/* Layout: one phone-width column with four tabs. Plan is a single calm screen whose hero is the month the procedure is paid for;
+   Ask is a conversation that knows the plan. Look: the site's ivory, navy and gold, rounded cards, lining numerals. Single light theme. */
 :root{
-  --bg:#FBF4EC; --bg-2:#F4E9DC; --card:#FFFCF8; --ink:#1A2A36; --ink-2:#3E4F5C; --muted:#6A5E54;
-  --gold:#B8924E; --gold-soft:#F3E6CF; --blush:#EFD3C4; --line:#E5D9CC; --line-2:#D4C4B2; --navy:#1E3140; --on-navy:#FFF9F3;
+  --bg:#EFE6DA; --paper:#FBF4EC; --card:#FFFCF8; --ink:#1A2A36; --ink-2:#4A5A66; --muted:#8A7D70;
+  --gold:#B8924E; --gold-soft:#F3E6CF; --blush:#EFD3C4; --line:#E8DCCD; --line-2:#D4C4B2; --navy:#1E3140; --on-navy:#FFF9F3;
   --good:#2F6B52; --good-soft:#E1EDE5; --warn:#8A4B2B; --warn-soft:#F6E0D2;
-  --display:"Cormorant Garamond","Times New Roman",Times,serif;
-  --sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  color-scheme:light;
+  --display:"Cormorant Garamond","Times New Roman",serif; --sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --nav:66px; color-scheme:light;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 p,h1,h2,h3{margin:0}
-h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.015em;text-wrap:balance;color:var(--navy)}
-h2{font-size:1.9rem;line-height:1.1}
+.serif,h1,h2,h3{font-family:var(--display);font-weight:500;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:2.1rem;line-height:1.05}
 h3{font-size:1.45rem;line-height:1.15}
-.num{font-variant-numeric:tabular-nums}
-.eyebrow{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.small{font-size:.85rem;color:var(--muted)}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.small{font-size:.86rem;color:var(--ink-2)}
+.app{max-width:460px;margin:0 auto;background:var(--paper);min-height:100%;padding-bottom:calc(var(--nav) + 28px + env(safe-area-inset-bottom,0px));box-shadow:0 0 80px rgba(60,40,25,.12)}
+.view{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--navy);border-radius:999px;padding:10px 18px;font-size:.88rem;font-weight:600;color:var(--navy);background:transparent;white-space:nowrap;line-height:1.1}
+.pill.fill{background:var(--navy);color:var(--on-navy)}
+.pill.quiet{border-color:var(--line-2)}
+.link{border:0;background:none;padding:6px 0;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;color:var(--ink-2)}
+.chip{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chip.ok{color:var(--good);background:var(--good-soft)}
+.chip.late{color:var(--warn);background:var(--warn-soft)}
+.chip.none{color:var(--muted);background:#F1E7DA}
 
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;min-height:56px;padding-block:8px}
-.logo{font-family:var(--display);font-weight:500;font-size:1.55rem;white-space:nowrap;color:var(--navy)}
-.logo b{color:var(--gold);font-weight:500}
-.logo i{font-style:normal;font-family:var(--sans);font-weight:600;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-left:9px}
-.bar .state{margin-left:auto;font-size:.78rem;color:var(--muted);text-align:right}
-.link{border:0;background:none;padding:6px 0;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;color:var(--ink-2)}
-.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:13px 18px;border-radius:0;font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.1}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
-.btn.ghost{background:transparent;color:var(--navy);border-color:var(--line-2)}
-.btn.sm{padding:9px 12px;font-size:.72rem}
-.chip{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;white-space:nowrap}
-.chip.ok{background:var(--good-soft);color:var(--good)}
-.chip.late{background:var(--warn-soft);color:var(--warn)}
-.chip.none{background:var(--bg-2);color:var(--muted)}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:460px;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:10px 8px calc(12px + env(safe-area-inset-bottom,0px))}
+nav.tabs button{border:0;background:none;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:6px 0}
+nav.tabs button i{display:block;width:5px;height:5px;border-radius:50%;margin:0 auto 6px;background:transparent}
+nav.tabs button[aria-current="page"]{color:var(--navy)}
+nav.tabs button[aria-current="page"] i{background:var(--gold)}
 
-.app{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:36px;align-items:start;padding-block:28px 64px}
-.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:grid;gap:12px}
-.main{display:grid;gap:44px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;gap:12px}
+.brand{font-family:var(--display);font-size:1.35rem;color:var(--navy)}
+.brand b{color:var(--gold);font-weight:500}
+.hero{text-align:center;display:grid;justify-items:center;padding:14px 0 22px}
+.hero .arc{width:min(280px,82%);height:auto}
+.hero .when{font-family:var(--display);font-weight:500;color:var(--navy);font-size:clamp(2.5rem,12vw,3.1rem);line-height:1;margin-top:-88px;min-height:92px}
+.hero .when small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:8px;min-height:1em}
+.hero .sub{color:var(--ink-2);font-size:.95rem}
+.gap{margin-top:8px;border:0;background:none;font-size:.92rem;font-weight:600;padding:2px 0;border-bottom:1px solid currentColor;color:var(--gold)}
+.gap.good{color:var(--good);border-bottom-color:transparent;cursor:default}
+.gap.warn{color:var(--warn)}
+.pay{background:var(--navy);color:var(--on-navy);border-radius:24px;padding:20px 22px;display:grid;gap:14px}
+.pay select{background:transparent;border:0;color:var(--gold);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:0;margin:0;justify-self:start}
+.pay select option{color:#111;text-transform:none;letter-spacing:0}
+.payrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.amt{display:flex;align-items:baseline;font-family:var(--display);font-size:3.1rem;line-height:1}
+.amt input{border:0;background:transparent;font:inherit;color:inherit;padding:0;width:3ch;min-width:0;outline:none}
+.dial{display:flex;gap:10px}
+.dial button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,249,243,.4);background:transparent;color:var(--on-navy);font-size:1.3rem;line-height:1}
+.dial button:active{background:rgba(255,249,243,.12)}
+.bar{display:flex;height:5px;border-radius:9px;overflow:hidden;background:rgba(255,249,243,.15)}
+.bar i{display:block;height:100%}
+.bar .r{background:var(--gold)}
+.bar .g{background:var(--blush)}
+.key{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;opacity:.92}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 2px 4px}
+.li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 2px;border:0;border-top:1px solid var(--line);width:100%;background:none;text-align:left}
+.li .m{font-family:var(--display);font-size:1.3rem;color:var(--navy);line-height:1}
+.li .m small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.li b{font-weight:600}
+.li .s{display:block;font-size:.85rem;color:var(--ink-2)}
+.card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px 18px}
+.tip{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:18px}
+.tip p{font-size:.94rem;min-width:0}
+.tip p b{display:block;font-family:var(--display);font-size:1.4rem;font-weight:500;color:var(--navy);line-height:1.15}
+.foot{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.fine{font-size:.74rem;color:var(--muted);text-align:center;margin-top:10px;display:grid;gap:6px}
 
-/* the number */
-.hero{background:var(--navy);color:var(--on-navy);padding:26px 24px;display:grid;gap:16px;box-shadow:0 28px 60px rgba(70,45,30,.14)}
-.hero .eyebrow{color:var(--gold)}
-.need{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.need b{font-family:var(--display);font-size:clamp(4rem,17vw,5.4rem);line-height:.86;font-weight:500}
-.need span{font-size:.98rem;opacity:.8}
-.split{display:grid;gap:8px}
-.splitbar{display:flex;height:6px;background:color-mix(in srgb,var(--on-navy) 16%,transparent)}
-.splitbar i{display:block;height:100%}
-.splitbar .r{background:var(--gold)}
-.splitbar .g{background:var(--blush)}
-.splitkey{display:flex;gap:18px;flex-wrap:wrap;font-size:.86rem}
-.splitkey span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--gold)}
-.splitkey span.g::before{background:var(--blush)}
-.verdict{font-size:1rem;line-height:1.45}
-.verdict .chip{margin-right:8px;vertical-align:2px}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.hero .btn.ghost{color:var(--on-navy);border-color:color-mix(in srgb,var(--on-navy) 40%,transparent)}
-.hero hr{border:0;border-top:1px solid color-mix(in srgb,var(--on-navy) 18%,transparent);margin:0;width:100%}
-.saved{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.92rem}
-.saved label{opacity:.8}
-.money{display:flex;align-items:center;gap:4px;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);min-width:0}
-.money input{border:0;background:transparent;width:100%;min-width:0;padding:8px 0;font-family:var(--mono);font-size:1rem;outline-offset:6px}
-.money span{opacity:.6;font-family:var(--mono)}
-.saved .money{width:120px}
-
-/* budget stepper */
-.budget{background:var(--card);border:1px solid var(--line);padding:14px 16px;display:grid;gap:8px}
-.budget .row{display:flex;align-items:center;gap:10px}
-.step{width:44px;height:44px;border:1px solid var(--line-2);background:transparent;font-size:1.3rem;line-height:1;flex:none;color:var(--navy)}
-.budget .amt{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:2px;font-family:var(--display);font-size:2rem;color:var(--navy)}
-.budget .amt input{border:0;background:transparent;width:3.2ch;min-width:0;text-align:left;font:inherit;color:inherit;padding:0}
-select.sel{border:0;border-bottom:1px solid var(--line-2);background:transparent;padding:8px 2px;min-width:0;border-radius:0}
-.budget select.sel{font-size:.9rem;flex:none}
-
-/* sections */
-.sec{display:grid;gap:16px;min-width:0}
-.sec > header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.sec > header p{color:var(--ink-2);font-size:.95rem;flex-basis:100%;max-width:38em}
-.goal{background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:14px;box-shadow:0 12px 32px rgba(70,45,30,.05)}
-.goal .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.goal .cost{font-family:var(--mono);font-size:.86rem;color:var(--ink-2)}
-.bar2{height:6px;background:var(--bg-2)}
-.bar2 i{display:block;height:100%;background:var(--gold);min-width:2px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fact span{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.fact b{font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.15;color:var(--navy)}
-.fact b.dim{color:var(--muted)}
-.goal .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.empty{border:1px dashed var(--line-2);padding:22px;display:grid;gap:12px}
+.vhead{padding-top:22px;display:grid;gap:4px}
+.ribbon{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;text-align:center;margin-top:18px}
+.mo{display:grid;gap:8px;justify-items:center;border:0;background:none;padding:4px 0}
+.mo .stem{height:30px;display:flex;align-items:center;justify-content:center}
+.dot{border-radius:50%;background:var(--gold);display:block}
+.dot.s{width:13px;height:13px}.dot.l{width:21px;height:21px}.dot.none{width:4px;height:4px;background:var(--line-2)}
+.dot.bad{background:var(--warn)}
+.mo span{font-size:.64rem;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.mo[aria-pressed="true"] span{color:var(--navy)}
+.mo[aria-pressed="true"] .dot{outline:2px solid var(--navy);outline-offset:3px}
+.detail{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.detail .t{font-family:var(--display);font-size:1.5rem;color:var(--navy);line-height:1.15}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 2px;border:0;border-top:1px solid var(--line);width:100%;background:none;text-align:left}
+.row2 .nm{font-weight:600}
+.row2 .when{font-size:.86rem;color:var(--ink-2)}
+.row2 .px{text-align:right;font-weight:600}
+.row2 .px small{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
 .picks{display:flex;gap:8px;flex-wrap:wrap}
-.pick{border:1px solid var(--line-2);background:transparent;padding:9px 12px;font-size:.9rem;border-radius:0;text-align:left}
-.pick small{font-family:var(--mono);color:var(--muted);margin-left:6px;font-size:.8rem}
+.pick{border:1px solid var(--line-2);background:transparent;padding:9px 14px;font-size:.9rem;border-radius:999px;text-align:left}
+.pick small{color:var(--muted);margin-left:6px;font-size:.84rem}
 .pick[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
 .pick[aria-pressed="true"] small{color:inherit;opacity:.75}
+.mini{display:grid;gap:8px;margin-top:10px}
+.mini div{display:grid;grid-template-columns:minmax(0,96px) 1fr auto;gap:8px;align-items:center;font-size:.84rem;color:var(--ink-2)}
+.mini span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini i{display:block;height:6px;border-radius:9px;background:var(--gold);min-width:4px}
+.bigfig{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--navy)}
 
-.list{border-top:1px solid var(--navy)}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;border-radius:0}
-.item .nm{font-weight:600}
-.item .when{font-size:.86rem;color:var(--muted)}
-.item .px{font-family:var(--mono);font-size:.92rem;text-align:right}
-.item .px small{display:block;font-size:.74rem;color:var(--muted)}
+.goal{display:grid;gap:14px;margin-top:16px}
+.goal .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bar2{height:6px;border-radius:9px;background:#F1E7DA;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--gold);border-radius:9px;min-width:6px}
+.track{margin:6px 0 0 8px;border-left:2px solid var(--line);display:grid;gap:18px;padding:4px 0}
+.stop{display:flex;gap:14px;align-items:center;margin-left:-8px}
+.stop i{width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--line-2);flex:none}
+.stop.now i{background:var(--gold);border-color:var(--gold)}
+.stop.end i{background:var(--navy);border-color:var(--navy)}
+.stop b{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--navy);line-height:1.1;display:block}
+.stop span{font-size:.84rem;color:var(--ink-2)}
+.empty{border:1px dashed var(--line-2);border-radius:20px;padding:20px;display:grid;gap:12px;margin-top:16px}
 
-.ifs{display:grid;gap:10px}
-.if{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);padding:14px 16px}
-.if .gain{font-family:var(--display);font-size:1.9rem;line-height:1;color:var(--gold);min-width:3.4ch;text-align:center}
-.if .gain small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
-.if p{font-size:.95rem}
-.if p span{display:block;font-size:.84rem;color:var(--muted)}
+.view[data-view="ask"]{padding-top:14px}
+.pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:4;background:var(--navy);color:var(--on-navy);border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pin .eyebrow{color:var(--gold)}
+.pin .v{font-family:var(--display);font-size:1.55rem;line-height:1.1}
+.pin .sep{width:1px;align-self:stretch;background:rgba(255,249,243,.2)}
+.thread{display:grid;gap:10px;align-content:start;padding:16px 0 12px}
+.bub{max-width:88%;padding:12px 15px;border-radius:20px;font-size:.96rem;overflow-wrap:anywhere}
+.bub.assistant{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;justify-self:start;white-space:pre-wrap}
+.bub.rich{white-space:normal}
+.bub.user{justify-self:end;background:var(--navy);color:var(--on-navy);border-bottom-right-radius:6px}
+.bub b.n{font-family:var(--display);font-size:1.35rem;font-weight:500;color:var(--navy)}
+.optrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.optrow span{font-size:.92rem;min-width:0}
+.optrow small{display:block;color:var(--muted);font-size:.8rem}
+.replies{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:10px}
+.inputbar{position:sticky;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 8px 6px 18px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(60,40,25,.1)}
+.inputbar input{flex:1;min-width:0;border:0;background:transparent;padding:8px 0;outline:none}
+.inputbar button{border:0;background:var(--gold);color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.88rem}
 
-.tl{display:grid;border-left:1px solid var(--line-2);margin-left:6px}
-.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0 10px 18px;position:relative}
-.ev::before{content:"";position:absolute;left:-4.5px;top:17px;width:8px;height:8px;background:var(--bg);border:1px solid var(--line-2);border-radius:50%}
-.ev.big::before{background:var(--gold);border-color:var(--gold)}
-.ev .d{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.ev .t{font-weight:600}
-.ev.big .t{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--navy)}
-.ev .a{font-family:var(--mono);font-size:.86rem;color:var(--ink-2);text-align:right}
-.ev.slip .t,.ev.slip .a{color:var(--warn)}
-
-.assume{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-block:1px solid var(--line);padding-block:16px}
-.assume label,.lbl{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
-.assume b{font-family:var(--display);font-weight:500;font-size:1.5rem;color:var(--navy)}
-.fine{font-size:.78rem;color:var(--muted);display:grid;gap:8px;max-width:66em}
-
-/* spend history */
-.spend{background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:16px;box-shadow:0 12px 32px rgba(70,45,30,.05)}
-.spend .big{font-family:var(--display);font-weight:500;font-size:2.6rem;line-height:1;color:var(--navy)}
-.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:92px}
-.bars i{display:block;background:var(--gold);min-height:2px}
-.barlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-family:var(--mono);font-size:.66rem;color:var(--muted);text-align:center}
-.facts3{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:.95rem}
-.facts3 li{padding-left:16px;position:relative}
-.facts3 li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--gold)}
-.connect{background:var(--navy);color:var(--on-navy);padding:24px;display:grid;gap:12px}
-.connect h3{color:var(--on-navy)}
-.connect p{opacity:.85;max-width:36em}
-.found{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;border-radius:0}
-.found .box{width:22px;height:22px;border:1px solid var(--line-2);display:grid;place-items:center;font-size:.9rem;color:var(--on-navy)}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(21,36,48,.5);display:grid;place-items:end center}
+.sheet{background:var(--paper);width:min(460px,100%);border-radius:28px 28px 0 0;padding:26px max(22px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));display:grid;gap:18px;max-height:92%;overflow:auto}
+.sheet h2{font-size:1.8rem}
+.ctl{display:grid;gap:4px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lbl{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.money{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line-2);min-width:0}
+.money input{border:0;background:transparent;width:100%;min-width:0;padding:9px 0;font-size:1.05rem;outline:none}
+.money span{color:var(--muted)}
+select.sel,input.txt{border:0;border-bottom:1px solid var(--line-2);background:transparent;padding:9px 0;width:100%;min-width:0;border-radius:0}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:12px 20px;border-radius:999px;font-weight:600;font-size:.9rem;line-height:1.1}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--line-2)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sheet > .acts{justify-content:space-between}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line-2);padding-top:12px}
+.total b{font-family:var(--display);font-weight:500;font-size:2rem;color:var(--navy)}
+.dots{display:flex;gap:6px}
+.dots i{width:24px;height:3px;border-radius:9px;background:var(--line-2)}
+.dots i.on{background:var(--gold)}
+.found{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left}
+.found .box{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:.85rem;color:var(--on-navy)}
 .found[aria-pressed="true"] .box{background:var(--navy);border-color:var(--navy)}
 .found .nm{font-weight:600}
-.found .when{font-size:.84rem;color:var(--muted)}
-.found .px{font-family:var(--mono);font-size:.9rem;text-align:right}
-/* chat */
-.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--gold);color:var(--navy);border:0;padding:14px 18px;font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px rgba(70,45,30,.25)}
-.msgs{display:grid;gap:10px;align-content:start;min-height:160px;max-height:46vh;overflow:auto}
-.msg{padding:11px 14px;max-width:88%;font-size:.97rem;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.user{background:var(--navy);color:var(--on-navy);justify-self:end}
-.msg.assistant{background:var(--bg-2);justify-self:start}
-.ask{display:flex;gap:8px;align-items:center}
-.ask input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line-2);background:transparent;padding:10px 0;border-radius:0}
-/* sheet */
-.scrim{position:fixed;inset:0;z-index:30;background:rgba(21,36,48,.55);display:grid;place-items:end center}
-.sheet{background:var(--card);width:min(540px,100%);padding:26px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:grid;gap:18px;max-height:92%;overflow:auto}
-.sheet .ctl{display:grid;gap:4px;min-width:0}
-.sheet .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sheet input.txt{border:0;border-bottom:1px solid var(--line-2);background:transparent;padding:8px 0;width:100%;border-radius:0}
-.sheet .acts{justify-content:space-between;align-items:center}
-.sheet .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--navy);padding-top:12px}
-.sheet .total b{font-family:var(--display);font-weight:500;font-size:1.9rem;color:var(--navy)}
-.dots{display:flex;gap:6px}
-.dots i{width:22px;height:3px;background:var(--line-2)}
-.dots i.on{background:var(--gold)}
-@media (min-width:700px){.scrim{place-items:center;padding:24px}}
-@media (max-width:900px){
-  .app{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:18px calc(120px + env(safe-area-inset-bottom,0px))}
-  .side{position:static}
-  .budget{position:fixed;left:0;right:0;bottom:0;z-index:8;border-width:1px 0 0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -10px 30px rgba(70,45,30,.1)}
-  .budget .eyebrow{display:none}
-  .budget .amt{font-size:1.7rem}
-  .assume{grid-template-columns:1fr 1fr}
-  .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-}
-@media (max-width:480px){
-  .bar .state{display:none}
-  .ev{grid-template-columns:64px minmax(0,1fr) auto}
-  .if{grid-template-columns:auto minmax(0,1fr)}
-  .if .btn{grid-column:1 / -1}
-  .sheet .pair{grid-template-columns:1fr}
-}
+.found .when{font-size:.84rem;color:var(--ink-2)}
+.found .px{font-weight:600;text-align:right}
+@media (min-width:700px){.scrim{place-items:center}.sheet{border-radius:28px}}
+@media (max-width:380px){.pair{grid-template-columns:1fr}.amt{font-size:2.7rem}}
 </style>
 </head>
 <body>
 
-<header class="top"><div class="wrap bar">
-  <a class="logo" href="./" style="text-decoration:none" aria-label="Face Fund home">Face Fund<b>.</b><i>Planner</i></a>
-  <span class="state" id="saveState"></span>
-  <button class="btn sm ghost" id="startOwn">Start my plan</button>
-</div></header>
-
-<main class="wrap app">
-  <aside class="side">
-    <div class="hero" aria-live="polite">
-      <div>
-        <p class="eyebrow">Your number</p>
-        <p class="need num"><b id="need">$0</b><span id="needFreq"></span></p>
+<div class="app">
+  <section class="view" data-view="plan">
+    <div class="top"><a class="brand" href="./" style="text-decoration:none" aria-label="Face Fund home">Face Fund<b>.</b></a><span id="topTag"></span></div>
+    <div class="hero" id="hero"></div>
+    <div class="pay">
+      <select id="freq" aria-label="How often you set money aside">
+        <option value="52">Every week</option><option value="26">Every two weeks</option><option value="24">Twice a month</option><option value="12">Every month</option>
+      </select>
+      <div class="payrow">
+        <div class="amt"><span>$</span><input id="per" inputmode="numeric" autocomplete="off" aria-label="Amount you set aside"></div>
+        <div class="dial"><button id="less" aria-label="Set aside less">−</button><button id="more" aria-label="Set aside more">+</button></div>
       </div>
-      <div class="split" id="split"></div>
-      <p class="verdict" id="verdict"></p>
-      <div class="acts" id="acts"></div>
-      <hr>
-      <div class="saved"><label for="bal">Already saved</label><div class="money"><span>$</span><input id="bal" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="bar" id="bar"></div>
+      <div class="key" id="key"></div>
     </div>
-    <div class="budget">
-      <p class="eyebrow">I set aside</p>
-      <div class="row">
-        <button class="step" id="less" aria-label="Set aside less">−</button>
-        <div class="amt num"><span>$</span><input id="per" inputmode="numeric" autocomplete="off" aria-label="Amount you set aside"></div>
-        <select class="sel" id="freq" aria-label="How often">
-          <option value="52">a week</option><option value="26">every two weeks</option><option value="24">twice a month</option><option value="12">a month</option>
-        </select>
-        <button class="step" id="more" aria-label="Set aside more">+</button>
-      </div>
-    </div>
-  </aside>
+    <div id="tipBox"></div>
+    <div class="sech"><span class="eyebrow">Coming up</span><button class="link" data-go="routine">See the year</button></div>
+    <div id="upcoming"></div>
+    <div id="connectRow"></div>
+    <div class="foot"><button class="link" id="settingsBtn">Plan settings</button><button class="link" id="startOwn">Start my plan</button></div>
+    <div class="fine"><p>Design preview. Nothing here opens an account or moves money. Face Fund is not a bank.</p><p>Prices are typical estimates; your provider's quote is the real number. Not medical or financial advice.</p></div>
+  </section>
 
-  <div class="main">
-    <section class="sec" id="spendSec"></section>
+  <section class="view" data-view="routine" hidden>
+    <div class="vhead"><p class="eyebrow">My routine</p><h2 id="rHead"></h2><p class="small" id="rSub"></p></div>
+    <div class="ribbon" id="ribbon"></div>
+    <div class="card detail" id="detail"></div>
+    <div class="sech"><span class="eyebrow">Treatments</span><button class="pill quiet" id="addRoutine" style="padding:7px 14px;font-size:.82rem">Add</button></div>
+    <div id="routine"></div>
+    <div class="picks" id="quick" style="margin-top:14px"></div>
+    <div id="spendSec" style="margin-top:26px"></div>
+  </section>
 
-    <section class="sec">
-      <header><h2>Big goals</h2><button class="btn sm ghost" id="addGoal">Add a goal</button>
-        <p>The procedures worth saving for. Each one shows its full cost, how far along you are, and the month the money will be there.</p></header>
-      <div id="goals" style="display:grid;gap:14px"></div>
-    </section>
+  <section class="view" data-view="goals" hidden>
+    <div class="vhead"><p class="eyebrow">Big goals</p><h2>What you're saving for</h2><p class="small">Each one shows its full cost and the month the money is there.</p></div>
+    <div id="goals"></div>
+    <div class="foot" style="justify-content:flex-start"><button class="pill quiet" id="addGoal">Add a goal</button></div>
+  </section>
 
-    <section class="sec">
-      <header><h2>My routine</h2><button class="btn sm ghost" id="addRoutine">Add a treatment</button>
-        <p id="routineNote"></p></header>
-      <div class="list" id="routine"></div>
-      <div class="picks" id="quick"></div>
-    </section>
+  <section class="view" data-view="ask" hidden>
+    <div class="pin" id="pin"></div>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <div class="replies" id="replies"></div>
+    <div class="inputbar"><input id="chatIn" maxlength="300" placeholder="Ask about money or timing" autocomplete="off" aria-label="Ask about your plan"><button id="sendBtn">Send</button></div>
+    <p class="fine">Answers come from your plan. Not medical or financial advice.</p>
+  </section>
+</div>
 
-    <section class="sec" id="ifSec">
-      <header><h2>Get there sooner</h2><p id="ifNote"></p></header>
-      <div class="ifs" id="ifs"></div>
-    </section>
-
-    <section class="sec">
-      <header><h2>What happens when</h2><p>Every visit for the next two years and every goal milestone, at what you set aside today.</p></header>
-      <div class="tl" id="tl"></div>
-    </section>
-
-    <section class="sec">
-      <div class="assume">
-        <div><label for="city">Prices for</label><select class="sel" id="city"><option value="ny">New York</option><option value="la">Los Angeles</option><option value="us">US typical</option></select></div>
-        <div><label for="apy">Savings rate (APY)</label><div class="money" style="max-width:110px"><input id="apy" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
-        <div><span class="lbl">Interest, next 12 months</span><b class="num" id="interest">$0</b></div>
-      </div>
-      <div class="fine">
-        <p>Design preview. Nothing here opens an account or moves money, and your plan is kept only in this browser. Connecting accounts is a demonstration with sample transactions: no bank is contacted. The live product would use a read-only bank-data provider.</p>
-        <p>Face Fund is a financial technology company, not a bank. Savings would sit in your own account at a partner bank, Member FDIC. The savings rate is a placeholder you can change; it is not an offer, and real rates vary.</p>
-        <p>Prices are typical estimates and surgical figures are all-in estimates. Your provider's quote is the real number: type it in. Not medical or financial advice.</p>
-      </div>
-    </section>
-  </div>
-</main>
-
-<button class="fab" id="askBtn">Ask about my plan</button>
+<nav class="tabs" aria-label="Sections">
+  <button data-go="plan"><i></i>Plan</button><button data-go="routine"><i></i>Routine</button><button data-go="goals"><i></i>Goals</button><button data-go="ask"><i></i>Ask</button>
+</nav>
 
 <div class="scrim" id="scrim" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
 
@@ -374,116 +328,168 @@ function whatIfs(st, base){
   return out.slice(0, 5);   // gentlest first: add, one-time money, stretch, then pause
 }
 
+
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 const num = el => { const v = parseFloat(String(el.value).replace(/[^0-9.]/g,"")); return isFinite(v) ? v : 0; };
-const dt = m => new Date(Math.floor((NOW+m)/12), (NOW+m)%12, 1);
+const dt = m => new Date(Math.floor((NOW+m)/12), (((NOW+m)%12)+12)%12, 1);
 const mon = m => dt(m).toLocaleDateString("en-US",{month:"short"});
 const monYr = m => dt(m).toLocaleDateString("en-US",{month:"short", year:"numeric"});
+const monLong = m => dt(m).toLocaleDateString("en-US",{month:"long", year:"numeric"});
 const span = n => n < 12 ? n + (n === 1 ? " month" : " months") : (n % 12 ? (n/12).toFixed(1).replace(".0","") : n/12) + (n === 12 ? " year" : " years");
 const nextOf = it => { let m = it.am - NOW; if (it.every) while (m < 0) m += it.every; return m; };
+const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+const payday = () => S.freq === 12 ? "a month" : S.freq === 52 ? "a week" : "a payday";
+const short = nm => nm.replace(" or Dysport","").replace(", series of 3","");
+
+// ---------- state ----------
+let P, IFS = [], tab = "plan", selMonth = null, undo = null, CHAT = [], busy = false, sampler = null;
+(async () => { try { sampler = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch(e) { sampler = null; } })();
+const commit = () => { save(); render(); };
+const keep = () => { undo = JSON.stringify(S); };
+const focusGoal = () => { const k = P.ready.findIndex(r => r === null || r > 0); return S.goals.length ? (k < 0 ? 0 : k) : -1; };
+function go(t){ tab = t; document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== t);
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === t ? "page" : "false"));
+  try { history.replaceState(null, "", "#" + t); } catch(e) {}
+  if (t === "ask"){ seedChat(); paintChat(); } else window.scrollTo({top:0}); }
+
+// one sentence on where the plan stands; used by the hero sheet, the chat and the offline answers
+function status(){
+  const k = focusGoal(), g = k >= 0 ? S.goals[k] : null, r = g ? P.ready[k] : null, t = g ? P.targets[k] : null;
+  if (!S.routine.length && !g) return {kind:"empty", text:"Your plan is empty. Add what you already do, or what you're saving for."};
+  if (P.short) return {kind:"short", text:`Your routine needs ${fmt(P.routinePer)} ${payday()} and you set aside ${fmt(S.per)}, so some visits aren't covered.`};
+  if (!g) return {kind:"ok", text:`Your routine is covered at ${fmt(P.routinePer)} ${payday()}${S.per > P.routinePer ? ", with " + fmt(S.per - P.routinePer) + " to spare" : ""}.`};
+  if (r === 0) return {kind:"ok", text:`${g.nm} is paid for.`};
+  if (r === null) return {kind:"late", text:`Your routine is covered, but nothing is left over for ${g.nm} yet.`};
+  if (t !== null && r > t) return {kind:"late", text:`Your routine is covered and ${g.nm} is paid for in ${monLong(r)}. You wanted ${monLong(t)}.`};
+  return {kind:"ok", text:`Your routine is covered and ${g.nm} is paid for in ${monLong(r)}${t !== null && t > r ? ", " + span(t-r) + " ahead of your date" : ""}.`};
+}
 
 // ---------- render ----------
-let P, IFS = [];
 function render(){
   P = plan(S); IFS = whatIfs(S, P);
-  const hasR = S.routine.length > 0, hasG = S.goals.length > 0;
-  $("need").textContent = fmt(P.needPer); $("needFreq").textContent = FREQ[S.freq];
-  const gPer = P.needPer - P.routinePer;
-  $("split").innerHTML = P.needPer ? `<div class="splitbar"><i class="r" style="width:${P.routinePer/P.needPer*100}%"></i><i class="g" style="width:${gPer/P.needPer*100}%"></i></div>
-    <div class="splitkey num"><span>Routine ${fmt(P.routinePer)}</span><span class="g">Big goals ${fmt(gPer)}</span></div>` : "";
+  renderPlan(); renderRoutine(); renderGoals(); renderPin(); if (tab === "ask") paintChat();
+}
+function renderPlan(){
+  const k = focusGoal(), g = k >= 0 ? S.goals[k] : null;
+  $("topTag").innerHTML = g ? `<span class="eyebrow">${esc(g.nm)}</span>` : S.edited ? "" : `<span class="chip none">Example plan</span>`;
+  let pct = 0, big = "", over = "", sub = "", gap = "";
+  if (g){ const c = P.costs[k], r = P.ready[k], t = P.targets[k]; pct = c ? Math.min(1, P.have[k]/c) : 0;
+    over = r === 0 || r === null ? "" : "Paid for in"; big = r === null ? "Not yet" : r === 0 ? "Paid for" : monYr(r);
+    sub = `${fmt(P.have[k])} of ${fmt(c)} saved`;
+    gap = P.short ? `<button class="gap warn" data-open="fix">Your routine needs ${fmt(P.routinePer)} ${payday()}. Make it fit</button>`
+      : r === null ? `<button class="gap warn" data-open="fix">Nothing is reaching it yet. See how</button>`
+      : r === 0 ? `<span class="gap good">Ready when you are</span>`
+      : t === null ? `<button class="gap" data-goal="${g.id}">Set the date you want</button>`
+      : r > t ? `<button class="gap" data-open="fix">${span(r-t)} after you hoped. Close the gap</button>`
+      : `<span class="gap good">${t > r ? span(t-r) + " ahead of " + monYr(t) : "Right on time for " + monYr(t)}</span>`;
+  } else { over = "A year of you"; big = fmt(P.yearly); sub = S.routine.length ? `${fmt(P.routinePer)} ${payday()} keeps it all paid for` : "Add what you already do";
+    gap = P.short ? `<button class="gap warn" data-open="fix">You're ${fmt(P.routinePer - S.per)} ${payday()} short. Make it fit</button>` : `<button class="gap" data-go="goals">Saving for something bigger?</button>`; }
+  const a = Math.PI*Math.max(pct, pct > 0 ? .03 : 0), ex = (140 - 130*Math.cos(a)).toFixed(1), ey = (144 - 130*Math.sin(a)).toFixed(1);
+  $("hero").innerHTML = `<svg class="arc" viewBox="0 0 280 152" role="img" aria-label="${Math.round(pct*100)} percent saved"><path d="M10 144 A130 130 0 0 1 270 144" fill="none" stroke="#E8DCCD" stroke-width="5" stroke-linecap="round"/>${pct > 0 ? `<path d="M10 144 A130 130 0 0 1 ${ex} ${ey}" fill="none" stroke="#B8924E" stroke-width="5" stroke-linecap="round"/>` : ""}</svg>
+    <p class="when"><small>${over}</small>${big}</p><p class="sub">${sub}</p>${gap}`;
 
-  // verdict
-  let v = "", acts = "";
-  const gi = P.ready.findIndex((r,k) => P.targets[k] !== null && (r === null || r > P.targets[k]));
-  if (!hasR && !hasG) v = `<span class="chip none">Empty plan</span>Add what you already do, or the procedure you're saving for, and your number appears here.`;
-  else if (P.short){
-    const s = P.occ.find(o => !o.ok);
-    v = `<span class="chip late">Routine short</span>Your routine alone takes <b>${fmt(P.routinePer)}</b> ${FREQ[S.freq]}. At ${fmt(S.per)}${s ? `, ${esc(s.nm)} in ${monYr(s.m)} isn't covered` : ", visits will slip"}${hasG ? ", and nothing reaches your big goals" : ""}.`;
-    acts = `<button class="btn gold" data-act="need">Set aside ${fmt(P.needPer)}</button>`;
-  } else if (gi >= 0){
-    const g = S.goals[gi], r = P.ready[gi];
-    v = `<span class="chip late">Behind</span>Your routine is covered. ${esc(g.nm)} ${r === null ? "is out of reach at this amount" : `lands <b>${monYr(r)}</b>, ${span(r - P.targets[gi])} after you want it`}.`;
-    acts = `<button class="btn gold" data-act="need">Set aside ${fmt(P.needPer)}</button>` + (r !== null ? `<button class="btn ghost" data-act="move">Move my date</button>` : "");
-  } else if (hasG){
-    const k = P.ready.findIndex(r => r === null || r > 0), g = S.goals[k < 0 ? 0 : k], r = P.ready[k < 0 ? 0 : k], t = P.targets[k < 0 ? 0 : k];
-    v = `<span class="chip ok">On track</span>` + (k < 0 ? `Everything on your list is funded.` : r === null ? `Your routine is covered. Raise your amount to start on ${esc(g.nm)}.` :
-      `Your routine is covered and ${esc(g.nm)} is ready <b>${monYr(r)}</b>${t !== null && t > r ? `, ${span(t - r)} early` : ""}.`);
-    if (S.per - P.needPer >= 10 && P.targets.some(x => x !== null)) acts = `<button class="btn ghost" data-act="need">Ease to ${fmt(P.needPer)}</button>`;
-  } else v = `<span class="chip ok">Covered</span>` + (S.per > P.routinePer ? `Your routine is covered, with <b>${fmt(S.per - P.routinePer)}</b> ${FREQ[S.freq]} to spare. Point it at something bigger.` : `Your routine is covered. Every visit is paid in cash.`);
-  $("verdict").innerHTML = v; $("acts").innerHTML = acts; $("acts").hidden = !acts;
-
-  // controls
   if (document.activeElement !== $("per")) $("per").value = S.per;
-  $("per").style.width = Math.max(2, String(S.per).length) + .4 + "ch";
-  $("freq").value = S.freq; $("city").value = S.city;
-  if (document.activeElement !== $("bal")) $("bal").value = Math.round(S.bal).toLocaleString("en-US");
-  if (document.activeElement !== $("apy")) $("apy").value = Number(S.apy).toFixed(2);
-  $("saveState").textContent = S.edited ? "Saved on this device" : "Example plan";
+  $("per").style.width = Math.max(2, String(S.per).length) + .3 + "ch"; $("freq").value = S.freq;
+  const rp = Math.min(S.per, P.routinePer), gp = Math.max(0, S.per - P.routinePer), tot = Math.max(1, S.per);
+  $("bar").innerHTML = `<i class="r" style="width:${rp/tot*100}%"></i><i class="g" style="width:${gp/tot*100}%"></i>`;
+  $("key").innerHTML = P.short ? `<span>Routine needs ${fmt(P.routinePer)}</span><span>${fmt(P.routinePer - S.per)} short</span>`
+    : `<span>Routine ${fmt(P.routinePer)}</span><span>${g ? esc(short(g.nm)) : "To spare"} ${fmt(gp)}</span>`;
+
+  const w = IFS[0];
+  $("tipBox").innerHTML = (w ? `<div class="card tip"><p><b>${w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "Within reach" : span(w.gain) + " sooner"}</b>if you ${esc(lower(w.label))}</p><button class="pill" data-if="0">Try it</button></div>` : "")
+    + (undo ? `<p style="text-align:center;margin-top:8px"><button class="link" data-undo>Undo the last change</button></p>` : "");
+
+  const up = P.occ.slice(0,3);
+  $("upcoming").innerHTML = up.length ? up.map(o => `<button class="li" data-routine="${o.id}"><span class="m">${mon(o.m)}<small>${dt(o.m).getFullYear()}</small></span><span><b>${esc(short(o.nm))}</b><span class="s">${fmt(o.cost)}</span></span><span class="chip ${o.ok ? "ok" : "late"}">${o.ok ? "Covered" : "Short"}</span></button>`).join("")
+    : `<p class="small" style="padding:10px 2px">No visits yet. Add your routine to see them here.</p>`;
+  $("connectRow").innerHTML = S.spend ? "" : `<div class="card tip" style="margin-top:14px"><p><b>What did last year cost?</b>Connect an account and your routine builds itself.</p><button class="pill" data-connect>Connect</button></div>`;
   $("startOwn").textContent = S.edited ? "Start over" : "Start my plan";
-  $("interest").textContent = "+" + fmt(P.int);
-
-  renderSpend();
-
-  // goals
-  $("goals").innerHTML = hasG ? S.goals.map((g,k) => {
-    const c = P.costs[k], r = P.ready[k], t = P.targets[k], pct = c ? Math.min(100, P.have[k]/c*100) : 0;
-    const late = t !== null && (r === null || r > t);
-    const chip = r === 0 ? `<span class="chip ok">Funded</span>` : t === null ? `<span class="chip none">No date set</span>` : late ? `<span class="chip late">${r === null ? "Out of reach" : span(r-t) + " late"}</span>` : `<span class="chip ok">${t > r ? span(t-r) + " early" : "On time"}</span>`;
-    return `<article class="goal"><div class="head"><div><h3>${esc(g.nm)}</h3><p class="cost num">${fmt(c)} full cost${k ? " · after " + esc(S.goals[k-1].nm) : ""}</p></div>${chip}</div>
-      <div><div class="bar2"><i style="width:${pct}%"></i></div><p class="small num" style="margin-top:6px">${fmt(P.have[k])} saved toward it · ${Math.round(pct)}%</p></div>
-      <div class="facts"><div class="fact"><span>Money is there</span><b>${r === null ? "Not yet" : r === 0 ? "Now" : monYr(r)}</b></div>
-        <div class="fact"><span>You want it</span><b class="${t === null ? "dim" : ""}">${t === null ? "Anytime" : monYr(t)}</b></div></div>
-      <div class="foot"><span class="small">${k === 0 && P.Gm > 0 && r !== 0 ? fmt(P.Gm*12/S.freq) + " " + FREQ[S.freq] + " goes here" : ""}</span><button class="btn sm ghost" data-goal="${g.id}">Edit cost and date</button></div></article>`;
-  }).join("") : `<div class="empty"><h3>Saving for something bigger?</h3><p class="small">Pick one and see the month you could have it paid for, in cash.</p>
-    <div class="picks">${BIG.map(b => `<button class="pick" data-newgoal="${b.k}">${esc(b.nm)}${b.p ? `<small>${fmt(price(BIG,b.k,S.city))}</small>` : ""}</button>`).join("")}</div></div>`;
-
-  // routine
-  $("routineNote").textContent = hasR ? `${fmt(P.yearly)} over the next 12 months. That's ${fmt(P.routinePer)} ${FREQ[S.freq]}, set aside first so a big goal never eats your upkeep.` : "The treatments you keep up, so each one is paid for before you book it.";
-  $("routine").innerHTML = hasR ? S.routine.map(it => { const n = nextOf(it), bad = P.occ.some(o => o.id === it.id && !o.ok);
-    return `<button class="item" data-routine="${it.id}" aria-label="Edit ${esc(it.nm)}"><span><span class="nm">${esc(it.nm)}</span><br><span class="when">${EVERY[it.every] || "Every " + it.every + " months"} · next ${n < 0 ? "done" : monYr(n)} ${bad ? '<span class="chip late">Slips</span>' : ""}</span></span>
-      <span class="px num">${fmt(it.price)}<small>${it.every ? fmt(it.price*12/it.every) + " a year" : "one time"}</small></span></button>`; }).join("") : `<p class="small" style="padding:16px 0">Nothing yet. Tap what you already do.</p>`;
+}
+function renderRoutine(){
+  $("rHead").textContent = S.routine.length ? fmt(P.yearly) + " a year" : "Nothing yet";
+  $("rSub").textContent = S.routine.length ? `${fmt(P.routinePer)} ${payday()}, set aside first so a big goal never eats your upkeep.` : "Add the treatments you keep up and each one is paid for before you book it.";
+  const byM = Array.from({length:12}, (_,m) => P.occ.filter(o => o.m === m));
+  if (selMonth === null) selMonth = Math.max(0, byM.findIndex(x => x.length));
+  $("ribbon").innerHTML = byM.map((v,m) => { const c = v.reduce((a,o) => a+o.cost, 0), bad = v.some(o => !o.ok);
+    return `<button class="mo" data-month="${m}" aria-pressed="${m === selMonth}" aria-label="${monLong(m)}"><span class="stem"><i class="dot ${c ? (c >= 900 ? "l" : "s") : "none"} ${bad ? "bad" : ""}"></i></span><span>${mon(m).slice(0,1)}</span></button>`; }).join("");
+  const v = byM[selMonth] || [];
+  $("detail").innerHTML = `<div><p class="eyebrow">${monLong(selMonth)}</p><p class="t">${v.length ? v.map(o => esc(short(o.nm))).join(" and ") : "A quiet month"}</p><p class="small">${v.length ? fmt(v.reduce((a,o) => a+o.cost, 0)) : "Nothing booked. Your savings keep building."}</p></div>${v.length ? `<span class="chip ${v.every(o => o.ok) ? "ok" : "late"}">${v.every(o => o.ok) ? "Covered" : "Short"}</span>` : ""}`;
+  $("routine").innerHTML = S.routine.map(it => { const n = nextOf(it), bad = P.occ.some(o => o.id === it.id && !o.ok);
+    return `<button class="row2" data-routine="${it.id}" aria-label="Edit ${esc(it.nm)}"><span><span class="nm">${esc(it.nm)}</span><br><span class="when">${EVERY[it.every] || "Every " + it.every + " months"} · next ${n < 0 ? "done" : monYr(n)}${bad ? " · short" : ""}</span></span><span class="px">${fmt(it.price)}<small>${it.every ? fmt(it.price*12/it.every) + " a year" : "one time"}</small></span></button>`; }).join("");
   const have = new Set(S.routine.map(i => i.k));
-  $("quick").innerHTML = ROUTINE.filter(t => t.k !== "custom" && !have.has(t.k)).slice(0,4).map(t => `<button class="pick" data-newroutine="${t.k}">+ ${esc(t.nm)}<small>${fmt(price(ROUTINE,t.k,S.city))}</small></button>`).join("");
+  $("quick").innerHTML = ROUTINE.filter(t => t.k !== "custom" && !have.has(t.k)).slice(0,4).map(t => `<button class="pick" data-newroutine="${t.k}">+ ${esc(short(t.nm))}<small>${fmt(price(ROUTINE,t.k,S.city))}</small></button>`).join("");
+  if (!S.spend) $("spendSec").innerHTML = `<div class="card" style="display:grid;gap:10px"><p class="eyebrow">Start from what you already spend</p><h3>See your last 12 months</h3><p class="small">Connect a card and the planner finds your treatments, what each cost and how often you go. Read-only: it can never move money.</p><div><button class="pill fill" id="connectBtn">Connect an account</button></div><p class="small" style="color:var(--muted)">Demo with sample transactions.</p></div>`;
+  else { const gs = picked(), s = spendStats(gs), mx = Math.max(1, ...gs.map(x => x.each*x.count));
+    $("spendSec").innerHTML = `<div class="card" style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><p class="eyebrow">Last 12 months</p><span class="chip none">Sample data</span></div><p class="bigfig">${fmt(s.total)}</p><p class="small">${s.visits} visits · ${fmt(s.total/12)} a month</p>
+      <div class="mini">${gs.map(x => `<div><span>${esc(short(x.what))}</span><i style="width:${x.each*x.count/mx*100}%"></i><span>${fmt(x.each*x.count)}</span></div>`).join("")}</div>
+      <div class="acts" style="margin-top:8px"><button class="link" id="reviewBtn">Review what we found</button><button class="link" id="disconnectBtn">Disconnect</button></div></div>`; }
+}
+function renderGoals(){
+  $("goals").innerHTML = S.goals.length ? S.goals.map((g,k) => { const c = P.costs[k], r = P.ready[k], t = P.targets[k], h = P.half[k], pct = c ? Math.min(100, P.have[k]/c*100) : 0;
+    const chip = r === 0 ? `<span class="chip ok">Paid for</span>` : r === null ? `<span class="chip late">Not yet</span>` : t === null ? `<span class="chip none">No date</span>` : r > t ? `<span class="chip late">${span(r-t)} late</span>` : `<span class="chip ok">${t > r ? span(t-r) + " early" : "On time"}</span>`;
+    return `<article class="card goal"><div class="head"><div><h3>${esc(g.nm)}</h3><p class="small">${fmt(c)} full cost${t !== null ? " · wanted by " + monYr(t) : ""}</p></div>${chip}</div>
+      <div><div class="bar2"><i style="width:${pct}%"></i></div><p class="small" style="margin-top:6px">${fmt(P.have[k])} saved · ${Math.round(pct)}%</p></div>
+      ${r !== 0 ? `<div class="track"><div class="stop now"><i></i><div><b>Today</b><span>${fmt(P.have[k])} saved</span></div></div>${h !== null && h > 0 && h !== r ? `<div class="stop"><i></i><div><b>${monLong(h)}</b><span>Halfway, ${fmt(c/2)}</span></div></div>` : ""}<div class="stop end"><i></i><div><b>${r === null ? "Not yet in reach" : monLong(r)}</b><span>${r === null ? "Raise your amount to start" : "Paid for, " + fmt(c)}</span></div></div></div>` : ""}
+      <div><button class="pill quiet" data-goal="${g.id}" style="padding:8px 14px;font-size:.84rem">Edit cost and date</button></div></article>`; }).join("")
+    : `<div class="empty"><h3>Saving for something bigger?</h3><p class="small">Pick one and see the month you could have it paid for, in cash.</p><div class="picks">${BIG.map(b => `<button class="pick" data-newgoal="${b.k}">${esc(b.nm)}${b.p ? `<small>${fmt(price(BIG,b.k,S.city))}</small>` : ""}</button>`).join("")}</div></div>`;
+}
+function renderPin(){
+  const k = focusGoal(), g = k >= 0 ? S.goals[k] : null, r = g ? P.ready[k] : null;
+  $("pin").innerHTML = `<div><p class="eyebrow">${FREQ[S.freq]}</p><p class="v">${fmt(S.per)}</p></div><span class="sep"></span><div style="text-align:right"><p class="eyebrow">${g ? esc(short(g.nm)) : "Routine a year"}</p><p class="v">${g ? (r === null ? "Not yet" : r === 0 ? "Paid for" : monYr(r)) : fmt(P.yearly)}</p></div>`;
+}
 
-  // what-ifs
-  $("ifSec").hidden = !IFS.length;
-  if (IFS.length){ const k = P.ready.findIndex(r => r === null || r > 0);
-    document.querySelector("#ifSec h2").textContent = P.short ? "Make it fit" : "Get there sooner";
-    $("ifNote").textContent = P.short ? `Your routine costs ${fmt(P.routinePer - S.per)} more ${FREQ[S.freq]} than you set aside. Each of these brings it down. Tap one to try it.` : `Ways to bring ${S.goals[k].nm} closer. Tap one to try it on your plan.`;
-    $("ifs").innerHTML = IFS.map((w,i) => `<div class="if"><div class="gain num">${w.save ? fmt(w.save) : w.gain === null ? "✓" : w.gain}<small>${w.save ? "less a payday" : w.gain === null ? "in reach" : w.gain === 1 ? "month sooner" : "months sooner"}</small></div><p>${esc(w.label)}<span>${esc(w.sub)}</span></p><button class="btn sm ghost" data-if="${i}">Try it</button></div>`).join(""); }
-
-  // timeline
-  const ev = P.occ.map(o => ({m:o.m, t:o.nm, a:fmt(o.cost), cls:o.ok ? "" : "slip", note:o.ok ? "" : "not covered"}));
-  S.goals.forEach((g,k) => { const r = P.ready[k], h = P.half[k];
-    if (h !== null && h > 0 && h !== r) ev.push({m:h, t:g.nm + " fund is halfway", a:fmt(P.costs[k]/2), cls:"", o:1});
-    if (r !== null && r > 0) ev.push({m:r, t:g.nm + " is fully funded", a:fmt(P.costs[k]), cls:"big", o:2}); });
-  ev.sort((a,b) => a.m - b.m || (a.o||0) - (b.o||0));
-  $("tl").innerHTML = ev.length ? ev.map(e => `<div class="ev ${e.cls}"><span class="d">${mon(e.m)} ${String(dt(e.m).getFullYear()).slice(2)}</span><span class="t">${esc(e.t)}${e.note ? ` <span class="chip late">${e.note}</span>` : ""}</span><span class="a num">${e.a}</span></div>`).join("")
-    : `<p class="small" style="padding:12px 18px">Nothing scheduled in the next two years.</p>`;
+// ---------- close the gap / make it fit ----------
+function fixSheet(){
+  const st = status(), k = focusGoal(), late = st.kind === "late" && k >= 0 && P.ready[k] !== null && P.targets[k] !== null;
+  const need = `<div class="optrow"><span>Set aside ${fmt(P.needPer)} ${payday()}<small>${P.short ? "covers everything on your plan" : fmt(P.needPer - S.per) + " more than now"}</small></span><button class="pill ${P.short ? "" : "fill"}" data-fix="need">Do it</button></div>`;
+  openSheet(`<h2>${P.short ? "Make it fit" : "Close the gap"}</h2><p class="small">${esc(st.text)}</p>
+    <div>${(!P.short && S.per < P.needPer ? need : "")
+      + IFS.map((w,i) => `<div class="optrow"><span>${esc(w.label)}<small>${w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "puts it within reach" : span(w.gain) + " sooner"}</small></span><button class="pill" data-fix="${i}">Do it</button></div>`).join("")
+      + (P.short ? need : "")
+      + (late ? `<div class="optrow"><span>Move my date to ${monLong(P.ready[k])}<small>keep setting aside ${fmt(S.per)}</small></span><button class="pill" data-fix="move">Do it</button></div>` : "")}</div>
+    <div class="acts"><button class="link" data-close>Close</button></div>`);
+}
+function applyFix(v){ keep();
+  if (v === "need") S.per = P.needPer;
+  else if (v === "move") S.goals.forEach((g,k) => { if (P.targets[k] !== null && P.ready[k] !== null && P.ready[k] > P.targets[k]) g.am = NOW + P.ready[k]; });
+  else if (IFS[+v]) IFS[+v].fn(S);
+  commit(); }
+function settingsSheet(){
+  openSheet(`<h2>Plan settings</h2>
+    <div class="ctl"><label class="lbl" for="setBal">Already saved</label><div class="money"><span>$</span><input id="setBal" inputmode="numeric" value="${Math.round(S.bal)}"></div></div>
+    <div class="pair"><div class="ctl"><label class="lbl" for="setCity">Prices for</label><select class="sel" id="setCity"><option value="ny">New York</option><option value="la">Los Angeles</option><option value="us">US typical</option></select></div>
+      <div class="ctl"><label class="lbl" for="setApy">Savings rate (APY)</label><div class="money"><input id="setApy" inputmode="decimal" value="${Number(S.apy).toFixed(2)}"><span>%</span></div></div></div>
+    <p class="small">The rate is a placeholder, not an offer. Face Fund is a financial technology company, not a bank. Savings would sit in your own account at a partner bank, Member FDIC.</p>
+    <p class="small">Your plan is kept only in this browser. Connecting accounts here is a demonstration with sample transactions: no bank is contacted.</p>
+    <div class="acts"><button class="btn gold" data-close>Done</button></div>`);
+  $("setCity").value = S.city;
 }
 
 // ---------- events ----------
-const commit = () => { save(); render(); };
 const stepAmt = () => S.freq === 12 ? 25 : S.freq === 52 ? 5 : 10;
-$("less").onclick = () => { S.per = Math.max(0, S.per - stepAmt()); commit(); };
-$("more").onclick = () => { S.per += stepAmt(); commit(); };
+$("less").onclick = () => { S.per = Math.max(0, S.per - stepAmt()); undo = null; commit(); };
+$("more").onclick = () => { S.per += stepAmt(); undo = null; commit(); };
 $("per").addEventListener("input", () => { S.per = Math.round(num($("per"))); commit(); });
-$("freq").addEventListener("change", () => { const old = S.freq; S.freq = +$("freq").value; S.per = Math.round(S.per*old/S.freq/5)*5; commit(); });
-$("bal").addEventListener("input", () => { S.bal = num($("bal")); commit(); });
-$("apy").addEventListener("input", () => { S.apy = Math.min(15, num($("apy"))); commit(); });
-["per","bal","apy"].forEach(id => $(id).addEventListener("blur", render));
-$("city").addEventListener("change", () => { S.city = $("city").value;
-  S.routine.forEach(it => { if (!it.custom && it.k !== "custom") it.price = price(ROUTINE, it.k, S.city); });
-  S.goals.forEach(g => { if (!g.custom && g.k !== "custom") g.base = price(BIG, g.k, S.city); }); commit(); });
-$("acts").addEventListener("click", e => { const a = e.target.dataset.act; if (!a) return;
-  if (a === "need") S.per = P.needPer;
-  if (a === "move") S.goals.forEach((g,k) => { if (P.targets[k] !== null && P.ready[k] !== null && P.ready[k] > P.targets[k]) g.am = NOW + P.ready[k]; });
-  commit(); });
-$("ifs").addEventListener("click", e => { const i = e.target.dataset.if; if (i === undefined) return; IFS[+i].fn(S); commit(); });
-
+$("per").addEventListener("blur", render);
+$("freq").addEventListener("change", () => { const o = S.freq; S.freq = +$("freq").value; S.per = Math.round(S.per*o/S.freq/5)*5; commit(); });
+$("settingsBtn").onclick = () => { mode = "settings"; settingsSheet(); };
+const startConnect = () => { mode = "connect"; conn = {step:0, bank:"", on:new Set(SPEND.filter(g => g.on).map(g => g.id))}; connectSheet(); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.go) return go(d.go);
+  if (d.open === "fix"){ mode = "fix"; return fixSheet(); }
+  if (d.if !== undefined) return applyFix(d.if);
+  if ("undo" in d && !b.closest("#thread")){ if (undo){ S = JSON.parse(undo); undo = null; commit(); } return; }
+  if ("connect" in d || b.id === "connectBtn") return startConnect();
+  if (b.id === "reviewBtn"){ mode = "connect"; conn = {step:1, bank:S.spend.bank, on:new Set(S.spend.on)}; return connectSheet(); }
+  if (b.id === "disconnectBtn"){ S.spend = null; return commit(); }
+  if (d.month !== undefined){ selMonth = +d.month; return renderRoutine(); }
+  if (d.routine && !b.closest("#routine")){ mode = "routine"; draft = Object.assign({}, S.routine.find(x => String(x.id) === d.routine)); return routineSheet(); }
+  if (d.goal && !b.closest("#goals")){ mode = "goal"; draft = Object.assign({}, S.goals.find(x => String(x.id) === d.goal)); return goalSheet(); }
+});
 // ---------- sheets ----------
 let draft = null, mode = null, stepN = 0;
 const months = sel => Array.from({length:61}, (_,m) => `<option value="${m}" ${m === sel ? "selected" : ""}>${m ? monYr(m) : "This month"}</option>`).join("");
@@ -538,7 +544,7 @@ function finishSetup(){
   S = Object.assign(example(), {city:setup.city, per:Math.round(num($("sPer"))), freq:+$("sFreq").value, bal:num($("sBal")), seq:20,
     routine:[...setup.r].map(k => { const t = ROUTINE.find(x => x.k === k); return {id:id++, k, nm:t.nm, price:price(ROUTINE,k,setup.city), am:NOW + (off++), every:t.every, custom:false}; }),
     goals:setup.g ? [{id:id++, k:setup.g, nm:BIG.find(x => x.k === setup.g).nm, base:price(BIG,setup.g,setup.city), recovery:0, timeoff:0, buffer:0, am:setup.w ? NOW + setup.w : null, custom:false}] : []});
-  closeSheet(); commit(); window.scrollTo({top:0});
+  closeSheet(); CHAT = []; go("plan"); commit(); window.scrollTo({top:0});
 }
 
 $("sheet").addEventListener("input", e => { if (mode === "goal" && e.target.dataset.sum !== undefined){ readGoal(); $("fTotal").textContent = fmt(goalCost(draft)); if (e.target.id === "fBase") draft.custom = true; }
@@ -581,20 +587,6 @@ function spendStats(groups){
   groups.forEach(g => { for (let i = 0; i < g.count; i++){ const ago = g.last + i*(g.every || 0); if (ago <= 11){ monthly[11-ago] += g.each; total += g.each; visits++; } } });
   return {monthly, total, visits};
 }
-function renderSpend(){
-  if (!S.spend){ $("spendSec").innerHTML = `<div class="connect"><p class="eyebrow" style="color:var(--gold)">Start from what you already spend</p><h3>See your last 12 months of beauty spend.</h3>
-    <p>Connect a card and the planner finds your treatments, what each one cost and how often you go, then builds your routine from it. Read-only. It can never move money.</p>
-    <div class="acts"><button class="btn gold" id="connectBtn">Connect my accounts</button></div><p class="small" style="color:inherit;opacity:.7">Demo: uses sample transactions.</p></div>`; return; }
-  const gs = picked(), st = spendStats(gs), max = Math.max(1, ...st.monthly), top = [...gs].sort((a,b) => b.each*b.count - a.each*a.count)[0];
-  const lab = Array.from({length:12}, (_,i) => mon(i-11).slice(0,1));
-  $("spendSec").innerHTML = `<header><h2>What you already spend</h2><span class="chip none">Sample data</span></header>
-    <div class="spend"><div><p class="big num">${fmt(st.total)}</p><p class="small num">${st.visits} visits in the last 12 months · ${fmt(st.total/12)} a month on average</p></div>
-      <div><div class="bars" role="img" aria-label="Spend by month, last 12 months">${st.monthly.map(v => `<i style="height:${v/max*100}%" title="${fmt(v)}"></i>`).join("")}</div><div class="barlab">${lab.map(l => `<span>${l}</span>`).join("")}</div></div>
-      <ul class="facts3">${top ? `<li>${esc(top.what)} at ${esc(top.merchant)} is your biggest line: <b class="num">${fmt(top.each*top.count)}</b> across ${top.count} ${top.count > 1 ? "visits" : "visit"}.</li>` : ""}
-        <li>Your routine below is built from these, so the number above reflects what you really pay.</li>
-        ${IFS.length ? `<li>Quickest lever: ${esc(IFS[0].label.charAt(0).toLowerCase() + IFS[0].label.slice(1))}, which ${IFS[0].save ? "frees " + fmt(IFS[0].save) + " a payday" : "brings " + esc(S.goals[0].nm) + (IFS[0].gain ? " " + IFS[0].gain + (IFS[0].gain > 1 ? " months" : " month") + " closer" : " within reach")}.</li>` : ""}</ul>
-      <div class="acts"><button class="btn sm ghost" id="reviewBtn">Review what we found</button><button class="link" id="disconnectBtn">Disconnect</button></div></div>`;
-}
 let conn = null;
 function connectSheet(){
   if (conn.step === 0) return openSheet(`<h2>Connect an account</h2><p class="small">In the live product this opens a secure bank connection. Here, pick a sample account to see how it works. Nothing real is connected.</p>
@@ -615,16 +607,6 @@ function buildFromSpend(){
     return {id:++id, k:g.k || "custom", nm:g.what, price:g.each, am:NOW + rel, every:g.every, custom:true}; });
   S.seq = id; S.spend = {bank:conn.bank, on:[...conn.on]}; closeSheet(); commit();
 }
-$("spendSec").addEventListener("click", e => {
-  if (e.target.id === "connectBtn"){ mode = "connect"; conn = {step:0, bank:"", on:new Set(SPEND.filter(g => g.on).map(g => g.id))}; connectSheet(); }
-  if (e.target.id === "reviewBtn"){ mode = "connect"; conn = {step:1, bank:S.spend.bank, on:new Set(S.spend.on)}; connectSheet(); }
-  if (e.target.id === "disconnectBtn"){ S.spend = null; commit(); }
-});
-
-// ---------- chat ----------
-let CHAT = [], sampler = null, undo = null, busy = false;
-(async () => { try { sampler = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch(e) { sampler = null; } })();
-const QUICK = ["What's the fastest way to my goal?", "Can I add a treatment and still hit my date?", "What if I waited one more year?"];
 const brief = () => ({ today: monYr(0), set_aside: S.per, how_often: FREQ[S.freq], already_saved: Math.round(S.bal),
   number_needed: P.needPer, routine_share: P.routinePer, routine_covered: !P.short,
   routine: S.routine.map(it => ({name: it.nm, price: it.price, every_months: it.every, next: monYr(Math.max(0, nextOf(it))), per_year: Math.round(it.every ? it.price*12/it.every : it.price)})),
@@ -637,62 +619,82 @@ Write 2 to 4 short sentences in plain, warm language, with the actual dollar amo
 If she asks you to change something, or says yes to a change you suggested, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical "what if": answer from the numbers, and offer to make the change.`;
 const find = (list, name) => list.find(x => x.nm.toLowerCase().includes(String(name || "").toLowerCase().split(" ")[0]));
 const changed = () => { commit(); return {done: true, plan_now: brief()}; };
-const keep = () => { if (!undo) undo = JSON.stringify(S); };
 const TOOLS = [
   {name:"set_amount", description:"Change how much she sets aside each pay period.", inputSchema:{type:"object", properties:{amount:{type:"number"}}, required:["amount"]},
-   execute: i => { const a = Math.round(Number(i.amount)); if (!(a >= 0 && a < 100000)) throw new Error("amount out of range"); keep(); S.per = a; return changed(); }},
+   execute: i => { const a = Math.round(Number(i.amount)); if (!(a >= 0 && a < 100000)) throw new Error("amount out of range"); S.per = a; return changed(); }},
   {name:"set_goal_date", description:"Move the date she wants a big goal by. months_from_now is counted from today; use null for no date.", inputSchema:{type:"object", properties:{goal:{type:"string"}, months_from_now:{type:["number","null"]}}, required:["goal","months_from_now"]},
-   execute: i => { const g = find(S.goals, i.goal); if (!g) throw new Error("no such goal"); keep(); g.am = i.months_from_now === null ? null : NOW + Math.max(0, Math.min(240, Math.round(Number(i.months_from_now)))); return changed(); }},
+   execute: i => { const g = find(S.goals, i.goal); if (!g) throw new Error("no such goal"); g.am = i.months_from_now === null ? null : NOW + Math.max(0, Math.min(240, Math.round(Number(i.months_from_now)))); return changed(); }},
   {name:"change_treatment", description:"Change how often a routine treatment happens (every_months 1 to 12), or remove it from the routine with every_months 0.", inputSchema:{type:"object", properties:{treatment:{type:"string"}, every_months:{type:"number"}}, required:["treatment","every_months"]},
-   execute: i => { const t = find(S.routine, i.treatment); if (!t) throw new Error("no such treatment"); const e = Math.round(Number(i.every_months)); if (!(e >= 0 && e <= 12)) throw new Error("every_months out of range"); keep(); if (e === 0) S.routine = S.routine.filter(x => x !== t); else t.every = e; return changed(); }},
+   execute: i => { const t = find(S.routine, i.treatment); if (!t) throw new Error("no such treatment"); const e = Math.round(Number(i.every_months)); if (!(e >= 0 && e <= 12)) throw new Error("every_months out of range"); if (e === 0) S.routine = S.routine.filter(x => x !== t); else t.every = e; return changed(); }},
   {name:"add_savings", description:"Add a one-time amount to what she has already saved, such as a bonus or tax refund.", inputSchema:{type:"object", properties:{amount:{type:"number"}}, required:["amount"]},
-   execute: i => { const a = Math.round(Number(i.amount)); if (!(a > 0 && a < 1000000)) throw new Error("amount out of range"); keep(); S.bal += a; return changed(); }}
+   execute: i => { const a = Math.round(Number(i.amount)); if (!(a > 0 && a < 1000000)) throw new Error("amount out of range"); S.bal += a; return changed(); }}
 ];
-function localAnswer(){
-  const g = S.goals[0], k = 0;
-  let t = `The concierge isn't connected in this preview, so here is the short version from your plan. Your number is ${fmt(P.needPer)} ${FREQ[S.freq]}, of which ${fmt(P.routinePer)} keeps up your routine.`;
-  if (g) t += ` ${g.nm} is ${P.ready[k] === null ? "out of reach at what you set aside now" : "funded in " + monYr(P.ready[k])}.`;
-  if (IFS[0]) t += ` Your quickest lever: ${IFS[0].label.toLowerCase()}${IFS[0].save ? ", which frees " + fmt(IFS[0].save) + " a payday" : IFS[0].gain ? ", " + IFS[0].gain + (IFS[0].gain > 1 ? " months" : " month") + " sooner" : ""}.`;
-  return t;
+
+// ---------- ask ----------
+const say = (role, content, extra) => { CHAT.push(Object.assign({role, content}, extra || {})); };
+function optionList(trimOnly){ const out = [];
+  if (!trimOnly && S.per < P.needPer) out.push({label:`Set aside ${fmt(P.needPer)} ${payday()}`, sub:P.short ? "covers everything on your plan" : `${fmt(P.needPer - S.per)} more than now`, fn:s => { s.per = P.needPer; }});
+  IFS.filter(w => !trimOnly || /Stretch|Pause/.test(w.label)).slice(0, 3).forEach(w => out.push({label:w.label, sub:w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "puts it within reach" : span(w.gain) + " sooner", fn:w.fn}));
+  return out; }
+function seedChat(){
+  if (CHAT.length) return; const st = status();
+  if (S.spend){ const gs = picked(), s = spendStats(gs); say("assistant", "", {kind:"spend", total:s.total, lines:gs.map(x => ({what:short(x.what), amt:x.each*x.count}))}); }
+  say("assistant", st.text + (st.kind === "late" ? " Want to close the gap?" : st.kind === "short" ? " Want to see what would make it fit?" : " Ask me what a change would do, or tell me to make one."));
 }
-function chatSheet(){
-  openSheet(`<h2>Ask about your plan</h2><div class="msgs" id="msgs"></div>
-    <div class="picks" id="quickQ">${QUICK.map((q,i) => `<button class="pick" data-q="${i}">${esc(q)}</button>`).join("")}</div>
-    <div class="ask"><input id="chatIn" maxlength="300" placeholder="Ask about money or timing" autocomplete="off"><button class="btn gold sm" data-send>Send</button></div>
-    <div class="acts"><span class="small">Answers come from your plan. Not medical or financial advice.</span><button class="link" data-close>Close</button></div>`);
-  paintChat();
-}
+function quickReplies(){ const k = status().kind;
+  return k === "late" ? ["Yes, show me how", "What can I trim?", "What if I waited a year?"] : k === "short" ? ["Show me what to trim", "What would cover everything?"] : ["How could I get there sooner?", "Can I add a treatment?", "What's my next visit?"]; }
 function paintChat(){
-  const box = $("msgs"); if (!box) return; box.textContent = "";
-  if (!CHAT.length){ const d = document.createElement("p"); d.className = "small"; d.textContent = "Ask what a change would do to your dates, or tell it to make one."; box.appendChild(d); }
-  CHAT.forEach(m => { const d = document.createElement("div"); d.className = "msg " + m.role; d.textContent = m.content || (m.pending ? "Thinking…" : ""); box.appendChild(d); });
-  if (undo && !busy){ const b = document.createElement("button"); b.className = "link"; b.dataset.undo = ""; b.textContent = "Undo the change to my plan"; b.style.justifySelf = "start"; box.appendChild(b); }
-  box.scrollTop = box.scrollHeight; $("quickQ").hidden = CHAT.length > 0;
+  const box = $("thread"); box.textContent = "";
+  CHAT.forEach((m,mi) => { const d = document.createElement("div"); d.className = "bub " + m.role;
+    if (m.kind === "spend"){ const mx = Math.max(1, ...m.lines.map(l => l.amt)); d.classList.add("rich");
+      d.innerHTML = `You spent <b class="n">${fmt(m.total)}</b> on your face last year. Here's where it went.<div class="mini">${m.lines.map(l => `<div><span>${esc(l.what)}</span><i style="width:${l.amt/mx*100}%"></i><span>${fmt(l.amt)}</span></div>`).join("")}</div>`; }
+    else if (m.kind === "options"){ d.classList.add("rich"); d.innerHTML = esc(m.content) + m.opts.map((o,oi) => `<div class="optrow"><span>${esc(o.label)}<small>${esc(o.sub)}</small></span>${m.done === undefined ? `<button class="pill ${oi ? "" : "fill"}" data-opt="${mi}:${oi}">Do it</button>` : m.done === oi ? `<span class="chip ok">Done</span>` : ""}</div>`).join(""); }
+    else d.textContent = m.content || (m.pending ? "Thinking…" : "");
+    box.appendChild(d);
+    if (m.undoable && undo && mi === CHAT.length - 1){ const b = document.createElement("button"); b.className = "link"; b.dataset.undo = ""; b.textContent = "Undo that"; b.style.justifySelf = "start"; box.appendChild(b); } });
+  $("replies").innerHTML = busy ? "" : quickReplies().map(q => `<button class="pill quiet" data-q="${esc(q)}" style="padding:8px 14px;font-size:.84rem">${esc(q)}</button>`).join("");
+  if (tab === "ask" && CHAT.length > 2) window.scrollTo({top:document.body.scrollHeight});
 }
+function localAnswer(){ const st = status(); let t = st.text; if (IFS[0]) t += ` Your quickest lever: ${lower(IFS[0].label)}.`; return t + " (The live concierge isn't connected on this page.)"; }
 async function ask(q){
-  q = String(q || "").trim(); if (!q || busy) return; busy = true; undo = null;
-  CHAT.push({role:"user", content:q}); const a = {role:"assistant", content:"", pending:true}; CHAT.push(a); paintChat();
-  if (!sampler){ a.content = localAnswer(); }
+  q = String(q || "").trim(); if (!q || busy) return;
+  say("user", q);
+  if (/show me (how|what)|what can i trim|get there sooner|cover everything/i.test(q)){ const trim = /trim/i.test(q), opts = optionList(trim);
+    say("assistant", opts.length ? (trim ? "Here's what trimming would do:" : status().kind === "short" ? "Each of these makes it fit:" : "Here are your options:") : "There's nothing to change. You're on track.", opts.length ? {kind:"options", opts} : null); return paintChat(); }
+  const a = {role:"assistant", content:"", pending:true}; CHAT.push(a); busy = true; undo = null; paintChat();
+  const before = JSON.stringify(S);
+  if (!sampler) a.content = localAnswer();
   else try {
-    const hist = CHAT.slice(0, -1).filter(m => m.content), last = hist.length - 1;
+    const hist = CHAT.slice(0, -1).filter(m => m.content && !m.kind); while (hist.length && hist[0].role !== "user") hist.shift();
+    const last = hist.length - 1;
     const msgs = hist.map((m,i) => ({role:m.role, content:(i === 0 ? RULES + "\n\n" : "") + (i === last ? "CURRENT PLAN:\n" + JSON.stringify(brief()) + "\n\nHER MESSAGE: " : "") + m.content}));
     const r = await sampler(msgs, {cache:false, tools:TOOLS, onText:u => { a.content = u.text; paintChat(); }});
     a.content = r.text || a.content || "Done.";
   } catch(e) { a.content = e && e.code === "not_granted" ? "Chat is switched off for this page." : e && e.code === "rate_limited" ? "Too many questions at once. Give it a minute and ask again." : (e && e.text) || "That didn't go through. Ask again."; }
-  a.pending = false; busy = false; paintChat();
+  a.pending = false; busy = false;
+  if (JSON.stringify(S) !== before){ undo = before; a.undoable = true; }
+  paintChat();
 }
-$("askBtn").onclick = () => { mode = "chat"; chatSheet(); const i = $("chatIn"); if (i && innerWidth > 900) i.focus(); };
-$("sheet").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "chatIn"){ const v = e.target.value; e.target.value = ""; ask(v); } });
+$("sendBtn").onclick = () => { const i = $("chatIn"), v = i.value; i.value = ""; ask(v); };
+$("chatIn").addEventListener("keydown", e => { if (e.key === "Enter"){ const v = e.target.value; e.target.value = ""; ask(v); } });
+$("replies").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q); });
+$("thread").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if ("undo" in b.dataset){ if (undo){ S = JSON.parse(undo); undo = null; commit(); say("assistant", "Undone. " + status().text); paintChat(); } return; }
+  if (b.dataset.opt){ const [mi, oi] = b.dataset.opt.split(":").map(Number), m = CHAT[mi]; keep(); m.opts[oi].fn(S); m.done = oi; commit(); say("assistant", "Done. " + status().text, {undoable:true}); paintChat(); } });
+// sheet extras: connect steps, fix options, settings fields
 $("sheet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.q !== undefined) return ask(QUICK[+d.q]);
-  if ("send" in d){ const i = $("chatIn"), v = i.value; i.value = ""; return ask(v); }
-  if ("undo" in d){ S = JSON.parse(undo); undo = null; commit(); CHAT.push({role:"assistant", content:"Undone. Your plan is back to how it was."}); return paintChat(); }
   if (d.bank){ conn.bank = d.bank; conn.step = 1; return connectSheet(); }
   if (d.found){ conn.on.has(d.found) ? conn.on.delete(d.found) : conn.on.add(d.found); return connectSheet(); }
-  if ("build" in d) return buildFromSpend();
-});
+  if ("build" in d){ CHAT = []; return buildFromSpend(); }
+  if (d.fix !== undefined){ applyFix(d.fix); return closeSheet(); } });
+$("sheet").addEventListener("input", e => { if (mode !== "settings") return;
+  if (e.target.id === "setBal") S.bal = num(e.target); if (e.target.id === "setApy") S.apy = Math.min(15, num(e.target));
+  save(); P = plan(S); IFS = whatIfs(S, P); renderPlan(); renderRoutine(); renderGoals(); renderPin(); });
+$("sheet").addEventListener("change", e => { if (e.target.id !== "setCity") return; S.city = e.target.value;
+  S.routine.forEach(it => { if (!it.custom && it.k !== "custom") it.price = price(ROUTINE, it.k, S.city); });
+  S.goals.forEach(g => { if (!g.custom && g.k !== "custom") g.base = price(BIG, g.k, S.city); }); commit(); });
 
-render();
+const h0 = (location.hash || "").slice(1); render(); go(["plan","routine","goals","ask"].includes(h0) ? h0 : "plan");
 </script>
 </body>
 </html>
