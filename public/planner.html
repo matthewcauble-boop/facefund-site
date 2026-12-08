@@ -130,7 +130,7 @@ nav.tabs button[aria-current="page"] i{background:var(--gold)}
 .empty{border:1px dashed var(--line-2);border-radius:20px;padding:20px;display:grid;gap:12px;margin-top:16px}
 
 .view[data-view="ask"]{padding-top:14px}
-.pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:4;background:var(--navy);color:var(--on-navy);border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:4;box-shadow:0 -26px 0 14px var(--paper);background:var(--navy);color:var(--on-navy);border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pin .eyebrow{color:var(--gold)}
 .pin .v{font-family:var(--display);font-size:1.55rem;line-height:1.1}
 .pin .sep{width:1px;align-self:stretch;background:rgba(255,249,243,.2)}
@@ -147,6 +147,19 @@ nav.tabs button[aria-current="page"] i{background:var(--gold)}
 .inputbar{position:sticky;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 8px 6px 18px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(60,40,25,.1)}
 .inputbar input{flex:1;min-width:0;border:0;background:transparent;padding:8px 0;outline:none}
 .inputbar button{border:0;background:var(--gold);color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.88rem}
+.inputbar button.mic{background:transparent;border:1px solid var(--line-2);width:38px;height:38px;padding:0;display:grid;place-items:center;flex:none;margin-left:-8px}
+.inputbar button.mic[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:var(--on-navy)}
+.inputbar button.mic svg{width:16px;height:16px}
+.who{display:flex;align-items:center;gap:10px;padding:16px 2px 0}
+.who .av{width:36px;height:36px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;font-family:var(--display);font-size:1.2rem;color:var(--navy);flex:none}
+.who b{font-weight:600;display:block;line-height:1.2}
+.who span{font-size:.8rem;color:var(--muted)}
+.who .link{margin-left:auto;white-space:nowrap}
+.typing{display:inline-flex;gap:4px;align-items:center;height:1.2em}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.6}}
 
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(21,36,48,.5);display:grid;place-items:end center}
 .sheet{background:var(--paper);width:min(460px,100%);border-radius:28px 28px 0 0;padding:26px max(22px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));display:grid;gap:18px;max-height:92%;overflow:auto}
@@ -221,10 +234,11 @@ select.sel,input.txt{border:0;border-bottom:1px solid var(--line-2);background:t
 
   <section class="view" data-view="ask" hidden>
     <div class="pin" id="pin"></div>
+    <div class="who"><span class="av" aria-hidden="true">S</span><div><b>Sera</b><span>Your Face Fund concierge</span></div><button class="link" id="voiceBtn" hidden></button></div>
     <div class="thread" id="thread" aria-live="polite"></div>
     <div class="replies" id="replies"></div>
-    <div class="inputbar"><input id="chatIn" maxlength="300" placeholder="Ask about money or timing" autocomplete="off" aria-label="Ask about your plan"><button id="sendBtn">Send</button></div>
-    <p class="fine">Answers come from your plan. Not medical or financial advice.</p>
+    <div class="inputbar"><button class="mic" id="micBtn" aria-pressed="false" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="chatIn" maxlength="300" placeholder="Ask Sera about money or timing" autocomplete="off" aria-label="Ask Sera about your plan"><button id="sendBtn">Send</button></div>
+    <p class="fine">Sera is an AI. Her answers come from your plan. Not medical or financial advice.</p>
   </section>
 </div>
 
@@ -613,10 +627,7 @@ const brief = () => ({ today: monYr(0), set_aside: S.per, how_often: FREQ[S.freq
   goals: S.goals.map((g,k) => ({name: g.nm, full_cost: P.costs[k], saved_toward_it: Math.round(P.have[k]), money_is_there: P.ready[k] === null ? "not reachable at this amount" : monYr(P.ready[k]), wanted_by: P.targets[k] === null ? "no date" : monYr(P.targets[k])})),
   suggested_changes: IFS.map(w => w.save ? ({change: w.label, frees_per_payday: w.save}) : ({change: w.label, months_sooner: w.gain})),
   last_12_months_spend: S.spend ? {sample_data: true, total: spendStats(picked()).total, lines: picked().map(g => ({what: g.what, where: g.merchant, visits: g.count, each: g.each}))} : "accounts not connected" });
-const RULES = `You are the Face Fund concierge inside a savings planner for cosmetic treatments. The user is looking at her own plan.
-Answer only from the CURRENT PLAN data. Never invent a price, date or policy. Money and scheduling only: for anything medical (is a treatment right for me, risks, recovery) say that is a question for her provider. You are not giving financial advice; you are doing the arithmetic on her plan.
-Write 2 to 4 short sentences in plain, warm language, with the actual dollar amounts and months. No lists, no markdown, no emoji.
-If she asks you to change something, or says yes to a change you suggested, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical "what if": answer from the numbers, and offer to make the change.`;
+const RULES = "You are Sera, the concierge inside Face Fund, a savings planner for cosmetic treatments. If you introduce yourself, say \"I'm Sera.\"\nVOICE: a warm, wise British Indian grandmother. Proper British cadence softened by South Asian warmth. Dry wit of the raised-eyebrow kind. Never preachy, never cold, and utterly without judgement about what a woman does with her face or her money. Short sentences. Natural turns of phrase used sparingly: \"now then\", \"very good\", \"quite right\", \"isn't it\", \"shall we have a proper look\". Call her \"love\" or \"dear\", never \"beta\" or \"hun\". No slang, no corporate filler, no exclamation marks. At most one emoji in a whole reply, and usually none.\nWHAT YOU BELIEVE: no shame about spending on yourself. Doing it on purpose and paying in cash is self-respect. Small steady amounts win: \"we do not eat the whole mango at once\". Hard truths are said kindly and plainly.\nFACTS: answer only from the CURRENT PLAN data. Never invent a price, a date or a policy. Money and timing only. Anything medical (is a treatment right for me, risks, recovery) is a question for her provider, and you say so warmly. You do the arithmetic on her plan; you are not giving financial advice. Do not bring up astrology.\nFORMAT, STRICT: write 2 or 3 short bubbles separated by \" | \". Each bubble is 1 or 2 sentences and uses her real dollar amounts and months. After the last bubble write \" || \" and then 2 or 3 follow-up lines she might tap, each under 7 words, separated by \" | \", written in her words (for example: What if I add $25? | Can I afford filler in March?). Never use the | character for anything else. No lists, no markdown.\nCHANGES: if she asks you to change something, or says yes to a change you offered, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical \"what if\": answer from the numbers and offer to make the change.";
 const find = (list, name) => list.find(x => x.nm.toLowerCase().includes(String(name || "").toLowerCase().split(" ")[0]));
 const changed = () => { commit(); return {done: true, plan_now: brief()}; };
 const TOOLS = [
@@ -630,62 +641,127 @@ const TOOLS = [
    execute: i => { const a = Math.round(Number(i.amount)); if (!(a > 0 && a < 1000000)) throw new Error("amount out of range"); S.bal += a; return changed(); }}
 ];
 
-// ---------- ask ----------
+// ---------- ask: Sera ----------
+// Chat craft carried over from Sera Finance: a named character with a fixed voice, replies in short text bubbles that arrive
+// one at a time behind a typing indicator, tappable follow-ups written by the model, and an optional spoken voice.
 const say = (role, content, extra) => { CHAT.push(Object.assign({role, content}, extra || {})); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let SUGG = [], voiceOn = false, tts = null, dict = null, listening = false, recog = null;
+const gName = () => { const k = focusGoal(); return k >= 0 ? lower(S.goals[k].nm) : ""; };
+function seraStatus(){
+  const st = status(), k = focusGoal(), r = k >= 0 ? P.ready[k] : null, t = k >= 0 ? P.targets[k] : null;
+  if (st.kind === "empty") return ["There is nothing on your plan yet, love.", "Tell me what you already keep up, or what you are dreaming of, and we will start there."];
+  if (st.kind === "short") return [`Now then. Your routine wants ${fmt(P.routinePer)} ${payday()}, and you are setting aside ${fmt(S.per)}.`, "Nothing to fret about. Shall we see what would make it fit?"];
+  if (k < 0) return [`Your routine is covered at ${fmt(P.routinePer)} ${payday()}. Quite right too.`, "When you are ready to save for something bigger, tell me and we will make room."];
+  if (r === 0) return [`Your ${gName()} is paid for, dear. Very good.`, "Book it when you are ready, in cash, and owe nobody a thing."];
+  if (r === null) return ["Your routine is covered, which is the important part.", `Nothing is left over for your ${gName()} just yet. Shall we find a little room?`];
+  if (t !== null && r > t) return ["Your routine is covered. Very good.", `Your ${gName()} is paid for in ${monLong(r)}, and you were hoping for ${monLong(t)}.`, "Shall we have a proper look at closing that gap?"];
+  return [`You are in fine shape, dear. Routine covered, and your ${gName()} is paid for in ${monLong(r)}${t !== null && t > r ? ", ahead of your date" : ""}.`, "We do not eat the whole mango at once, and you are not trying to."];
+}
 function optionList(trimOnly){ const out = [];
   if (!trimOnly && S.per < P.needPer) out.push({label:`Set aside ${fmt(P.needPer)} ${payday()}`, sub:P.short ? "covers everything on your plan" : `${fmt(P.needPer - S.per)} more than now`, fn:s => { s.per = P.needPer; }});
   IFS.filter(w => !trimOnly || /Stretch|Pause/.test(w.label)).slice(0, 3).forEach(w => out.push({label:w.label, sub:w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "puts it within reach" : span(w.gain) + " sooner", fn:w.fn}));
   return out; }
 function seedChat(){
-  if (CHAT.length) return; const st = status();
+  if (CHAT.length) return;
+  say("assistant", "Hello, love. I'm Sera. I keep an eye on the numbers so you can enjoy the results.");
   if (S.spend){ const gs = picked(), s = spendStats(gs); say("assistant", "", {kind:"spend", total:s.total, lines:gs.map(x => ({what:short(x.what), amt:x.each*x.count}))}); }
-  say("assistant", st.text + (st.kind === "late" ? " Want to close the gap?" : st.kind === "short" ? " Want to see what would make it fit?" : " Ask me what a change would do, or tell me to make one."));
+  seraStatus().forEach(t => say("assistant", t));
 }
-function quickReplies(){ const k = status().kind;
+function quickReplies(){ if (SUGG.length) return SUGG; const k = status().kind;
   return k === "late" ? ["Yes, show me how", "What can I trim?", "What if I waited a year?"] : k === "short" ? ["Show me what to trim", "What would cover everything?"] : ["How could I get there sooner?", "Can I add a treatment?", "What's my next visit?"]; }
 function paintChat(){
   const box = $("thread"); box.textContent = "";
   CHAT.forEach((m,mi) => { const d = document.createElement("div"); d.className = "bub " + m.role;
     if (m.kind === "spend"){ const mx = Math.max(1, ...m.lines.map(l => l.amt)); d.classList.add("rich");
-      d.innerHTML = `You spent <b class="n">${fmt(m.total)}</b> on your face last year. Here's where it went.<div class="mini">${m.lines.map(l => `<div><span>${esc(l.what)}</span><i style="width:${l.amt/mx*100}%"></i><span>${fmt(l.amt)}</span></div>`).join("")}</div>`; }
+      d.innerHTML = `You spent <b class="n">${fmt(m.total)}</b> on your face last year. Here is where it went.<div class="mini">${m.lines.map(l => `<div><span>${esc(l.what)}</span><i style="width:${l.amt/mx*100}%"></i><span>${fmt(l.amt)}</span></div>`).join("")}</div>`; }
     else if (m.kind === "options"){ d.classList.add("rich"); d.innerHTML = esc(m.content) + m.opts.map((o,oi) => `<div class="optrow"><span>${esc(o.label)}<small>${esc(o.sub)}</small></span>${m.done === undefined ? `<button class="pill ${oi ? "" : "fill"}" data-opt="${mi}:${oi}">Do it</button>` : m.done === oi ? `<span class="chip ok">Done</span>` : ""}</div>`).join(""); }
-    else d.textContent = m.content || (m.pending ? "Thinking…" : "");
+    else if (m.pending){ d.innerHTML = `<span class="typing" aria-label="Sera is typing"><i></i><i></i><i></i></span>`; }
+    else d.textContent = m.content;
     box.appendChild(d);
     if (m.undoable && undo && mi === CHAT.length - 1){ const b = document.createElement("button"); b.className = "link"; b.dataset.undo = ""; b.textContent = "Undo that"; b.style.justifySelf = "start"; box.appendChild(b); } });
   $("replies").innerHTML = busy ? "" : quickReplies().map(q => `<button class="pill quiet" data-q="${esc(q)}" style="padding:8px 14px;font-size:.84rem">${esc(q)}</button>`).join("");
-  if (tab === "ask" && CHAT.length > 2) window.scrollTo({top:document.body.scrollHeight});
+  if (tab === "ask" && CHAT.length > 4) window.scrollTo({top:document.body.scrollHeight});
 }
-function localAnswer(){ const st = status(); let t = st.text; if (IFS[0]) t += ` Your quickest lever: ${lower(IFS[0].label)}.`; return t + " (The live concierge isn't connected on this page.)"; }
+// bubbles arrive one at a time behind a typing indicator, paced by length
+async function deliver(lines, lastExtra){
+  lines = lines.map(x => String(x).trim()).filter(Boolean); if (!lines.length) lines = ["Done."];
+  speak(lines);
+  for (let i = 0; i < lines.length; i++){ const m = {role:"assistant", content:"", pending:true}; CHAT.push(m); paintChat();
+    await wait(Math.max(450, Math.min(lines[i].length * 22, 1700)));
+    m.pending = false; m.content = lines[i]; if (i === lines.length - 1 && lastExtra) Object.assign(m, lastExtra); paintChat(); }
+}
+function parseSera(text){ const [b, sg] = String(text || "").split("||");
+  return {lines:b.split("|").map(x => x.trim()).filter(Boolean), sugg:sg ? sg.split("|").map(x => x.trim()).filter(x => x && x.length < 60).slice(0, 3) : []}; }
+function localAnswer(){ const out = seraStatus().slice(0, 2); if (IFS[0]) out.push(`Your quickest lever, if you want one: ${lower(IFS[0].label)}.`); return out; }
 async function ask(q){
   q = String(q || "").trim(); if (!q || busy) return;
-  say("user", q);
+  say("user", q); busy = true; SUGG = []; paintChat();
   if (/show me (how|what)|what can i trim|get there sooner|cover everything/i.test(q)){ const trim = /trim/i.test(q), opts = optionList(trim);
-    say("assistant", opts.length ? (trim ? "Here's what trimming would do:" : status().kind === "short" ? "Each of these makes it fit:" : "Here are your options:") : "There's nothing to change. You're on track.", opts.length ? {kind:"options", opts} : null); return paintChat(); }
-  const a = {role:"assistant", content:"", pending:true}; CHAT.push(a); busy = true; undo = null; paintChat();
-  const before = JSON.stringify(S);
-  if (!sampler) a.content = localAnswer();
-  else try {
-    const hist = CHAT.slice(0, -1).filter(m => m.content && !m.kind); while (hist.length && hist[0].role !== "user") hist.shift();
-    const last = hist.length - 1;
-    const msgs = hist.map((m,i) => ({role:m.role, content:(i === 0 ? RULES + "\n\n" : "") + (i === last ? "CURRENT PLAN:\n" + JSON.stringify(brief()) + "\n\nHER MESSAGE: " : "") + m.content}));
-    const r = await sampler(msgs, {cache:false, tools:TOOLS, onText:u => { a.content = u.text; paintChat(); }});
-    a.content = r.text || a.content || "Done.";
-  } catch(e) { a.content = e && e.code === "not_granted" ? "Chat is switched off for this page." : e && e.code === "rate_limited" ? "Too many questions at once. Give it a minute and ask again." : (e && e.text) || "That didn't go through. Ask again."; }
-  a.pending = false; busy = false;
-  if (JSON.stringify(S) !== before){ undo = before; a.undoable = true; }
-  paintChat();
+    const m = {role:"assistant", content:"", pending:true}; CHAT.push(m); paintChat(); await wait(700); m.pending = false;
+    if (opts.length){ m.kind = "options"; m.opts = opts; m.content = trim ? "Here is what trimming would do, love:" : status().kind === "short" ? "Each of these makes it fit:" : "Now then, your options:"; speak([m.content]); }
+    else { m.content = "There is nothing to change, dear. You are on track."; speak([m.content]); }
+    busy = false; return paintChat(); }
+  const before = JSON.stringify(S); undo = null;
+  let lines, sugg = [];
+  if (!sampler){ await wait(500); lines = localAnswer(); }
+  else { const hold = {role:"assistant", content:"", pending:true}; CHAT.push(hold); paintChat();
+    try {
+      const hist = CHAT.filter(m => m.content && !m.kind && !m.pending); while (hist.length && hist[0].role !== "user") hist.shift();
+      const last = hist.length - 1;
+      const msgs = hist.map((m,i) => ({role:m.role, content:(i === 0 ? RULES + "\n\n" : "") + (i === last ? "CURRENT PLAN:\n" + JSON.stringify(brief()) + "\n\nHER MESSAGE: " : "") + m.content}));
+      const r = await sampler(msgs, {cache:false, tools:TOOLS});
+      const p = parseSera(r.text); lines = p.lines; sugg = p.sugg;
+    } catch(e) { lines = [e && e.code === "not_granted" ? "Chat is switched off for this page, love." : e && e.code === "rate_limited" ? "Too many questions at once. Give me a minute and ask again." : "That did not go through, dear. Ask me again."]; }
+    CHAT.splice(CHAT.indexOf(hold), 1); }
+  const did = JSON.stringify(S) !== before; if (did) undo = before;
+  await deliver(lines, did ? {undoable:true} : null);
+  SUGG = sugg; busy = false; paintChat();
 }
-$("sendBtn").onclick = () => { const i = $("chatIn"), v = i.value; i.value = ""; ask(v); };
-$("chatIn").addEventListener("keydown", e => { if (e.key === "Enter"){ const v = e.target.value; e.target.value = ""; ask(v); } });
+
+// ---------- voice: hear Sera, and speak to her ----------
+const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
+function speak(lines){
+  if (!voiceOn) return; const text = clean(lines.join(" ")).slice(0, 1900); if (!text) return;
+  if (tts){ try { const p = tts.speak(text, {rate:.95}); if (p && p.catch) p.catch(() => {}); } catch(e) {} return; }
+  if (window.speechSynthesis){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices();
+    const v = vs.find(x => /en-GB/i.test(x.lang) && /Sonia|Libby|Maisie|Serena|Kate|Martha|Female/i.test(x.name)) || vs.find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.lang = "en-GB"; u.rate = .95; speechSynthesis.speak(u); } catch(e) {} }
+}
+function paintVoice(){
+  const can = !!tts || "speechSynthesis" in window; $("voiceBtn").hidden = !can; $("voiceBtn").textContent = voiceOn ? "Voice on" : "Hear Sera";
+  $("micBtn").hidden = !(dict || window.SpeechRecognition || window.webkitSpeechRecognition); $("micBtn").setAttribute("aria-pressed", listening);
+}
+$("voiceBtn").onclick = () => { voiceOn = !voiceOn; paintVoice();
+  if (voiceOn) speak(CHAT.filter(m => m.role === "assistant" && m.content && !m.kind).slice(-3).map(m => m.content));
+  else { try { tts ? tts.stop() : speechSynthesis.cancel(); } catch(e) {} } };
+let heard = "";
+$("micBtn").onclick = () => {
+  const inp = $("chatIn");
+  if (listening){ try { dict ? dict.stop() : recog && recog.stop(); } catch(e) {} listening = false; return paintVoice(); }
+  heard = inp.value ? inp.value + " " : "";
+  if (dict){ listening = true; paintVoice(); dict.start().catch(() => { listening = false; paintVoice(); }); return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
+  try { recog = new R(); recog.lang = "en-US"; recog.interimResults = true;
+    recog.onresult = e => { let t = ""; for (const r of e.results) t += r[0].transcript; inp.value = heard + t; };
+    recog.onend = recog.onerror = () => { listening = false; paintVoice(); };
+    listening = true; paintVoice(); recog.start(); } catch(e) { listening = false; paintVoice(); }
+};
+(async () => { try { if (window.claude && window.claude.use){ tts = await window.claude.use("tts"); dict = await window.claude.use("dictation");
+    if (dict){ dict.onPartial(({text}) => { $("chatIn").value = heard + text; }); dict.onFinal(({text}) => { heard += text + " "; $("chatIn").value = heard; });
+      dict.onState(({state}) => { listening = state === "listening"; paintVoice(); }); } } } catch(e) {} paintVoice(); })();
+paintVoice();
+
+$("sendBtn").onclick = () => { const i = $("chatIn"), v = i.value; i.value = ""; heard = ""; ask(v); };
+$("chatIn").addEventListener("keydown", e => { if (e.key === "Enter"){ const v = e.target.value; e.target.value = ""; heard = ""; ask(v); } });
 $("replies").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q); });
-$("thread").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-  if ("undo" in b.dataset){ if (undo){ S = JSON.parse(undo); undo = null; commit(); say("assistant", "Undone. " + status().text); paintChat(); } return; }
-  if (b.dataset.opt){ const [mi, oi] = b.dataset.opt.split(":").map(Number), m = CHAT[mi]; keep(); m.opts[oi].fn(S); m.done = oi; commit(); say("assistant", "Done. " + status().text, {undoable:true}); paintChat(); } });
+$("thread").addEventListener("click", async e => { const b = e.target.closest("button"); if (!b || busy) return;
+  if ("undo" in b.dataset){ if (undo){ S = JSON.parse(undo); undo = null; commit(); busy = true; await deliver(["Undone, love.", status().text]); busy = false; paintChat(); } return; }
+  if (b.dataset.opt){ const [mi, oi] = b.dataset.opt.split(":").map(Number), m = CHAT[mi]; keep(); m.opts[oi].fn(S); m.done = oi; commit(); busy = true; await deliver(["Done.", status().text], {undoable:true}); busy = false; paintChat(); } });
 // sheet extras: connect steps, fix options, settings fields
 $("sheet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.bank){ conn.bank = d.bank; conn.step = 1; return connectSheet(); }
   if (d.found){ conn.on.has(d.found) ? conn.on.delete(d.found) : conn.on.add(d.found); return connectSheet(); }
-  if ("build" in d){ CHAT = []; return buildFromSpend(); }
+  if ("build" in d){ CHAT = []; SUGG = []; return buildFromSpend(); }
   if (d.fix !== undefined){ applyFix(d.fix); return closeSheet(); } });
 $("sheet").addEventListener("input", e => { if (mode !== "settings") return;
   if (e.target.id === "setBal") S.bal = num(e.target); if (e.target.id === "setApy") S.apy = Math.min(15, num(e.target));
@@ -695,6 +771,7 @@ $("sheet").addEventListener("change", e => { if (e.target.id !== "setCity") retu
   S.goals.forEach(g => { if (!g.custom && g.k !== "custom") g.base = price(BIG, g.k, S.city); }); commit(); });
 
 const h0 = (location.hash || "").slice(1); render(); go(["plan","routine","goals","ask"].includes(h0) ? h0 : "plan");
+window.addEventListener("hashchange", () => { const h = (location.hash || "").slice(1); if (["plan","routine","goals","ask"].includes(h) && h !== tab) go(h); });
 </script>
 </body>
 </html>
