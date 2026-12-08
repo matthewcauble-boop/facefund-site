@@ -155,6 +155,10 @@ nav.tabs button[aria-current="page"] i{background:var(--gold)}
 .who b{font-weight:600;display:block;line-height:1.2}
 .who span{font-size:.8rem;color:var(--muted)}
 .who .link{margin-left:auto;white-space:nowrap}
+.note{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;background:var(--good-soft);border-color:transparent}
+.note p{font-size:.9rem;min-width:0}
+.note p b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--good);font-weight:600}
+.hint{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:2px 2px 8px}
 .typing{display:inline-flex;gap:4px;align-items:center;height:1.2em}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
 .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
@@ -236,6 +240,7 @@ select.sel,input.txt{border:0;border-bottom:1px solid var(--line-2);background:t
     <div class="pin" id="pin"></div>
     <div class="who"><span class="av" aria-hidden="true">S</span><div><b>Sera</b><span>Your Face Fund concierge</span></div><button class="link" id="voiceBtn" hidden></button></div>
     <div class="thread" id="thread" aria-live="polite"></div>
+    <p class="hint" id="hint" hidden>Tap a reply, or type your own</p>
     <div class="replies" id="replies"></div>
     <div class="inputbar"><button class="mic" id="micBtn" aria-pressed="false" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="chatIn" maxlength="300" placeholder="Ask Sera about money or timing" autocomplete="off" aria-label="Ask Sera about your plan"><button id="sendBtn">Send</button></div>
     <p class="fine">Sera is an AI. Her answers come from your plan. Not medical or financial advice.</p>
@@ -359,7 +364,20 @@ const payday = () => S.freq === 12 ? "a month" : S.freq === 52 ? "a week" : "a p
 const short = nm => nm.replace(" or Dysport","").replace(", series of 3","");
 
 // ---------- state ----------
-let P, IFS = [], tab = "plan", selMonth = null, undo = null, CHAT = [], busy = false, sampler = null;
+let P, IFS = [], tab = "plan", selMonth = null, undo = null, changeNote = "", CHAT = [], busy = false, sampler = null;
+// plain-English account of what just changed, so no button is a mystery after the fact
+function diffText(beforeJson){ const b = JSON.parse(beforeJson), a = S, out = [];
+  if (b.per !== a.per) out.push(`Your amount went from ${fmt(b.per)} to ${fmt(a.per)} ${payday()}.`);
+  if (Math.round(b.bal) !== Math.round(a.bal)) out.push(`What you have saved went from ${fmt(b.bal)} to ${fmt(a.bal)}.`);
+  b.routine.forEach(x => { const y = a.routine.find(z => z.id === x.id);
+    if (!y) out.push(`${short(x.nm)} is paused and off your routine.`);
+    else if (y.every !== x.every) out.push(`${short(x.nm)} is now ${lower(EVERY[y.every] || "every " + y.every + " months")}.`); });
+  a.routine.forEach(y => { if (!b.routine.find(z => z.id === y.id)) out.push(`${short(y.nm)} is on your routine, ${lower(EVERY[y.every] || "every " + y.every + " months")}.`); });
+  b.goals.forEach(x => { const y = a.goals.find(z => z.id === x.id); if (y && y.am !== x.am) out.push(y.am == null ? `${x.nm} has no date now.` : `The date you want your ${lower(x.nm)} is now ${monLong(y.am - NOW)}.`); });
+  return out; }
+function resultLine(){ const k = focusGoal(); if (P.short) return [`Your routine still needs ${fmt(P.routinePer)} ${payday()}.`];
+  if (k < 0) return [`Your routine is covered at ${fmt(P.routinePer)} ${payday()}.`];
+  const r = P.ready[k]; return [r === null ? `Your ${lower(S.goals[k].nm)} is still out of reach.` : r === 0 ? `Your ${lower(S.goals[k].nm)} is paid for.` : `Your ${lower(S.goals[k].nm)} is now paid for in ${monLong(r)}.`]; }
 (async () => { try { sampler = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch(e) { sampler = null; } })();
 const commit = () => { save(); render(); };
 const keep = () => { undo = JSON.stringify(S); };
@@ -367,7 +385,7 @@ const focusGoal = () => { const k = P.ready.findIndex(r => r === null || r > 0);
 function go(t){ tab = t; document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== t);
   document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === t ? "page" : "false"));
   try { history.replaceState(null, "", "#" + t); } catch(e) {}
-  if (t === "ask"){ seedChat(); paintChat(); } else window.scrollTo({top:0}); }
+  if (t === "ask"){ paintChat(); seedChat(); } else window.scrollTo({top:0}); }
 
 // one sentence on where the plan stands; used by the hero sheet, the chat and the offline answers
 function status(){
@@ -413,8 +431,8 @@ function renderPlan(){
     : `<span>Routine ${fmt(P.routinePer)}</span><span>${g ? esc(short(g.nm)) : "To spare"} ${fmt(gp)}</span>`;
 
   const w = IFS[0];
-  $("tipBox").innerHTML = (w ? `<div class="card tip"><p><b>${w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "Within reach" : span(w.gain) + " sooner"}</b>if you ${esc(lower(w.label))}</p><button class="pill" data-if="0">Try it</button></div>` : "")
-    + (undo ? `<p style="text-align:center;margin-top:8px"><button class="link" data-undo>Undo the last change</button></p>` : "");
+  $("tipBox").innerHTML = (w ? `<div class="card tip"><p><b>${w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "Within reach" : span(w.gain) + " sooner"}</b>if you ${esc(lower(w.label))}</p><button class="pill" data-if="0">Apply</button></div>` : "")
+    + (undo && changeNote ? `<div class="card note"><p><b>Changed</b>${esc(changeNote)}</p><button class="link" data-undo>Undo</button></div>` : "");
 
   const up = P.occ.slice(0,3);
   $("upcoming").innerHTML = up.length ? up.map(o => `<button class="li" data-routine="${o.id}"><span class="m">${mon(o.m)}<small>${dt(o.m).getFullYear()}</small></span><span><b>${esc(short(o.nm))}</b><span class="s">${fmt(o.cost)}</span></span><span class="chip ${o.ok ? "ok" : "late"}">${o.ok ? "Covered" : "Short"}</span></button>`).join("")
@@ -458,19 +476,19 @@ function renderPin(){
 // ---------- close the gap / make it fit ----------
 function fixSheet(){
   const st = status(), k = focusGoal(), late = st.kind === "late" && k >= 0 && P.ready[k] !== null && P.targets[k] !== null;
-  const need = `<div class="optrow"><span>Set aside ${fmt(P.needPer)} ${payday()}<small>${P.short ? "covers everything on your plan" : fmt(P.needPer - S.per) + " more than now"}</small></span><button class="pill ${P.short ? "" : "fill"}" data-fix="need">Do it</button></div>`;
-  openSheet(`<h2>${P.short ? "Make it fit" : "Close the gap"}</h2><p class="small">${esc(st.text)}</p>
+  const need = `<div class="optrow"><span>Set aside ${fmt(P.needPer)} ${payday()}<small>${P.short ? "covers everything on your plan" : fmt(P.needPer - S.per) + " more than now"}</small></span><button class="pill ${P.short ? "" : "fill"}" data-fix="need">Apply</button></div>`;
+  openSheet(`<h2>${P.short ? "Make it fit" : "Close the gap"}</h2><p class="small">${esc(st.text)} Pick one and it changes your plan straight away. You can undo it.</p>
     <div>${(!P.short && S.per < P.needPer ? need : "")
-      + IFS.map((w,i) => `<div class="optrow"><span>${esc(w.label)}<small>${w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "puts it within reach" : span(w.gain) + " sooner"}</small></span><button class="pill" data-fix="${i}">Do it</button></div>`).join("")
+      + IFS.map((w,i) => `<div class="optrow"><span>${esc(w.label)}<small>${w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "puts it within reach" : span(w.gain) + " sooner"}</small></span><button class="pill" data-fix="${i}">Apply</button></div>`).join("")
       + (P.short ? need : "")
-      + (late ? `<div class="optrow"><span>Move my date to ${monLong(P.ready[k])}<small>keep setting aside ${fmt(S.per)}</small></span><button class="pill" data-fix="move">Do it</button></div>` : "")}</div>
+      + (late ? `<div class="optrow"><span>Move my date to ${monLong(P.ready[k])}<small>keep setting aside ${fmt(S.per)}</small></span><button class="pill" data-fix="move">Apply</button></div>` : "")}</div>
     <div class="acts"><button class="link" data-close>Close</button></div>`);
 }
-function applyFix(v){ keep();
+function applyFix(v){ keep(); const before = undo;
   if (v === "need") S.per = P.needPer;
   else if (v === "move") S.goals.forEach((g,k) => { if (P.targets[k] !== null && P.ready[k] !== null && P.ready[k] > P.targets[k]) g.am = NOW + P.ready[k]; });
   else if (IFS[+v]) IFS[+v].fn(S);
-  commit(); }
+  P = plan(S); changeNote = diffText(before).concat(resultLine()).join(" "); commit(); }
 function settingsSheet(){
   openSheet(`<h2>Plan settings</h2>
     <div class="ctl"><label class="lbl" for="setBal">Already saved</label><div class="money"><span>$</span><input id="setBal" inputmode="numeric" value="${Math.round(S.bal)}"></div></div>
@@ -484,8 +502,8 @@ function settingsSheet(){
 
 // ---------- events ----------
 const stepAmt = () => S.freq === 12 ? 25 : S.freq === 52 ? 5 : 10;
-$("less").onclick = () => { S.per = Math.max(0, S.per - stepAmt()); undo = null; commit(); };
-$("more").onclick = () => { S.per += stepAmt(); undo = null; commit(); };
+$("less").onclick = () => { S.per = Math.max(0, S.per - stepAmt()); undo = null; changeNote = ""; commit(); };
+$("more").onclick = () => { S.per += stepAmt(); undo = null; changeNote = ""; commit(); };
 $("per").addEventListener("input", () => { S.per = Math.round(num($("per"))); commit(); });
 $("per").addEventListener("blur", render);
 $("freq").addEventListener("change", () => { const o = S.freq; S.freq = +$("freq").value; S.per = Math.round(S.per*o/S.freq/5)*5; commit(); });
@@ -496,7 +514,7 @@ document.addEventListener("click", e => {
   if (d.go) return go(d.go);
   if (d.open === "fix"){ mode = "fix"; return fixSheet(); }
   if (d.if !== undefined) return applyFix(d.if);
-  if ("undo" in d && !b.closest("#thread")){ if (undo){ S = JSON.parse(undo); undo = null; commit(); } return; }
+  if ("undo" in d && !b.closest("#thread")){ if (undo){ S = JSON.parse(undo); undo = null; changeNote = ""; commit(); } return; }
   if ("connect" in d || b.id === "connectBtn") return startConnect();
   if (b.id === "reviewBtn"){ mode = "connect"; conn = {step:1, bank:S.spend.bank, on:new Set(S.spend.on)}; return connectSheet(); }
   if (b.id === "disconnectBtn"){ S.spend = null; return commit(); }
@@ -558,7 +576,7 @@ function finishSetup(){
   S = Object.assign(example(), {city:setup.city, per:Math.round(num($("sPer"))), freq:+$("sFreq").value, bal:num($("sBal")), seq:20,
     routine:[...setup.r].map(k => { const t = ROUTINE.find(x => x.k === k); return {id:id++, k, nm:t.nm, price:price(ROUTINE,k,setup.city), am:NOW + (off++), every:t.every, custom:false}; }),
     goals:setup.g ? [{id:id++, k:setup.g, nm:BIG.find(x => x.k === setup.g).nm, base:price(BIG,setup.g,setup.city), recovery:0, timeoff:0, buffer:0, am:setup.w ? NOW + setup.w : null, custom:false}] : []});
-  closeSheet(); CHAT = []; go("plan"); commit(); window.scrollTo({top:0});
+  closeSheet(); CHAT = []; SUGG = []; PROP = null; go("plan"); commit(); window.scrollTo({top:0});
 }
 
 $("sheet").addEventListener("input", e => { if (mode === "goal" && e.target.dataset.sum !== undefined){ readGoal(); $("fTotal").textContent = fmt(goalCost(draft)); if (e.target.id === "fBase") draft.custom = true; }
@@ -642,81 +660,126 @@ const TOOLS = [
 ];
 
 // ---------- ask: Sera ----------
-// Chat craft carried over from Sera Finance: a named character with a fixed voice, replies in short text bubbles that arrive
-// one at a time behind a typing indicator, tappable follow-ups written by the model, and an optional spoken voice.
+// Carried over from Sera Finance: a named character with a fixed voice; replies as short bubbles that arrive one at a time
+// behind a typing indicator, paced by length with the same formula her app used; tappable replies; an optional spoken voice.
+// She proposes one change at a time, says exactly what it would do, and waits for a yes before touching the plan.
 const say = (role, content, extra) => { CHAT.push(Object.assign({role, content}, extra || {})); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
-let SUGG = [], voiceOn = false, tts = null, dict = null, listening = false, recog = null;
+const typeTime = t => Math.max(500, Math.min(t.length * 35, 4500));   // Sera Finance's calcDelay
+let SUGG = [], PROP = null, voiceOn = false, tts = null, dict = null, listening = false, recog = null;
 const gName = () => { const k = focusGoal(); return k >= 0 ? lower(S.goals[k].nm) : ""; };
 function seraStatus(){
   const st = status(), k = focusGoal(), r = k >= 0 ? P.ready[k] : null, t = k >= 0 ? P.targets[k] : null;
   if (st.kind === "empty") return ["There is nothing on your plan yet, love.", "Tell me what you already keep up, or what you are dreaming of, and we will start there."];
-  if (st.kind === "short") return [`Now then. Your routine wants ${fmt(P.routinePer)} ${payday()}, and you are setting aside ${fmt(S.per)}.`, "Nothing to fret about. Shall we see what would make it fit?"];
+  if (st.kind === "short") return [`Now then. Your routine wants ${fmt(P.routinePer)} ${payday()}, and you are setting aside ${fmt(S.per)}.`, "Nothing to fret about. Shall I show you what would make it fit?"];
   if (k < 0) return [`Your routine is covered at ${fmt(P.routinePer)} ${payday()}. Quite right too.`, "When you are ready to save for something bigger, tell me and we will make room."];
   if (r === 0) return [`Your ${gName()} is paid for, dear. Very good.`, "Book it when you are ready, in cash, and owe nobody a thing."];
-  if (r === null) return ["Your routine is covered, which is the important part.", `Nothing is left over for your ${gName()} just yet. Shall we find a little room?`];
-  if (t !== null && r > t) return ["Your routine is covered. Very good.", `Your ${gName()} is paid for in ${monLong(r)}, and you were hoping for ${monLong(t)}.`, "Shall we have a proper look at closing that gap?"];
+  if (r === null) return ["Your routine is covered, which is the important part.", `Nothing is left over for your ${gName()} just yet. Shall I show you where we might find a little room?`];
+  if (t !== null && r > t) return ["Your routine is covered. Very good.", `Your ${gName()} is paid for in ${monLong(r)}, and you were hoping for ${monLong(t)}.`, "Shall I show you how to close that gap?"];
   return [`You are in fine shape, dear. Routine covered, and your ${gName()} is paid for in ${monLong(r)}${t !== null && t > r ? ", ahead of your date" : ""}.`, "We do not eat the whole mango at once, and you are not trying to."];
 }
-function optionList(trimOnly){ const out = [];
-  if (!trimOnly && S.per < P.needPer) out.push({label:`Set aside ${fmt(P.needPer)} ${payday()}`, sub:P.short ? "covers everything on your plan" : `${fmt(P.needPer - S.per)} more than now`, fn:s => { s.per = P.needPer; }});
-  IFS.filter(w => !trimOnly || /Stretch|Pause/.test(w.label)).slice(0, 3).forEach(w => out.push({label:w.label, sub:w.save ? fmt(w.save) + " less " + payday() : w.gain === null ? "puts it within reach" : span(w.gain) + " sooner", fn:w.fn}));
-  return out; }
-function seedChat(){
-  if (CHAT.length) return;
-  say("assistant", "Hello, love. I'm Sera. I keep an eye on the numbers so you can enjoy the results.");
-  if (S.spend){ const gs = picked(), s = spendStats(gs); say("assistant", "", {kind:"spend", total:s.total, lines:gs.map(x => ({what:short(x.what), amt:x.each*x.count}))}); }
-  seraStatus().forEach(t => say("assistant", t));
-}
-function quickReplies(){ if (SUGG.length) return SUGG; const k = status().kind;
-  return k === "late" ? ["Yes, show me how", "What can I trim?", "What if I waited a year?"] : k === "short" ? ["Show me what to trim", "What would cover everything?"] : ["How could I get there sooner?", "Can I add a treatment?", "What's my next visit?"]; }
+// what one change would do, in words, without touching the plan
+function preview(fn){ const c = JSON.parse(JSON.stringify(S)); fn(c); const q = plan(c), k = focusGoal();
+  if (P.short) return q.short ? `Your routine would come down to ${fmt(q.routinePer)} ${payday()}, still a little more than you set aside.` : `Your routine would come down to ${fmt(q.routinePer)} ${payday()}, which fits.`;
+  if (k < 0) return `Your routine would take ${fmt(q.routinePer)} ${payday()}.`;
+  const r0 = P.ready[k], r1 = q.ready[k]; if (r1 === null) return `Your ${gName()} would still be out of reach.`;
+  return `Your ${gName()} would be paid for in ${monLong(r1)}${r0 !== null && r1 < r0 ? ", " + span(r0 - r1) + " sooner" : r0 !== null && r1 > r0 ? ", " + span(r1 - r0) + " later" : ""}.`; }
+function options(trimOnly){ const out = [];
+  if (!trimOnly && S.per < P.needPer) out.push({label:`set aside ${fmt(P.needPer)} ${payday()}, which is ${fmt(P.needPer - S.per)} more than now`, fn:s => { s.per = P.needPer; }});
+  IFS.filter(w => !trimOnly || /Stretch|Pause/.test(w.label)).forEach(w => out.push({label:lower(w.label), fn:w.fn}));
+  return out.slice(0, 4); }
+async function propose(list, intro){
+  if (!list.length){ PROP = null; return deliver(["There is nothing to change, dear. You are on track."]); }
+  PROP = {list, i:0}; return offer(intro); }
+async function offer(intro){ const o = PROP.list[PROP.i], first = PROP.i === 0;
+  await deliver((intro ? [intro] : []).concat([PROP.list.length === 1 ? `I could ${o.label}.` : `${first ? "The simplest way" : "Another way"}: ${o.label}.`, preview(o.fn), "Shall I make that change?"])); }
+async function accept(){ const o = PROP.list[PROP.i], before = JSON.stringify(S); PROP = null; o.fn(S); undo = before; P = plan(S); const d = diffText(before); commit();
+  await deliver(["Done."].concat(d, resultLine()), {undoable:true}); }
+
+function quickReplies(){
+  if (PROP) return PROP.i < PROP.list.length - 1 ? ["Yes, change it", "Show me another way", "No, leave it"] : ["Yes, change it", "No, leave it"];
+  if (SUGG.length) return SUGG; const k = status().kind;
+  return k === "late" ? ["Yes, show me how", "What if I waited a year?", "What if I added $25?"] : k === "short" ? ["Yes, show me", "What would cover everything?"] : ["How could I get there sooner?", "What if I added $25?", "What's my next visit?"]; }
 function paintChat(){
   const box = $("thread"); box.textContent = "";
   CHAT.forEach((m,mi) => { const d = document.createElement("div"); d.className = "bub " + m.role;
     if (m.kind === "spend"){ const mx = Math.max(1, ...m.lines.map(l => l.amt)); d.classList.add("rich");
       d.innerHTML = `You spent <b class="n">${fmt(m.total)}</b> on your face last year. Here is where it went.<div class="mini">${m.lines.map(l => `<div><span>${esc(l.what)}</span><i style="width:${l.amt/mx*100}%"></i><span>${fmt(l.amt)}</span></div>`).join("")}</div>`; }
-    else if (m.kind === "options"){ d.classList.add("rich"); d.innerHTML = esc(m.content) + m.opts.map((o,oi) => `<div class="optrow"><span>${esc(o.label)}<small>${esc(o.sub)}</small></span>${m.done === undefined ? `<button class="pill ${oi ? "" : "fill"}" data-opt="${mi}:${oi}">Do it</button>` : m.done === oi ? `<span class="chip ok">Done</span>` : ""}</div>`).join(""); }
     else if (m.pending){ d.innerHTML = `<span class="typing" aria-label="Sera is typing"><i></i><i></i><i></i></span>`; }
     else d.textContent = m.content;
     box.appendChild(d);
-    if (m.undoable && undo && mi === CHAT.length - 1){ const b = document.createElement("button"); b.className = "link"; b.dataset.undo = ""; b.textContent = "Undo that"; b.style.justifySelf = "start"; box.appendChild(b); } });
-  $("replies").innerHTML = busy ? "" : quickReplies().map(q => `<button class="pill quiet" data-q="${esc(q)}" style="padding:8px 14px;font-size:.84rem">${esc(q)}</button>`).join("");
-  if (tab === "ask" && CHAT.length > 4) window.scrollTo({top:document.body.scrollHeight});
+    if (m.undoable && undo && mi === CHAT.length - 1 && !busy){ const b = document.createElement("button"); b.className = "link"; b.dataset.undo = ""; b.textContent = "Undo that change"; b.style.justifySelf = "start"; box.appendChild(b); } });
+  const qr = busy ? [] : quickReplies();
+  $("replies").innerHTML = qr.map((q,i) => `<button class="pill ${PROP && i === 0 ? "fill" : "quiet"}" data-q="${esc(q)}" style="padding:9px 15px;font-size:.86rem">${esc(q)}</button>`).join("");
+  $("hint").hidden = !qr.length;
+  if (tab === "ask" && CHAT.length > 3) window.scrollTo({top:document.body.scrollHeight});
 }
-// bubbles arrive one at a time behind a typing indicator, paced by length
+// one bubble at a time: a beat, the typing dots for as long as it would take to type, then the words
 async function deliver(lines, lastExtra){
   lines = lines.map(x => String(x).trim()).filter(Boolean); if (!lines.length) lines = ["Done."];
   speak(lines);
-  for (let i = 0; i < lines.length; i++){ const m = {role:"assistant", content:"", pending:true}; CHAT.push(m); paintChat();
-    await wait(Math.max(450, Math.min(lines[i].length * 22, 1700)));
+  for (let i = 0; i < lines.length; i++){ await wait(i ? 350 : 600); const m = {role:"assistant", content:"", pending:true}; CHAT.push(m); paintChat();
+    await wait(typeTime(lines[i]));
     m.pending = false; m.content = lines[i]; if (i === lines.length - 1 && lastExtra) Object.assign(m, lastExtra); paintChat(); }
+}
+async function seedChat(){
+  if (CHAT.length || busy) return; busy = true; paintChat();
+  await deliver(["Hello, love. I'm Sera.", "I keep an eye on the numbers so you can enjoy the results."]);
+  if (S.spend){ const gs = picked(), sp = spendStats(gs); await wait(500); say("assistant", "", {kind:"spend", total:sp.total, lines:gs.map(x => ({what:short(x.what), amt:x.each*x.count}))}); paintChat(); }
+  await deliver(seraStatus()); busy = false; paintChat();
 }
 function parseSera(text){ const [b, sg] = String(text || "").split("||");
   return {lines:b.split("|").map(x => x.trim()).filter(Boolean), sugg:sg ? sg.split("|").map(x => x.trim()).filter(x => x && x.length < 60).slice(0, 3) : []}; }
-function localAnswer(){ const out = seraStatus().slice(0, 2); if (IFS[0]) out.push(`Your quickest lever, if you want one: ${lower(IFS[0].label)}.`); return out; }
+
+// questions she can answer herself by doing the sums on the plan (used everywhere; the model handles the rest when it is connected)
+const T = async p => { await p; return true; };
+async function sums(q){
+  const k = focusGoal(), t = k >= 0 ? P.targets[k] : null, r = k >= 0 ? P.ready[k] : null; let m;
+  if (/^(yes|yep|yeah|ok|okay|sure|do it|go on|please do)\b/i.test(q) && !PROP && /shall i show/i.test((CHAT.filter(x => x.role === "assistant" && x.content).slice(-1)[0] || {}).content || "")) q = "show me how";
+  if (/show me|close (the|that) gap|sooner|faster|make it fit|what can i (trim|cut)|what would cover/i.test(q)) return T(propose(options(/trim|cut/i.test(q)), P.short ? "There are a few ways to make it fit." : "There are a few ways. Let us take them one at a time."));
+  if ((m = q.match(/(?:add(?:ed)?|another|extra|more)\D{0,12}\$?\s?(\d{1,4})\b/i)) || (m = q.match(/\$\s?(\d{1,4})\s*more/i))){ const n = +m[1];
+    return T(propose([{label:`set aside ${fmt(n)} more ${payday()}, so ${fmt(S.per + n)} in all`, fn:s => { s.per += n; }}])); }
+  if (/wait|later|push|another year|more time/i.test(q) && k >= 0 && r !== null){ const base = t !== null ? t : r, c = JSON.parse(JSON.stringify(S)); c.goals[k].am = NOW + base + 12; const need = plan(c).needPer;
+    return T((async () => { await deliver([`If you gave yourself until ${monLong(base + 12)}, you would need ${fmt(need)} ${payday()}${need <= S.per ? ", which is less than you set aside now" : ""}.`, "There is no prize for rushing, dear."]);
+      PROP = {list:[{label:`move the date for your ${gName()} to ${monLong(base + 12)}`, fn:s => { s.goals[k].am = NOW + base + 12; }}], i:0}; await deliver(["Shall I move the date?"]); })()); }
+  if (/next (visit|appointment|treatment)|what'?s coming|coming up/i.test(q)){ const o = P.occ[0];
+    return T(deliver(o ? [`Your next visit is ${short(o.nm)} in ${monLong(o.m)}, ${fmt(o.cost)}.`, o.ok ? "The money will be there. Very good." : "At the moment that one is not covered, love. Shall I show you what would fix it?"] : ["Nothing is booked yet, dear."])); }
+  if (/how much.*(saved|have)|balance|so far/i.test(q)) return T(deliver([`You have ${fmt(S.bal)} saved.`, k >= 0 ? `${fmt(P.have[k])} of it is counted toward your ${gName()}, and the rest keeps your routine paid.` : "It keeps your routine paid for."]));
+  const hit = [["botox",/botox|dysport/i],["cheek",/cheek/i],["lip",/lip|filler/i],["hydra",/hydra|facial/i],["rfmn",/microneedl/i],["laser",/laser/i]].find(([,re]) => re.test(q));
+  const add = hit && /afford|add|start|could i|can i|what about|get/i.test(q) ? ROUTINE.find(x => x.k === hit[0]) : null;
+  if (add && S.routine.some(x => x.k === add.k)) return T(deliver([`${short(add.nm)} is already on your routine, love.`, "Ask me what a change would do and I will show you the numbers first."]));
+  if (add){ const pr = price(ROUTINE, add.k, S.city);
+    return T(propose([{label:`add ${short(add.nm)} to your routine, ${fmt(pr)} ${lower(EVERY[add.every])}`, fn:s => { s.routine.push({id:++s.seq, k:add.k, nm:add.nm, price:pr, am:NOW+1, every:add.every, custom:false}); }}], `${short(add.nm)} is about ${fmt(pr)} a visit where you are.`)); }
+  if (/safe|hurt|pain|recover|risk|side effect|right for me|should i get|downtime/i.test(q)) return T(deliver(["That is one for your provider, love. I only do the money.", "What I can tell you is what it costs and when you could pay for it in cash."]));
+  return false;
+}
 async function ask(q){
   q = String(q || "").trim(); if (!q || busy) return;
   say("user", q); busy = true; SUGG = []; paintChat();
-  if (/show me (how|what)|what can i trim|get there sooner|cover everything/i.test(q)){ const trim = /trim/i.test(q), opts = optionList(trim);
-    const m = {role:"assistant", content:"", pending:true}; CHAT.push(m); paintChat(); await wait(700); m.pending = false;
-    if (opts.length){ m.kind = "options"; m.opts = opts; m.content = trim ? "Here is what trimming would do, love:" : status().kind === "short" ? "Each of these makes it fit:" : "Now then, your options:"; speak([m.content]); }
-    else { m.content = "There is nothing to change, dear. You are on track."; speak([m.content]); }
-    busy = false; return paintChat(); }
-  const before = JSON.stringify(S); undo = null;
-  let lines, sugg = [];
-  if (!sampler){ await wait(500); lines = localAnswer(); }
-  else { const hold = {role:"assistant", content:"", pending:true}; CHAT.push(hold); paintChat();
-    try {
-      const hist = CHAT.filter(m => m.content && !m.kind && !m.pending); while (hist.length && hist[0].role !== "user") hist.shift();
-      const last = hist.length - 1;
-      const msgs = hist.map((m,i) => ({role:m.role, content:(i === 0 ? RULES + "\n\n" : "") + (i === last ? "CURRENT PLAN:\n" + JSON.stringify(brief()) + "\n\nHER MESSAGE: " : "") + m.content}));
-      const r = await sampler(msgs, {cache:false, tools:TOOLS});
-      const p = parseSera(r.text); lines = p.lines; sugg = p.sugg;
-    } catch(e) { lines = [e && e.code === "not_granted" ? "Chat is switched off for this page, love." : e && e.code === "rate_limited" ? "Too many questions at once. Give me a minute and ask again." : "That did not go through, dear. Ask me again."]; }
-    CHAT.splice(CHAT.indexOf(hold), 1); }
-  const did = JSON.stringify(S) !== before; if (did) undo = before;
-  await deliver(lines, did ? {undoable:true} : null);
-  SUGG = sugg; busy = false; paintChat();
+  try {
+    if (PROP){
+      if (/^(yes|yep|yeah|ok|okay|sure|do it|go on|please|change it)/i.test(q)) await accept();
+      else if (/another|other|else|different/i.test(q)){ if (PROP.i < PROP.list.length - 1){ PROP.i++; await offer(); } else { PROP = null; await deliver(["That is all I have for now, love. Nothing has changed."]); } }
+      else if (/^(no|nope|leave|not now|don'?t)/i.test(q)){ PROP = null; await deliver(["Quite right. Nothing has changed."]); }
+      else { PROP = null; if (!(await sums(q))) await model(q); }
+    } else if (!(await sums(q))) await model(q);
+  } catch(e) { await deliver(["That did not go through, dear. Ask me again."]); }
+  busy = false; paintChat();
+}
+async function model(q){
+  if (!sampler) return deliver(["I can only do sums on your plan in this preview, love.", "Ask me what a change would do. Adding $25, waiting a year, starting a new treatment. I will show you the numbers before anything changes."]);
+  const before = JSON.stringify(S); undo = null; let lines, sugg = [];
+  await wait(600); const hold = {role:"assistant", content:"", pending:true}; CHAT.push(hold); paintChat();
+  try {
+    const hist = CHAT.filter(m => m.content && !m.kind && !m.pending); while (hist.length && hist[0].role !== "user") hist.shift();
+    const last = hist.length - 1;
+    const msgs = hist.map((m,i) => ({role:m.role, content:(i === 0 ? RULES + "\n\n" : "") + (i === last ? "CURRENT PLAN:\n" + JSON.stringify(brief()) + "\n\nHER MESSAGE: " : "") + m.content}));
+    const r = await sampler(msgs, {cache:false, tools:TOOLS});
+    const p = parseSera(r.text); lines = p.lines; sugg = p.sugg;
+  } catch(e) { lines = [e && e.code === "not_granted" ? "Chat is switched off for this page, love." : e && e.code === "rate_limited" ? "Too many questions at once. Give me a minute and ask again." : "That did not go through, dear. Ask me again."]; }
+  CHAT.splice(CHAT.indexOf(hold), 1);
+  const did = JSON.stringify(S) !== before; if (did){ undo = before; lines = lines.concat(diffText(before).filter(x => !lines.join(" ").includes(x))); }
+  await deliver(lines, did ? {undoable:true} : null); SUGG = sugg;
 }
 
 // ---------- voice: hear Sera, and speak to her ----------
@@ -724,7 +787,7 @@ const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").tri
 function speak(lines){
   if (!voiceOn) return; const text = clean(lines.join(" ")).slice(0, 1900); if (!text) return;
   if (tts){ try { const p = tts.speak(text, {rate:.95}); if (p && p.catch) p.catch(() => {}); } catch(e) {} return; }
-  if (window.speechSynthesis){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices();
+  if (window.speechSynthesis){ try { const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices();
     const v = vs.find(x => /en-GB/i.test(x.lang) && /Sonia|Libby|Maisie|Serena|Kate|Martha|Female/i.test(x.name)) || vs.find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.lang = "en-GB"; u.rate = .95; speechSynthesis.speak(u); } catch(e) {} }
 }
 function paintVoice(){
@@ -732,7 +795,7 @@ function paintVoice(){
   $("micBtn").hidden = !(dict || window.SpeechRecognition || window.webkitSpeechRecognition); $("micBtn").setAttribute("aria-pressed", listening);
 }
 $("voiceBtn").onclick = () => { voiceOn = !voiceOn; paintVoice();
-  if (voiceOn) speak(CHAT.filter(m => m.role === "assistant" && m.content && !m.kind).slice(-3).map(m => m.content));
+  if (voiceOn) speak(CHAT.filter(m => m.role === "assistant" && m.content && !m.kind).slice(-2).map(m => m.content));
   else { try { tts ? tts.stop() : speechSynthesis.cancel(); } catch(e) {} } };
 let heard = "";
 $("micBtn").onclick = () => {
@@ -755,13 +818,12 @@ $("sendBtn").onclick = () => { const i = $("chatIn"), v = i.value; i.value = "";
 $("chatIn").addEventListener("keydown", e => { if (e.key === "Enter"){ const v = e.target.value; e.target.value = ""; heard = ""; ask(v); } });
 $("replies").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q); });
 $("thread").addEventListener("click", async e => { const b = e.target.closest("button"); if (!b || busy) return;
-  if ("undo" in b.dataset){ if (undo){ S = JSON.parse(undo); undo = null; commit(); busy = true; await deliver(["Undone, love.", status().text]); busy = false; paintChat(); } return; }
-  if (b.dataset.opt){ const [mi, oi] = b.dataset.opt.split(":").map(Number), m = CHAT[mi]; keep(); m.opts[oi].fn(S); m.done = oi; commit(); busy = true; await deliver(["Done.", status().text], {undoable:true}); busy = false; paintChat(); } });
+  if ("undo" in b.dataset && undo){ S = JSON.parse(undo); undo = null; changeNote = ""; commit(); busy = true; paintChat(); await deliver(["Undone, love. Everything is back as it was."].concat(resultLine().map(x => x.replace(" now ", " ")))); busy = false; paintChat(); } });
 // sheet extras: connect steps, fix options, settings fields
 $("sheet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.bank){ conn.bank = d.bank; conn.step = 1; return connectSheet(); }
   if (d.found){ conn.on.has(d.found) ? conn.on.delete(d.found) : conn.on.add(d.found); return connectSheet(); }
-  if ("build" in d){ CHAT = []; SUGG = []; return buildFromSpend(); }
+  if ("build" in d){ CHAT = []; SUGG = []; PROP = null; return buildFromSpend(); }
   if (d.fix !== undefined){ applyFix(d.fix); return closeSheet(); } });
 $("sheet").addEventListener("input", e => { if (mode !== "settings") return;
   if (e.target.id === "setBal") S.bal = num(e.target); if (e.target.id === "setApy") S.apy = Math.min(15, num(e.target));
