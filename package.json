@@ -6,5 +6,8 @@
     "start": "npx --yes serve public -l 4173",
     "dev": "npx --yes serve public -l 4173",
     "deploy": "npx --yes wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
   }
 }
