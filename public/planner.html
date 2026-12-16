@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Plan your beauty routine and save for the big procedures: one amount each payday, and the month the money will be there.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Face Fund Planner</title>
+<meta name="description" content="Face Fund financial planner for cosmetics, skincare, salon upkeep, injectables, and major procedures: one calm monthly number and zero debt.">
+<link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<title>Face Fund — Cosmetics &amp; Beauty Budget Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -225,10 +226,11 @@ select.sel,input.txt{border:0;border-bottom:1px solid var(--line-2);background:t
   </section>
 
   <section class="view" data-view="routine" hidden>
-    <div class="vhead"><p class="eyebrow">My routine</p><h2 id="rHead"></h2><p class="small" id="rSub"></p></div>
+    <div class="vhead"><p class="eyebrow">Cosmetics &amp; beauty routine</p><h2 id="rHead"></h2><p class="small" id="rSub"></p></div>
+    <div id="catBreak" style="margin-top:14px"></div>
     <div class="ribbon" id="ribbon"></div>
     <div class="card detail" id="detail"></div>
-    <div class="sech"><span class="eyebrow">Treatments</span><button class="pill quiet" id="addRoutine" style="padding:7px 14px;font-size:.82rem">Add</button></div>
+    <div class="sech"><span class="eyebrow">Routine &amp; cosmetics lines</span><button class="pill quiet" id="addRoutine" style="padding:7px 14px;font-size:.82rem">Add</button></div>
     <div id="routine"></div>
     <div class="picks" id="quick" style="margin-top:14px"></div>
     <div id="spendSec" style="margin-top:26px"></div>
@@ -242,13 +244,13 @@ select.sel,input.txt{border:0;border-bottom:1px solid var(--line-2);background:t
 
   <section class="view" data-view="ask" hidden>
     <div class="pin" id="pin"></div>
-    <div class="who"><span class="av" aria-hidden="true">S</span><div><b>Sera</b><span>Your Face Fund concierge</span></div><button class="link" id="voiceBtn" hidden></button></div>
+    <div class="who"><span class="av" aria-hidden="true">R</span><div><b>Robin</b><span>Your Face Fund concierge</span></div><button class="link" id="voiceBtn" hidden></button></div>
     <div class="thread" id="thread" aria-live="polite"></div>
-    <p class="fine" style="text-align:left;margin:4px 2px 0">Sera is an AI. Her answers come from your plan. Not medical or financial advice.</p>
+    <p class="fine" style="text-align:left;margin:4px 2px 0">Robin is an AI concierge in the voice of By Robin Levine. Her answers come from your plan. Not medical or financial advice.</p>
     <div class="dock" id="dock">
       <p class="hint" id="hint" hidden>Tap a reply, or type your own</p>
       <div class="replies" id="replies"></div>
-      <div class="inputbar"><button class="mic" id="micBtn" aria-pressed="false" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="chatIn" maxlength="300" placeholder="Ask Sera about money or timing" autocomplete="off" aria-label="Ask Sera about your plan"><button id="sendBtn">Send</button></div>
+      <div class="inputbar"><button class="mic" id="micBtn" aria-pressed="false" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="chatIn" maxlength="300" placeholder="Ask Robin about money or timing" autocomplete="off" aria-label="Ask Robin about your plan"><button id="sendBtn">Send</button></div>
     </div>
   </section>
 </div>
@@ -263,13 +265,18 @@ select.sel,input.txt{border:0;border-bottom:1px solid var(--line-2);background:t
 // ---------- data ----------
 const MULT = {us:1, ny:1.3, la:1.25};
 const ROUTINE = [
-  {k:"botox", nm:"Botox or Dysport", p:500, every:4, meta:"Usually lasts 3 to 4 months."},
-  {k:"lip", nm:"Lip filler", p:750, every:12, meta:"One syringe. Usually lasts 6 to 12 months."},
-  {k:"cheek", nm:"Cheek filler", p:1500, every:12, meta:"Two syringes. Lasts about a year."},
-  {k:"hydra", nm:"HydraFacial", p:225, every:1, meta:"Monthly upkeep."},
-  {k:"rfmn", nm:"RF microneedling, series of 3", p:2700, every:12, meta:"Three sessions, priced together."},
-  {k:"laser", nm:"Laser resurfacing", p:1500, every:12, meta:"Fractional, one session."},
-  {k:"custom", nm:"Something else", p:0, every:6, meta:"Type what you pay per visit."}
+  {k:"skincare", cat:"Skincare & cosmetics", nm:"Daily skincare & SPF", p:140, every:2, meta:"Cleansers, retinoids, vitamin C, moisturizer & SPF restocks."},
+  {k:"makeup", cat:"Skincare & cosmetics", nm:"Makeup & cosmetics restock", p:160, every:3, meta:"Foundation, concealer, lip, blush, mascara & brow restocks."},
+  {k:"fragrance", cat:"Skincare & cosmetics", nm:"Fragrance & beauty splurges", p:180, every:6, meta:"Perfume bottles and seasonal beauty launches."},
+  {k:"hair", cat:"Salon & upkeep", nm:"Hair color & cuts", p:220, every:2, meta:"Color, gloss, blowouts or cuts."},
+  {k:"nails", cat:"Salon & upkeep", nm:"Nails, brows & lashes", p:115, every:1, meta:"Monthly manicure/pedicure, brows or lash upkeep."},
+  {k:"botox", cat:"Med spa & clinical", nm:"Botox or Dysport", p:500, every:4, meta:"Usually lasts 3 to 4 months."},
+  {k:"lip", cat:"Med spa & clinical", nm:"Lip filler", p:750, every:12, meta:"One syringe. Usually lasts 6 to 12 months."},
+  {k:"cheek", cat:"Med spa & clinical", nm:"Cheek filler", p:1500, every:12, meta:"Two syringes. Lasts about a year."},
+  {k:"hydra", cat:"Med spa & clinical", nm:"HydraFacial", p:225, every:1, meta:"Monthly clinical facial upkeep."},
+  {k:"rfmn", cat:"Med spa & clinical", nm:"RF microneedling, series of 3", p:2700, every:12, meta:"Three sessions, priced together."},
+  {k:"laser", cat:"Med spa & clinical", nm:"Laser resurfacing", p:1500, every:12, meta:"Fractional, one session."},
+  {k:"custom", cat:"Custom", nm:"Something else", p:0, every:6, meta:"Type any cosmetics, skincare, salon or clinical line."}
 ];
 const BIG = [
   {k:"bleph", nm:"Eyelid lift", p:6000},
@@ -281,22 +288,53 @@ const FREQ = {52:"a week", 26:"every two weeks", 24:"twice a month", 12:"a month
 const EVERY = {0:"Just once", 1:"Every month", 2:"Every 2 months", 3:"Every 3 months", 4:"Every 4 months", 5:"Every 5 months", 6:"Every 6 months", 12:"Every year"};
 // Sample transactions for the connect demo. Invented merchants; months counted back from today.
 const SPEND = [
+  {id:"s", merchant:"Sephora", what:"Makeup & cosmetics restock", k:"makeup", count:4, each:185, every:3, last:1, on:true, tag:"Cosmetics"},
+  {id:"d", merchant:"Dermstore", what:"Daily skincare & SPF", k:"skincare", count:6, each:145, every:2, last:1, on:true, tag:"Skincare"},
+  {id:"g", merchant:"Glossbar Salon", what:"Hair color & cuts", k:"hair", count:6, each:225, every:2, last:1, on:true, tag:"Salon"},
   {id:"b", merchant:"Atelier Skin", what:"Botox or Dysport", k:"botox", count:3, each:650, every:4, last:3, on:true, tag:"Med spa"},
-  {id:"l", merchant:"Atelier Skin", what:"Lip filler", k:"lip", count:1, each:975, every:12, last:7, on:true, tag:"Med spa"},
-  {id:"h", merchant:"The Quiet Room", what:"HydraFacial", k:"hydra", count:9, each:295, every:1, last:1, on:true, tag:"Facials"},
-  {id:"m", merchant:"L. Marin MD PLLC", what:"Doctor's office visit", k:null, count:1, each:450, every:0, last:5, on:false, tag:"Not sure", ask:"We can't tell if this was cosmetic. Include it only if it was."},
-  {id:"g", merchant:"Glossbar Salon", what:"Hair colour", k:"custom", count:6, each:185, every:2, last:1, on:false, tag:"Hair", ask:"Not part of a face plan unless you want it there."}
+  {id:"h", merchant:"The Quiet Room", what:"HydraFacial", k:"hydra", count:6, each:265, every:2, last:1, on:true, tag:"Facials"},
+  {id:"m", merchant:"L. Marin MD PLLC", what:"Doctor's office visit", k:null, count:1, each:450, every:0, last:5, on:false, tag:"Not sure", ask:"We can't tell if this was cosmetic dermatology. Include it only if it was."}
 ];
-const KEY = "facefund-planner-v2";
+const KEY = "facefund-planner-v3";
 const D = new Date(), NOW = D.getFullYear()*12 + D.getMonth();
 const price = (list,k,c) => Math.round(list.find(x=>x.k===k).p*MULT[c]/5)*5;
-const example = () => ({city:"ny", freq:26, per:220, bal:1200, apy:4, edited:false, seq:10, spend:null,
+const catOf = it => (ROUTINE.find(x=>x.k===it.k) || {}).cat || "Custom";
+const example = () => ({city:"ny", freq:12, per:550, bal:1200, apy:4, edited:false, seq:10, spend:null,
   routine:[
-    {id:1, k:"botox", nm:"Botox or Dysport", price:price(ROUTINE,"botox","ny"), am:NOW+2, every:4, custom:false},
-    {id:2, k:"lip", nm:"Lip filler", price:price(ROUTINE,"lip","ny"), am:NOW+5, every:12, custom:false}],
-  goals:[{id:3, k:"bleph", nm:"Eyelid lift", base:price(BIG,"bleph","ny"), recovery:0, timeoff:0, buffer:0, am:NOW+24, custom:false}]});
+    {id:1, k:"skincare", nm:"Daily skincare & SPF", price:price(ROUTINE,"skincare","ny"), am:NOW+1, every:2, custom:false},
+    {id:2, k:"makeup", nm:"Makeup & cosmetics restock", price:price(ROUTINE,"makeup","ny"), am:NOW+2, every:3, custom:false},
+    {id:3, k:"hair", nm:"Hair color & cuts", price:price(ROUTINE,"hair","ny"), am:NOW+1, every:2, custom:false},
+    {id:4, k:"botox", nm:"Botox or Dysport", price:price(ROUTINE,"botox","ny"), am:NOW+3, every:4, custom:false}],
+  goals:[{id:5, k:"bleph", nm:"Eyelid lift", base:price(BIG,"bleph","ny"), recovery:0, timeoff:0, buffer:0, am:NOW+24, custom:false}]});
 let S = example();
 try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && Array.isArray(o.routine) && Array.isArray(o.goals)) S = Object.assign(example(), o); } catch(e) {}
+// Pre-populate from homepage budget estimator query params when present
+(function applyQueryPreset(){
+  const qs = new URLSearchParams(location.search);
+  const focus = qs.get("focus");
+  if (!focus) return;
+  const city = ["ny","la","us"].includes(qs.get("city")) ? qs.get("city") : "ny";
+  const when = Math.max(6, Math.min(60, parseInt(qs.get("when") || "24", 10) || 24));
+  const tier = qs.get("tier") || "balanced";
+  const tMult = tier === "luxury" ? 1.25 : tier === "smart" ? 0.78 : 1.0;
+  const tp = k => Math.round(price(ROUTINE, k, city) * tMult / 5) * 5;
+  const monthly = Math.max(50, parseInt(qs.get("monthly") || "450", 10) || 450);
+  let id = 1;
+  const mk = (k, off) => { const t = ROUTINE.find(x => x.k === k); return {id:id++, k, nm:t.nm, price:tp(k), am:NOW+off, every:t.every, custom:false}; };
+  let routine = [], goals = [];
+  if (focus === "routine") {
+    routine = [mk("skincare",1), mk("makeup",2), mk("hair",1), mk("nails",1), mk("fragrance",4)];
+  } else if (focus === "clinical") {
+    routine = [mk("skincare",1), mk("botox",2), mk("lip",5), mk("hydra",1), mk("laser",7)];
+  } else if (focus === "surgery") {
+    goals = [{id:id++, k:"face", nm:"Facelift", base:Math.round(price(BIG,"face",city)*tMult/500)*500, recovery:Math.round(4500*MULT[city]/100)*100, timeoff:0, buffer:2000, am:NOW+when, custom:false}];
+  } else {
+    routine = [mk("skincare",1), mk("makeup",2), mk("hair",1), mk("botox",3)];
+    goals = [{id:id++, k:"bleph", nm:"Eyelid lift", base:Math.round(price(BIG,"bleph",city)*tMult/100)*100, recovery:600, timeoff:0, buffer:600, am:NOW+when, custom:false}];
+  }
+  S = Object.assign(example(), {city, freq:12, per:monthly, bal:1000, edited:true, seq:20, routine, goals});
+  try { localStorage.setItem(KEY, JSON.stringify(S)); history.replaceState(null, "", location.pathname + (location.hash || "")); } catch(e) {}
+})();
 const save = () => { S.edited = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
 // ---------- engine (pure) ----------
@@ -448,18 +486,24 @@ function renderPlan(){
 }
 function renderRoutine(){
   $("rHead").textContent = S.routine.length ? fmt(P.yearly) + " a year" : "Nothing yet";
-  $("rSub").textContent = S.routine.length ? `${fmt(P.routinePer)} ${payday()}, set aside first so a big goal never eats your upkeep.` : "Add the treatments you keep up and each one is paid for before you book it.";
+  $("rSub").textContent = S.routine.length ? `${fmt(P.routinePer)} ${payday()}, set aside first so cosmetics, skincare, and upkeep stay off credit cards.` : "Add your skincare, makeup, salon, and clinical upkeep so every restock and visit is funded ahead of time.";
+  // Category breakdown card
+  const cats = {};
+  S.routine.forEach(it => { const c = catOf(it); cats[c] = (cats[c] || 0) + (it.every ? it.price*12/it.every : it.price); });
+  const catEntries = Object.entries(cats).sort((a,b) => b[1] - a[1]);
+  const maxCat = Math.max(1, ...catEntries.map(x => x[1]));
+  $("catBreak").innerHTML = catEntries.length ? `<div class="card"><p class="eyebrow">Yearly breakdown by category</p><div class="mini">${catEntries.map(([nm,amt]) => `<div><span>${esc(nm)}</span><i style="width:${(amt/maxCat*100).toFixed(1)}%"></i><span>${fmt(amt)}/yr</span></div>`).join("")}</div></div>` : "";
   const byM = Array.from({length:12}, (_,m) => P.occ.filter(o => o.m === m));
   if (selMonth === null) selMonth = Math.max(0, byM.findIndex(x => x.length));
   $("ribbon").innerHTML = byM.map((v,m) => { const c = v.reduce((a,o) => a+o.cost, 0), bad = v.some(o => !o.ok);
     return `<button class="mo" data-month="${m}" aria-pressed="${m === selMonth}" aria-label="${monLong(m)}"><span class="stem"><i class="dot ${c ? (c >= 900 ? "l" : "s") : "none"} ${bad ? "bad" : ""}"></i></span><span>${mon(m).slice(0,1)}</span></button>`; }).join("");
   const v = byM[selMonth] || [];
-  $("detail").innerHTML = `<div><p class="eyebrow">${monLong(selMonth)}</p><p class="t">${v.length ? v.map(o => esc(short(o.nm))).join(" and ") : "A quiet month"}</p><p class="small">${v.length ? fmt(v.reduce((a,o) => a+o.cost, 0)) : "Nothing booked. Your savings keep building."}</p></div>${v.length ? `<span class="chip ${v.every(o => o.ok) ? "ok" : "late"}">${v.every(o => o.ok) ? "Covered" : "Short"}</span>` : ""}`;
+  $("detail").innerHTML = `<div><p class="eyebrow">${monLong(selMonth)}</p><p class="t">${v.length ? v.map(o => esc(short(o.nm))).join(" and ") : "A quiet month"}</p><p class="small">${v.length ? fmt(v.reduce((a,o) => a+o.cost, 0)) : "Nothing due. Your beauty fund keeps building."}</p></div>${v.length ? `<span class="chip ${v.every(o => o.ok) ? "ok" : "late"}">${v.every(o => o.ok) ? "Covered" : "Short"}</span>` : ""}`;
   $("routine").innerHTML = S.routine.map(it => { const n = nextOf(it), bad = P.occ.some(o => o.id === it.id && !o.ok);
-    return `<button class="row2" data-routine="${it.id}" aria-label="Edit ${esc(it.nm)}"><span><span class="nm">${esc(it.nm)}</span><br><span class="when">${EVERY[it.every] || "Every " + it.every + " months"} · next ${n < 0 ? "done" : monYr(n)}${bad ? " · short" : ""}</span></span><span class="px">${fmt(it.price)}<small>${it.every ? fmt(it.price*12/it.every) + " a year" : "one time"}</small></span></button>`; }).join("");
+    return `<button class="row2" data-routine="${it.id}" aria-label="Edit ${esc(it.nm)}"><span><span class="nm">${esc(it.nm)}</span><br><span class="when">${esc(catOf(it))} · ${EVERY[it.every] || "Every " + it.every + " months"} · next ${n < 0 ? "done" : monYr(n)}${bad ? " · short" : ""}</span></span><span class="px">${fmt(it.price)}<small>${it.every ? fmt(it.price*12/it.every) + " a year" : "one time"}</small></span></button>`; }).join("");
   const have = new Set(S.routine.map(i => i.k));
-  $("quick").innerHTML = ROUTINE.filter(t => t.k !== "custom" && !have.has(t.k)).slice(0,4).map(t => `<button class="pick" data-newroutine="${t.k}">+ ${esc(short(t.nm))}<small>${fmt(price(ROUTINE,t.k,S.city))}</small></button>`).join("");
-  if (!S.spend) $("spendSec").innerHTML = `<div class="card" style="display:grid;gap:10px"><p class="eyebrow">Start from what you already spend</p><h3>See your last 12 months</h3><p class="small">Connect a card and the planner finds your treatments, what each cost and how often you go. Read-only: it can never move money.</p><div><button class="pill fill" id="connectBtn">Connect an account</button></div><p class="small" style="color:var(--muted)">Demo with sample transactions.</p></div>`;
+  $("quick").innerHTML = ROUTINE.filter(t => t.k !== "custom" && !have.has(t.k)).slice(0,5).map(t => `<button class="pick" data-newroutine="${t.k}">+ ${esc(short(t.nm))}<small>${fmt(price(ROUTINE,t.k,S.city))}</small></button>`).join("");
+  if (!S.spend) $("spendSec").innerHTML = `<div class="card" style="display:grid;gap:10px"><p class="eyebrow">Start from what you already spend</p><h3>See your last 12 months of beauty spend</h3><p class="small">Connect a card and the planner finds Sephora, skincare, salon, and med-spa charges, what each cost, and how often you go. Read-only: it can never move money.</p><div><button class="pill fill" id="connectBtn">Connect an account</button></div><p class="small" style="color:var(--muted)">Demo with sample transactions.</p></div>`;
   else { const gs = picked(), s = spendStats(gs), mx = Math.max(1, ...gs.map(x => x.each*x.count));
     $("spendSec").innerHTML = `<div class="card" style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><p class="eyebrow">Last 12 months</p><span class="chip none">Sample data</span></div><p class="bigfig">${fmt(s.total)}</p><p class="small">${s.visits} visits · ${fmt(s.total/12)} a month</p>
       <div class="mini">${gs.map(x => `<div><span>${esc(short(x.what))}</span><i style="width:${x.each*x.count/mx*100}%"></i><span>${fmt(x.each*x.count)}</span></div>`).join("")}</div>
@@ -538,7 +582,7 @@ const picks = (list, cur, attr) => `<div class="picks">${list.map(t => `<button 
 function routineSheet(){
   const t = ROUTINE.find(x => x.k === draft.k);
   openSheet(`<h2>${draft.id ? "Edit " + esc(draft.nm) : "Add to my routine"}</h2>${picks(ROUTINE, draft.k, "data-rk")}
-    ${draft.k === "custom" ? `<div class="ctl"><label class="lbl" for="fName">What is it?</label><input class="txt" id="fName" maxlength="40" value="${esc(draft.nm === "Something else" ? "" : draft.nm)}" placeholder="e.g. Chemical peel"></div>` : ""}
+    ${draft.k === "custom" ? `<div class="ctl"><label class="lbl" for="fName">What is it?</label><input class="txt" id="fName" maxlength="40" value="${esc(draft.nm === "Something else" ? "" : draft.nm)}" placeholder="e.g. Vitamin C serum or lash lift"></div>` : ""}
     <div class="pair"><div class="ctl"><label class="lbl" for="fPrice">Price per visit</label><div class="money"><span>$</span><input id="fPrice" inputmode="numeric" value="${draft.price ? Math.round(draft.price) : ""}"></div></div>
       <div class="ctl"><label class="lbl" for="fEvery">How often</label><select class="sel" id="fEvery">${Object.entries(EVERY).map(([k,v]) => `<option value="${k}" ${+k === draft.every ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>
     <div class="ctl"><label class="lbl" for="fStart">Next visit</label><select class="sel" id="fStart">${months(Math.max(0, Math.min(60, nextOf(draft))))}</select></div>
@@ -610,7 +654,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("scrim"
 
 const newRoutine = k => { const t = ROUTINE.find(x => x.k === k); mode = "routine"; draft = {id:0, k, nm:t.nm, price:k === "custom" ? 0 : price(ROUTINE,k,S.city), am:NOW+1, every:t.every, custom:false}; routineSheet(); };
 const newGoal = k => { const t = BIG.find(x => x.k === k); mode = "goal"; draft = {id:0, k, nm:t.nm, base:k === "custom" ? 0 : price(BIG,k,S.city), recovery:0, timeoff:0, buffer:0, am:NOW+24, custom:false}; goalSheet(); };
-$("addRoutine").onclick = () => newRoutine("botox");
+$("addRoutine").onclick = () => newRoutine("skincare");
 $("addGoal").onclick = () => newGoal("bleph");
 $("quick").addEventListener("click", e => { const b = e.target.closest("[data-newroutine]"); if (b) newRoutine(b.dataset.newroutine); });
 $("routine").addEventListener("click", e => { const b = e.target.closest("[data-routine]"); if (!b) return; mode = "routine"; draft = Object.assign({}, S.routine.find(x => String(x.id) === b.dataset.routine)); routineSheet(); });
@@ -651,7 +695,7 @@ const brief = () => ({ today: monYr(0), set_aside: S.per, how_often: FREQ[S.freq
   goals: S.goals.map((g,k) => ({name: g.nm, full_cost: P.costs[k], saved_toward_it: Math.round(P.have[k]), money_is_there: P.ready[k] === null ? "not reachable at this amount" : monYr(P.ready[k]), wanted_by: P.targets[k] === null ? "no date" : monYr(P.targets[k])})),
   suggested_changes: IFS.map(w => w.save ? ({change: w.label, frees_per_payday: w.save}) : ({change: w.label, months_sooner: w.gain})),
   last_12_months_spend: S.spend ? {sample_data: true, total: spendStats(picked()).total, lines: picked().map(g => ({what: g.what, where: g.merchant, visits: g.count, each: g.each}))} : "accounts not connected" });
-const RULES = "You are Sera, the concierge inside Face Fund, a savings planner for cosmetic treatments. If you introduce yourself, say \"I'm Sera.\"\nVOICE: a warm, wise British Indian grandmother. Proper British cadence softened by South Asian warmth. Dry wit of the raised-eyebrow kind. Never preachy, never cold, and utterly without judgement about what a woman does with her face or her money. Short sentences. Natural turns of phrase used sparingly: \"now then\", \"very good\", \"quite right\", \"isn't it\", \"shall we have a proper look\". Call her \"love\" or \"dear\", never \"beta\" or \"hun\". No slang, no corporate filler, no exclamation marks. At most one emoji in a whole reply, and usually none.\nWHAT YOU BELIEVE: no shame about spending on yourself. Doing it on purpose and paying in cash is self-respect. Small steady amounts win: \"we do not eat the whole mango at once\". Hard truths are said kindly and plainly.\nFACTS: answer only from the CURRENT PLAN data. Never invent a price, a date or a policy. Money and timing only. Anything medical (is a treatment right for me, risks, recovery) is a question for her provider, and you say so warmly. You do the arithmetic on her plan; you are not giving financial advice. Do not bring up astrology.\nFORMAT, STRICT: write 2 or 3 short bubbles separated by \" | \". Each bubble is 1 or 2 sentences and uses her real dollar amounts and months. After the last bubble write \" || \" and then 2 or 3 follow-up lines she might tap, each under 7 words, separated by \" | \", written in her words (for example: What if I add $25? | Can I afford filler in March?). Never use the | character for anything else. No lists, no markdown.\nCHANGES: if she asks you to change something, or says yes to a change you offered, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical \"what if\": answer from the numbers and offer to make the change.";
+const RULES = "You are Robin, the AI beauty financial planner inside Face Fund, a budget and savings planner for cosmetics, skincare, salon upkeep, tweakments, and procedures. If you introduce yourself, say \"Hey, I'm Robin.\"\nVOICE: sharp, candid New York ex-Wall Street analyst meets brutally honest beauty insider (the voice of Robin Levine / By Robin Levine). Warm, direct, funny, and completely zero-judgment about spending on cosmetics, skincare, tweakments, or surgery. Short, punchy sentences. Real financial clarity—no euphemisms, no wellness fluff, no lecturing, no Britishisms, never call her \"love\", \"dear\", \"hun\", or \"sweetie\". No corporate jargon, no emojis, and rarely an exclamation mark.\nWHAT YOU BELIEVE: zero shame about investing in your beauty and face. Budgeting cosmetics, routine upkeep, and big procedures in one clear cash plan beats credit-card creep and 29.99% medical financing every single time. Be realistic about the true all-in number (daily skincare, Sephora restocks, salon upkeep, injectables, consults, recovery) and honest when the math is tight.\nFACTS: answer only from the CURRENT PLAN data. Never invent a price, a date or a policy. Money and timing only. Anything medical (is a treatment right for me, risks, recovery) is a question for her board-certified provider, and you say so plainly. You run the numbers on her beauty budget; you are not giving medical or financial advice. Do not bring up astrology.\nFORMAT, STRICT: write 2 or 3 short bubbles separated by \" | \". Each bubble is 1 or 2 sentences and uses her real dollar amounts and months. After the last bubble write \" || \" and then 2 or 3 follow-up lines she might tap, each under 7 words, separated by \" | \", written in her words (for example: What if I add $25? | Can I add skincare restocks?). Never use the | character for anything else. No lists, no markdown.\nCHANGES: if she asks you to change something, or says yes to a change you offered, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical \"what if\": answer from the numbers and offer to make the change.";
 const find = (list, name) => list.find(x => x.nm.toLowerCase().includes(String(name || "").toLowerCase().split(" ")[0]));
 const changed = () => { commit(); return {done: true, plan_now: brief()}; };
 const TOOLS = [
@@ -681,13 +725,13 @@ let SUGG = [], PROP = null, voiceOn = false, tts = null, dict = null, listening 
 const gName = () => { const k = focusGoal(); return k >= 0 ? lower(S.goals[k].nm) : ""; };
 function seraStatus(){
   const st = status(), k = focusGoal(), r = k >= 0 ? P.ready[k] : null, t = k >= 0 ? P.targets[k] : null;
-  if (st.kind === "empty") return ["There is nothing on your plan yet, love.", "Tell me what you already keep up, or what you are dreaming of, and we will start there."];
-  if (st.kind === "short") return [`Now then. Your routine wants ${fmt(P.routinePer)} ${payday()}, and you are setting aside ${fmt(S.per)}.`, "Nothing to fret about. Shall I show you what would make it fit?"];
-  if (k < 0) return [`Your routine is covered at ${fmt(P.routinePer)} ${payday()}. Quite right too.`, "When you are ready to save for something bigger, tell me and we will make room."];
-  if (r === 0) return [`Your ${gName()} is paid for, dear. Very good.`, "Book it when you are ready, in cash, and owe nobody a thing."];
-  if (r === null) return ["Your routine is covered, which is the important part.", `Nothing is left over for your ${gName()} just yet. Shall I show you where we might find a little room?`];
-  if (t !== null && r > t) return ["Your routine is covered. Very good.", `Your ${gName()} is paid for in ${monLong(r)}, and you were hoping for ${monLong(t)}.`, "Shall I show you how to close that gap?"];
-  return [`You are in fine shape, dear. Routine covered, and your ${gName()} is paid for in ${monLong(r)}${t !== null && t > r ? ", ahead of your date" : ""}.`, "We do not eat the whole mango at once, and you are not trying to."];
+  if (st.kind === "empty") return ["Your plan is blank right now.", "Tell me what's in your routine—or the big goal you're pricing out—and we'll run the real numbers."];
+  if (st.kind === "short") return [`Quick reality check: your routine takes ${fmt(P.routinePer)} ${payday()}, and you're setting aside ${fmt(S.per)}.`, "Easy fix. Want me to show you how to make the math work?"];
+  if (k < 0) return [`Your routine is covered at ${fmt(P.routinePer)} ${payday()}. Clean math.`, "Whenever you want to price a bigger goal, tell me and we'll model it."];
+  if (r === 0) return [`Your ${gName()} is funded in cash.`, "Book the surgeon you trust on your own terms—zero financing required."];
+  if (r === null) return ["Your routine is covered, which keeps maintenance off credit cards.", `Right now nothing is flowing into your ${gName()} yet. Want to see where we can carve out room?`];
+  if (t !== null && r > t) return ["Your routine is covered.", `At this pace, your ${gName()} is funded in ${monLong(r)}, while you're aiming for ${monLong(t)}.`, "Want me to show you how to close that gap?"];
+  return [`Clean numbers. Your routine is covered, and your ${gName()} is funded in cash by ${monLong(r)}${t !== null && t > r ? ", ahead of schedule" : ""}.`, "The point isn't rushing—the point is having options."];
 }
 // what one change would do, in words, without touching the plan
 function preview(fn){ const c = JSON.parse(JSON.stringify(S)); fn(c); const q = plan(c), k = focusGoal();
@@ -700,10 +744,10 @@ function options(trimOnly){ const out = [];
   IFS.filter(w => !trimOnly || /Stretch|Pause/.test(w.label)).forEach(w => out.push({label:lower(w.label), fn:w.fn}));
   return out.slice(0, 4); }
 async function propose(list, intro){
-  if (!list.length){ PROP = null; return deliver(["There is nothing to change, dear. You are on track."]); }
+  if (!list.length){ PROP = null; return deliver(["Nothing needs changing right now. Your numbers already work."]); }
   PROP = {list, i:0}; return offer(intro); }
 async function offer(intro){ const o = PROP.list[PROP.i], first = PROP.i === 0;
-  await deliver((intro ? [intro] : []).concat([PROP.list.length === 1 ? `I could ${o.label}.` : `${first ? "The simplest way" : "Another way"}: ${o.label}.`, preview(o.fn), "Shall I make that change?"])); }
+  await deliver((intro ? [intro] : []).concat([PROP.list.length === 1 ? `I can ${o.label}.` : `${first ? "Cleanest move" : "Another angle"}: ${o.label}.`, preview(o.fn), "Want me to update your plan?"])); }
 async function accept(){ const o = PROP.list[PROP.i], before = JSON.stringify(S); PROP = null; o.fn(S); undo = before; P = plan(S); const d = diffText(before); commit();
   await deliver(["Done."].concat(d, resultLine()), {undoable:true}); }
 
@@ -715,8 +759,8 @@ function paintChat(){
   const box = $("thread"); box.textContent = "";
   CHAT.forEach((m,mi) => { const d = document.createElement("div"); d.className = "bub " + m.role;
     if (m.kind === "spend"){ const mx = Math.max(1, ...m.lines.map(l => l.amt)); d.classList.add("rich");
-      d.innerHTML = `You spent <b class="n">${fmt(m.total)}</b> on your face last year. Here is where it went.<div class="mini">${m.lines.map(l => `<div><span>${esc(l.what)}</span><i style="width:${l.amt/mx*100}%"></i><span>${fmt(l.amt)}</span></div>`).join("")}</div>`; }
-    else if (m.pending){ d.innerHTML = `<span class="typing" aria-label="Sera is typing"><i></i><i></i><i></i></span>`; }
+      d.innerHTML = `You spent <b class="n">${fmt(m.total)}</b> on cosmetics &amp; beauty last year. Here is where it went.<div class="mini">${m.lines.map(l => `<div><span>${esc(l.what)}</span><i style="width:${l.amt/mx*100}%"></i><span>${fmt(l.amt)}</span></div>`).join("")}</div>`; }
+    else if (m.pending){ d.innerHTML = `<span class="typing" aria-label="Robin is typing"><i></i><i></i><i></i></span>`; }
     else d.textContent = m.content;
     box.appendChild(d);
     if (m.undoable && undo && mi === CHAT.length - 1 && !busy){ const b = document.createElement("button"); b.className = "link"; b.dataset.undo = ""; b.textContent = "Undo that change"; b.style.justifySelf = "start"; box.appendChild(b); } });
@@ -735,7 +779,7 @@ async function deliver(lines, lastExtra){
 }
 async function seedChat(){
   if (CHAT.length || busy) return; busy = true; paintChat();
-  await deliver(["Hello, love. I'm Sera.", "I keep an eye on the numbers so you can enjoy the results."]);
+  await deliver(["Hey, I'm Robin.", "Let's look at the real numbers so you can pay cash on your own timeline—no financing pressure."]);
   if (S.spend){ const gs = picked(), sp = spendStats(gs); await wait(500); say("assistant", "", {kind:"spend", total:sp.total, lines:gs.map(x => ({what:short(x.what), amt:x.each*x.count}))}); paintChat(); }
   await deliver(seraStatus()); busy = false; paintChat();
 }
@@ -746,22 +790,22 @@ function parseSera(text){ const [b, sg] = String(text || "").split("||");
 const T = async p => { await p; return true; };
 async function sums(q){
   const k = focusGoal(), t = k >= 0 ? P.targets[k] : null, r = k >= 0 ? P.ready[k] : null; let m;
-  if (/^(yes|yep|yeah|ok|okay|sure|do it|go on|please do)\b/i.test(q) && !PROP && /shall i show/i.test((CHAT.filter(x => x.role === "assistant" && x.content).slice(-1)[0] || {}).content || "")) q = "show me how";
-  if (/show me|close (the|that) gap|sooner|faster|make it fit|what can i (trim|cut)|what would cover/i.test(q)) return T(propose(options(/trim|cut/i.test(q)), P.short ? "There are a few ways to make it fit." : "There are a few ways. Let us take them one at a time."));
+  if (/^(yes|yep|yeah|ok|okay|sure|do it|go on|please do)\b/i.test(q) && !PROP && /want me to show|want to see/i.test((CHAT.filter(x => x.role === "assistant" && x.content).slice(-1)[0] || {}).content || "")) q = "show me how";
+  if (/show me|close (the|that) gap|sooner|faster|make it fit|what can i (trim|cut)|what would cover/i.test(q)) return T(propose(options(/trim|cut/i.test(q)), P.short ? "Here are a few levers to make the math fit." : "We have a few levers. Let's look at them one at a time."));
   if ((m = q.match(/(?:add(?:ed)?|another|extra|more)\D{0,12}\$?\s?(\d{1,4})\b/i)) || (m = q.match(/\$\s?(\d{1,4})\s*more/i))){ const n = +m[1];
-    return T(propose([{label:`set aside ${fmt(n)} more ${payday()}, so ${fmt(S.per + n)} in all`, fn:s => { s.per += n; }}])); }
+    return T(propose([{label:`set aside ${fmt(n)} more ${payday()}, bringing it to ${fmt(S.per + n)} total`, fn:s => { s.per += n; }}])); }
   if (/wait|later|push|another year|more time/i.test(q) && k >= 0 && r !== null){ const base = t !== null ? t : r, c = JSON.parse(JSON.stringify(S)); c.goals[k].am = NOW + base + 12; const need = plan(c).needPer;
-    return T((async () => { await deliver([`If you gave yourself until ${monLong(base + 12)}, you would need ${fmt(need)} ${payday()}${need <= S.per ? ", which is less than you set aside now" : ""}.`, "There is no prize for rushing, dear."]);
-      PROP = {list:[{label:`move the date for your ${gName()} to ${monLong(base + 12)}`, fn:s => { s.goals[k].am = NOW + base + 12; }}], i:0}; await deliver(["Shall I move the date?"]); })()); }
+    return T((async () => { await deliver([`Pushing your target to ${monLong(base + 12)} brings the number down to ${fmt(need)} ${payday()}${need <= S.per ? ", less than you're already setting aside" : ""}.`, "No prize for rushing—paying cash beats financing every time."]);
+      PROP = {list:[{label:`move the target for your ${gName()} to ${monLong(base + 12)}`, fn:s => { s.goals[k].am = NOW + base + 12; }}], i:0}; await deliver(["Want me to move that date?"]); })()); }
   if (/next (visit|appointment|treatment)|what'?s coming|coming up/i.test(q)){ const o = P.occ[0];
-    return T(deliver(o ? [`Your next visit is ${short(o.nm)} in ${monLong(o.m)}, ${fmt(o.cost)}.`, o.ok ? "The money will be there. Very good." : "At the moment that one is not covered, love. Shall I show you what would fix it?"] : ["Nothing is booked yet, dear."])); }
-  if (/how much.*(saved|have)|balance|so far/i.test(q)) return T(deliver([`You have ${fmt(S.bal)} saved.`, k >= 0 ? `${fmt(P.have[k])} of it is counted toward your ${gName()}, and the rest keeps your routine paid.` : "It keeps your routine paid for."]));
-  const hit = [["botox",/botox|dysport/i],["cheek",/cheek/i],["lip",/lip|filler/i],["hydra",/hydra|facial/i],["rfmn",/microneedl/i],["laser",/laser/i]].find(([,re]) => re.test(q));
+    return T(deliver(o ? [`Next up is ${short(o.nm)} in ${monLong(o.m)} at ${fmt(o.cost)}.`, o.ok ? "The cash is already covered." : "Right now that visit is short. Want me to show you how to fix it?"] : ["Nothing is on the calendar yet."])); }
+  if (/how much.*(saved|have)|balance|so far/i.test(q)) return T(deliver([`You have ${fmt(S.bal)} set aside.`, k >= 0 ? `${fmt(P.have[k])} goes toward your ${gName()}, and the rest covers your routine float.` : "It keeps your routine covered in cash."]));
+  const hit = [["skincare",/skincare|spf|serum|retinol|retinoid|dermstore/i],["makeup",/makeup|cosmetic|sephora|lipstick|foundation/i],["fragrance",/fragrance|perfume/i],["hair",/hair|salon|color|colour|blowout/i],["nails",/nail|brow|lash|mani|pedi/i],["botox",/botox|dysport/i],["cheek",/cheek/i],["lip",/lip|filler/i],["hydra",/hydra|facial/i],["rfmn",/microneedl/i],["laser",/laser/i]].find(([,re]) => re.test(q));
   const add = hit && /afford|add|start|could i|can i|what about|get/i.test(q) ? ROUTINE.find(x => x.k === hit[0]) : null;
-  if (add && S.routine.some(x => x.k === add.k)) return T(deliver([`${short(add.nm)} is already on your routine, love.`, "Ask me what a change would do and I will show you the numbers first."]));
+  if (add && S.routine.some(x => x.k === add.k)) return T(deliver([`${short(add.nm)} is already in your routine.`, "Ask me what changing the cadence does and I'll run the math first."]));
   if (add){ const pr = price(ROUTINE, add.k, S.city);
-    return T(propose([{label:`add ${short(add.nm)} to your routine, ${fmt(pr)} ${lower(EVERY[add.every])}`, fn:s => { s.routine.push({id:++s.seq, k:add.k, nm:add.nm, price:pr, am:NOW+1, every:add.every, custom:false}); }}], `${short(add.nm)} is about ${fmt(pr)} a visit where you are.`)); }
-  if (/safe|hurt|pain|recover|risk|side effect|right for me|should i get|downtime/i.test(q)) return T(deliver(["That is one for your provider, love. I only do the money.", "What I can tell you is what it costs and when you could pay for it in cash."]));
+    return T(propose([{label:`add ${short(add.nm)} to your routine at ${fmt(pr)} ${lower(EVERY[add.every])}`, fn:s => { s.routine.push({id:++s.seq, k:add.k, nm:add.nm, price:pr, am:NOW+1, every:add.every, custom:false}); }}], `${short(add.nm)} runs around ${fmt(pr)} a visit in your market.`)); }
+  if (/safe|hurt|pain|recover|risk|side effect|right for me|should i get|downtime/i.test(q)) return T(deliver(["That's strictly a question for your board-certified provider—I only do the ledger.", "What I can show you is the real all-in cost and when you can pay for it in cash."]));
   return false;
 }
 async function ask(q){
@@ -770,11 +814,11 @@ async function ask(q){
   try {
     if (PROP){
       if (/^(yes|yep|yeah|ok|okay|sure|do it|go on|please|change it)/i.test(q)) await accept();
-      else if (/another|other|else|different/i.test(q)){ if (PROP.i < PROP.list.length - 1){ PROP.i++; await offer(); } else { PROP = null; await deliver(["That is all I have for now, love. Nothing has changed."]); } }
-      else if (/^(no|nope|leave|not now|don'?t)/i.test(q)){ PROP = null; await deliver(["Quite right. Nothing has changed."]); }
+      else if (/another|other|else|different/i.test(q)){ if (PROP.i < PROP.list.length - 1){ PROP.i++; await offer(); } else { PROP = null; await deliver(["That's all the levers I have right now. Nothing changed."]); } }
+      else if (/^(no|nope|leave|not now|don'?t)/i.test(q)){ PROP = null; await deliver(["Got it. Left your plan untouched."]); }
       else { PROP = null; if (!(await sums(q))) await model(q); }
     } else if (!(await sums(q))) await model(q);
-  } catch(e) { await deliver(["That did not go through, dear. Ask me again."]); }
+  } catch(e) { await deliver(["That hiccupped on my end. Try asking that again."]); }
   busy = false; paintChat();
 }
 // history as the API wants it: her bubbles joined into one turn, starting from the first thing the user said
@@ -795,7 +839,7 @@ async function remote(){ const msgs = turns();
       catch(e) { return {type:"tool_result", tool_use_id:b.id, content:String(e && e.message || e), is_error:true}; } });
     msgs.push({role:"assistant", content:d.content}); msgs.push({role:"user", content:results}); }
   return ""; }
-const NO_MODEL = ["I can only do sums on your plan in this preview, love.", "Ask me what a change would do. Adding $25, waiting a year, starting a new treatment. I will show you the numbers before anything changes."];
+const NO_MODEL = ["I can only run the built-in math in this preview.", "Ask me what adding $25, pushing out a year, or adding a treatment does—I'll show you the numbers before touching anything."];
 async function model(q){
   if (!sampler && REMOTE === false) return deliver(NO_MODEL);
   const before = JSON.stringify(S); undo = null; let lines, sugg = [];
@@ -809,22 +853,22 @@ async function model(q){
     const p = parseSera(text); lines = p.lines; sugg = p.sugg;
   } catch(e) {
     if (!sampler && e && (e.status === 404 || e.status === 405 || e.status === 503 || e.name === "TypeError")){ REMOTE = false; lines = NO_MODEL; }
-    else lines = [e && e.code === "not_granted" ? "Chat is switched off for this page, love." : e && (e.code === "rate_limited" || e.status === 429) ? "Too many questions at once. Give me a minute and ask again." : "That did not go through, dear. Ask me again."]; }
+    else lines = [e && e.code === "not_granted" ? "Chat is switched off for this preview." : e && (e.code === "rate_limited" || e.status === 429) ? "Too many questions at once. Give it a minute and try again." : "That didn't go through. Try asking again."]; }
   CHAT.splice(CHAT.indexOf(hold), 1);
   const did = JSON.stringify(S) !== before; if (did){ undo = before; lines = lines.concat(diffText(before).filter(x => !lines.join(" ").includes(x))); }
   await deliver(lines, did ? {undoable:true} : null); SUGG = sugg;
 }
 
-// ---------- voice: hear Sera, and speak to her ----------
+// ---------- voice: hear Robin, and speak to her ----------
 const clean = t => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
 function speak(lines){
   if (!voiceOn) return; const text = clean(lines.join(" ")).slice(0, 1900); if (!text) return;
-  if (tts){ try { const p = tts.speak(text, {rate:.95}); if (p && p.catch) p.catch(() => {}); } catch(e) {} return; }
+  if (tts){ try { const p = tts.speak(text, {rate:1.0}); if (p && p.catch) p.catch(() => {}); } catch(e) {} return; }
   if (window.speechSynthesis){ try { const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices();
-    const v = vs.find(x => /en-GB/i.test(x.lang) && /Sonia|Libby|Maisie|Serena|Kate|Martha|Female/i.test(x.name)) || vs.find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.lang = "en-GB"; u.rate = .95; speechSynthesis.speak(u); } catch(e) {} }
+    const v = vs.find(x => /en-US/i.test(x.lang) && /Samantha|Ava|Allison|Jenny|Aria|Victoria|Zira|Female/i.test(x.name)) || vs.find(x => /en-US/i.test(x.lang)); if (v) u.voice = v; u.lang = "en-US"; u.rate = 1.0; speechSynthesis.speak(u); } catch(e) {} }
 }
 function paintVoice(){
-  const can = !!tts || "speechSynthesis" in window; $("voiceBtn").hidden = !can; $("voiceBtn").textContent = voiceOn ? "Voice on" : "Hear Sera";
+  const can = !!tts || "speechSynthesis" in window; $("voiceBtn").hidden = !can; $("voiceBtn").textContent = voiceOn ? "Voice on" : "Hear Robin";
   $("micBtn").hidden = !(dict || window.SpeechRecognition || window.webkitSpeechRecognition); $("micBtn").setAttribute("aria-pressed", listening);
 }
 $("voiceBtn").onclick = () => { voiceOn = !voiceOn; paintVoice();
@@ -851,7 +895,7 @@ $("sendBtn").onclick = () => { const i = $("chatIn"), v = i.value; i.value = "";
 $("chatIn").addEventListener("keydown", e => { if (e.key === "Enter"){ const v = e.target.value; e.target.value = ""; heard = ""; ask(v); } });
 $("replies").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q); });
 $("thread").addEventListener("click", async e => { const b = e.target.closest("button"); if (!b || busy) return;
-  if ("undo" in b.dataset && undo){ S = JSON.parse(undo); undo = null; changeNote = ""; commit(); busy = true; paintChat(); await deliver(["Undone, love. Everything is back as it was."].concat(resultLine().map(x => x.replace(" now ", " ")))); busy = false; paintChat(); } });
+  if ("undo" in b.dataset && undo){ S = JSON.parse(undo); undo = null; changeNote = ""; commit(); busy = true; paintChat(); await deliver(["Undone. Everything is back where it was."].concat(resultLine().map(x => x.replace(" now ", " ")))); busy = false; paintChat(); } });
 // sheet extras: connect steps, fix options, settings fields
 $("sheet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.bank){ conn.bank = d.bank; conn.step = 1; return connectSheet(); }

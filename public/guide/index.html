@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Financial Guide to Beauty — Face Fund</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="description" content="How to budget for aging, tweakments, and cosmetic procedures without paying 29% APR. Interactive calculators and candid math by Face Fund." />
+<meta property="og:title" content="The Financial Guide to Beauty — Face Fund" />
+<meta property="og:description" content="How to budget for aging, tweakments, and cosmetic procedures without losing your mind—or paying 29% APR." />
+<meta property="og:image" content="https://facefund.wonderade.workers.dev/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EFE6DA;
+    --paper: #FBF4EC;
+    --card: #FFFCF8;
+    --ink: #1A2A36;
+    --ink-2: #4A5A66;
+    --muted: #8A7D70;
+    --gold: #B8924E;
+    --gold-soft: #F3E6CF;
+    --line: #E8DCCD;
+    --line-2: #D4C4B2;
+    --navy: #1E3140;
+    --on-navy: #FFF9F3;
+    --warn: #8A4B2B;
+    --display: "Cormorant Garamond", Georgia, serif;
+    --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--paper);
+    min-height: 100vh;
+    box-shadow: 0 0 90px rgba(30, 49, 64, 0.08);
+  }
+  header.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(251, 244, 236, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .brand b { color: var(--gold); font-weight: 500; }
+  .top-cta {
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: var(--on-navy);
+    text-decoration: none;
+    padding: 9px 18px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .top-cta:hover { background: #13212C; }
+
+  .hero {
+    padding: 58px 32px 44px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 auto 14px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 6vw, 3.7rem);
+    line-height: 1.03;
+    color: var(--navy);
+    max-width: 15ch;
+  }
+  .deck {
+    margin: 0 auto 22px;
+    max-width: 56ch;
+    color: var(--ink-2);
+    font-size: 1.08rem;
+  }
+  .draft-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    padding: 6px 14px;
+  }
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .toc a {
+    font-size: 0.8rem;
+    color: var(--navy);
+    text-decoration: none;
+    border: 1px solid var(--line-2);
+    padding: 5px 12px;
+    background: var(--card);
+  }
+  .toc a:hover { border-color: var(--gold); }
+
+  main { padding: 16px 32px 64px; }
+  section.chapter {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section.chapter:last-of-type { border-bottom: 0; }
+  .chap-num {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  h2 {
+    margin: 0 0 16px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 4vw, 2.45rem);
+    line-height: 1.08;
+    color: var(--navy);
+  }
+  h3 {
+    margin: 26px 0 10px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.42rem;
+    color: var(--navy);
+  }
+  p { margin: 0 0 16px; }
+  p.lead { font-size: 1.08rem; color: var(--navy); }
+
+  blockquote.pull {
+    margin: 24px 0;
+    padding: 20px 24px;
+    background: var(--card);
+    border-left: 3px solid var(--gold);
+    font-family: var(--display);
+    font-size: 1.45rem;
+    line-height: 1.3;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 22px 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; white-space: nowrap; font-weight: 600; }
+  tr.total-row td { background: #F5ECE1; font-weight: 600; color: var(--navy); }
+
+  ol.clean, ul.clean { margin: 0 0 18px; padding-left: 22px; }
+  ol.clean li, ul.clean li { margin-bottom: 10px; }
+
+  /* Interactive widgets (private-bank square corners matching Gil's Face Fund look) */
+  .tool-card {
+    margin: 26px 0;
+    background: var(--navy);
+    color: var(--on-navy);
+    padding: 28px;
+  }
+  .tool-card .eyebrow { color: var(--gold); margin-bottom: 6px; }
+  .tool-card h3 {
+    margin: 0 0 8px;
+    color: var(--on-navy);
+    font-size: 1.8rem;
+    font-weight: 500;
+  }
+  .tool-sub { color: rgba(255, 249, 243, 0.78); font-size: 0.94rem; margin-bottom: 20px; }
+  .slider-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .ctl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 243, 0.75);
+    margin-bottom: 8px;
+  }
+  .ctl label b {
+    font-family: var(--display);
+    font-size: 1.38rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--on-navy);
+    font-weight: 500;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+  }
+  .chk-btn {
+    border: 1px solid rgba(255, 249, 243, 0.28);
+    background: transparent;
+    color: rgba(255, 249, 243, 0.85);
+    padding: 7px 12px;
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .chk-btn[aria-pressed="true"] {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: rgba(255, 249, 243, 0.06);
+    border: 1px solid rgba(255, 249, 243, 0.16);
+    padding: 16px 18px;
+  }
+  .stat-box.good { border-color: rgba(184, 146, 78, 0.65); background: rgba(184, 146, 78, 0.14); }
+  .stat-box .k {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 243, 0.72);
+    margin-bottom: 6px;
+  }
+  .stat-box .big {
+    font-family: var(--display);
+    font-size: 2.15rem;
+    line-height: 1.05;
+    color: var(--on-navy);
+    margin-bottom: 4px;
+  }
+  .stat-box .meta { font-size: 0.84rem; color: rgba(255, 249, 243, 0.78); }
+  .tool-verdict {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 249, 243, 0.16);
+    font-size: 0.94rem;
+    color: var(--gold-soft);
+  }
+
+  .planner-card {
+    margin: 26px 0;
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    padding: 26px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .chip-btn {
+    border: 1px solid var(--line-2);
+    background: var(--paper);
+    color: var(--navy);
+    padding: 8px 14px;
+    font-family: var(--sans);
+    font-size: 0.87rem;
+    cursor: pointer;
+  }
+  .chip-btn[aria-pressed="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--on-navy);
+  }
+  .opex-bar {
+    background: var(--navy);
+    color: var(--on-navy);
+    padding: 20px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .opex-bar .big { font-family: var(--display); font-size: 2.5rem; line-height: 1; }
+  .opex-bar .sub { font-size: 0.86rem; color: rgba(255, 249, 243, 0.78); margin-top: 5px; }
+  .btn-gold {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 11px 20px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  footer.closing {
+    padding: 40px 32px 54px;
+    background: #F4EBDF;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  footer.closing p { max-width: 54ch; margin: 0 auto 20px; color: var(--ink-2); }
+  .fine {
+    margin-top: 26px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 64ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 620px) {
+    header.topbar, .hero, main, footer.closing { padding-left: 20px; padding-right: 20px; }
+    .slider-grid, .compare-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="/">Face Fund<b>.</b></a>
+    <a class="top-cta" href="/planner.html">Build my plan</a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Face Fund · Editorial Guide</div>
+    <h1>The Financial Guide to Beauty</h1>
+    <p class="deck">How to budget for aging, tweakments, and life's expensive nonsense without losing your mind—or paying 29% APR.</p>
+    <div class="draft-pill">Draft in the voice of By Robin Levine · Pending Robin's review · 8 min read</div>
+    <nav class="toc" aria-label="Chapters">
+      <a href="#opex">1. OpEx vs. CapEx</a>
+      <a href="#alacarte">2. The À La Carte Bill</a>
+      <a href="#trap">3. The 29% Trap</a>
+      <a href="#marriage">4. Privacy &amp; Partners</a>
+      <a href="#steps">5. The 3-Step Fund</a>
+      <a href="#checklist">6. Consult Checklist</a>
+    </nav>
+  </section>
+
+  <main>
+    <section class="chapter" id="opening">
+      <div class="chap-num">Introduction</div>
+      <h2>Let's stop pretending this is free</h2>
+      <p class="lead">Here is the thing I find funniest about all the polite "aging gracefully" chatter online: everyone is 100% committed to aging naturally right up until the Tuesday morning they catch their jawline in a bad elevator mirror and start Googling deep-plane facelifts before their coffee cools.</p>
+      <p>And the second you cross that line—whether "that line" is quarterly Botox, an annual Halo laser, an upper bleph, or a full lower face and neck—you slam headfirst into a bizarre financial blind spot.</p>
+      <p>We have spreadsheets for retirement, 529 plans for college, and sinking funds for roof repairs. Yet somehow, the <strong>$3,000 to $50,000+</strong> that smart, financially literate women spend on their faces over a decade gets treated like an unmentionable impulse buy. Because nobody models it, women either bleed thousands of dollars a year on half-measures or sit in a consultation room, hear a five-figure number, and get handed a brochure for a 29.99% medical credit card.</p>
+      <blockquote class="pull">The point isn't the facelift. The point is having options.</blockquote>
+      <p>After fifteen years in finance on Wall Street and more than a decade covering beauty and aesthetics—plus doing the math, taking the consults, and having the surgery myself—this is the unvarnished financial guide I wish someone had handed me ten years ago. No wellness euphemisms, no judgment, and no pretending a $250 eye cream is going to lift your neck.</p>
+    </section>
+
+    <section class="chapter" id="opex">
+      <div class="chap-num">Chapter One</div>
+      <h2>OpEx vs. CapEx: why your "maintenance" budget is eating your surgery fund</h2>
+      <p>On Wall Street, you never confuse <strong>operating expenses (OpEx)</strong> with <strong>capital expenditures (CapEx)</strong>. In beauty, almost everyone does—and it is the single most expensive mistake women make in their 40s and 50s.</p>
+      <p>Women routinely tell themselves they "could never justify" a $25,000–$35,000 structural procedure—while quietly spending <strong>$35,000 to $55,000 over five years</strong> on filler band-aids, tightening devices, and prestige jars that deliver a fraction of the result.</p>
+
+      <div class="planner-card">
+        <div class="eyebrow">Interactive Audit · The 5-Year Tweakment Treadmill</div>
+        <h3 style="margin-top:0">What does your current beauty OpEx actually add up to?</h3>
+        <p style="font-size:0.93rem;color:var(--ink-2);margin-bottom:8px">Tap what you currently spend on each year to see the real 5-year total—and what redirecting 40% of it builds in cash.</p>
+        <div class="chips" id="opexChips">
+          <button class="chip-btn" type="button" data-annual="2200" aria-pressed="true">Botox / Dysport (~$2,200/yr)</button>
+          <button class="chip-btn" type="button" data-annual="2000" aria-pressed="true">Filler / Sculptra (~$2,000/yr)</button>
+          <button class="chip-btn" type="button" data-annual="2400" aria-pressed="true">Annual Lasers / RF (~$2,400/yr)</button>
+          <button class="chip-btn" type="button" data-annual="1800" aria-pressed="true">Prestige Skincare &amp; Jars (~$1,800/yr)</button>
+          <button class="chip-btn" type="button" data-annual="1800" aria-pressed="false">Facials &amp; Peels (~$1,800/yr)</button>
+        </div>
+        <div class="opex-bar">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px">Your 5-Year Beauty OpEx</div>
+            <div class="big" id="opex5Yr">$42,000</div>
+            <div class="sub" id="opexSub">$8,400/yr ($700/mo) · Redirecting 40% into a 4% APY fund = ~$18,570 in 5 years</div>
+          </div>
+          <a class="btn-gold" href="/planner.html">Map my Face Fund</a>
+        </div>
+      </div>
+
+      <p>I am not anti-tweakment. Good Botox, sunscreen, and a prescription retinoid are workhorses with real ROI. What I am against is <strong>untracked beauty creep</strong>: throwing $600 here and $1,400 there without ever asking whether that money would work ten times harder parked in a dedicated CapEx fund.</p>
+    </section>
+
+    <section class="chapter" id="alacarte">
+      <div class="chap-num">Chapter Two</div>
+      <h2>The real cost of a big procedure (spoiler: it's never just the quote)</h2>
+      <p>First comes the price-spread shock: deep-plane facelift quotes run from <strong>$20,000–$35,000</strong> with a phenomenal board-certified regional surgeon all the way up to <strong>$125,000–$175,000+</strong> with a viral Madison Avenue or Beverly Hills marquee name. Paying six figures doesn't automatically buy a better face—and bargain-hunting on your face is the most expensive mistake you can make.</p>
+      <p>Second comes the <strong>À La Carte Menu</strong>. A facelift is almost never just a facelift. Once you're in the room, real budgets include consult fees (I spent nearly $5,000 seeing surgeons to avoid making a permanent mistake), facility and MD anesthesia fees, add-ons like eyes or fat transfer, a private recovery nurse, and a 15% buffer for annual surgeon rate hikes.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Illustrative Regional Top-Tier Line Item</th><th class="num">Realistic Estimate</th></tr></thead>
+          <tbody>
+            <tr><td>Surgeon fee (lower face &amp; neck + upper eyes)</td><td class="num">$24,000</td></tr>
+            <tr><td>Operating room facility + board-certified MD anesthesia</td><td class="num">$5,500</td></tr>
+            <tr><td>Pre-surgery consults (5 vetted surgeons @ ~$400 avg)</td><td class="num">$2,000</td></tr>
+            <tr><td>Private recovery nurse (48 hrs) + meds + post-op care</td><td class="num">$2,800</td></tr>
+            <tr><td>15% timeline buffer / annual surgeon price drift</td><td class="num">$4,400</td></tr>
+            <tr class="total-row"><td>True All-In Number</td><td class="num">$38,700</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter" id="trap">
+      <div class="chap-num">Chapter Three</div>
+      <h2>Why HSAs won't help—and the 29.99% front-desk financing trap</h2>
+      <p>IRS rules exclude purely elective cosmetic procedures from HSA and FSA accounts (barring narrow documented medical exceptions confirmed by your doctor and CPA). Because insurance sits this one out, aesthetic clinics run on point-of-sale medical credit cards—many built around <strong>deferred interest</strong>. Miss the promo payoff by 24 hours or $25, and retroactive <strong>26.99%–32.99% APR</strong> can hit the entire original balance from day one.</p>
+
+      <div class="tool-card">
+        <div class="eyebrow">Interactive Model · True All-In Cost vs. Medical Card</div>
+        <h3>Price your real surgery—and see what financing actually costs</h3>
+        <p class="tool-sub">Start with the base quote, toggle the à la carte realities most people forget, and compare saving ahead (4.0% APY) against financing at 29.99% APR.</p>
+        <div class="slider-grid">
+          <div class="ctl">
+            <label for="baseQuote"><span>Base Procedure Quote</span><b id="baseQuoteOut">$22,000</b></label>
+            <input id="baseQuote" type="range" min="4000" max="60000" step="1000" value="22000" />
+          </div>
+          <div class="ctl">
+            <label for="planMonths"><span>Timeline</span><b id="planMonthsOut">36 months</b></label>
+            <input id="planMonths" type="range" min="12" max="60" step="6" value="36" />
+          </div>
+        </div>
+        <div class="checks" id="addonChecks">
+          <button class="chk-btn" type="button" data-add="2000" aria-pressed="true">+ Consults ($2,000)</button>
+          <button class="chk-btn" type="button" data-add="5500" aria-pressed="true">+ Facility &amp; Anesthesia ($5,500)</button>
+          <button class="chk-btn" type="button" data-add="2800" aria-pressed="true">+ Recovery Nurse &amp; Care ($2,800)</button>
+          <button class="chk-btn" type="button" data-add="5000" aria-pressed="false">+ Eyes / Laser Add-On ($5,000)</button>
+        </div>
+        <div class="compare-grid">
+          <div class="stat-box good">
+            <div class="k">Save Ahead in Cash (4.0% APY)</div>
+            <div class="big" id="saveMo">$845/mo</div>
+            <div class="meta" id="saveMeta">All-in target $32,300 · +$1,880 bank interest</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">29.99% APR Medical Card</div>
+            <div class="big" id="cardMo">$1,371/mo</div>
+            <div class="meta" id="cardMeta">-$17,056 paid to lender · $49,356 total</div>
+          </div>
+        </div>
+        <div class="tool-verdict" id="trapVerdict">Saving ahead keeps $18,936 in your own pocket—enough to pay for your entire recovery, consults, and years of maintenance.</div>
+      </div>
+    </section>
+
+    <section class="chapter" id="marriage">
+      <div class="chap-num">Chapter Four</div>
+      <h2>The marriage, money, and privacy conversation</h2>
+      <p>Even in great marriages, elective cosmetic work is weirdly charged. You don't want to ask permission for your own face, and you don't want a $650 med-spa charge triggering a side-eye over Sunday coffee. The adult middle ground is <strong>financial independence plus everyday discretion</strong>:</p>
+      <ul class="clean">
+        <li><strong>Keep a dedicated high-yield savings account in your own name</strong> at an FDIC-insured bank, paperless by default.</li>
+        <li><strong>Automate a boring, neutral payday transfer.</strong> Your main checking statement reads as plain savings—not a clinic billboard.</li>
+        <li><strong>Never confuse discretion with tax secrecy.</strong> No legitimate bank account is "secret" or "hidden"—interest over $10/year generates a standard Form 1099-INT.</li>
+        <li><strong>Separate money from fear with your partner.</strong> Most spouses aren't mad about your face; they're scared of surgery risk or blindsided by a sudden $30,000 wire. Showing up with <em>"It's already funded in cash in my account, I vetted six board-certified surgeons, and here's the recovery plan"</em> changes the entire conversation.</li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="steps">
+      <div class="chap-num">Chapter Five</div>
+      <h2>Build your Face Fund in three boring steps</h2>
+      <ol class="clean">
+        <li><strong>Audit the last 12 months of beauty OpEx.</strong> Keep the high-ROI staples; cut the half-used jars and mediocre devices and redirect that cash.</li>
+        <li><strong>Pick your real all-in number and target year.</strong> Not "someday." Include consults, anesthesia, recovery, and a 15% cushion.</li>
+        <li><strong>Automate one payday transfer and forget about it.</strong> When the date arrives, you choose the surgeon you trust—not the one offering the cheapest monthly payment plan.</li>
+      </ol>
+    </section>
+
+    <section class="chapter" id="checklist">
+      <div class="chap-num">Chapter Six</div>
+      <h2>The Wall Street checklist: 6 questions before you pay a deposit</h2>
+      <ol class="clean">
+        <li><strong>Is this quote truly all-in?</strong> Surgeon, accredited facility, and board-certified MD anesthesia itemized in writing.</li>
+        <li><strong>How long is the quote locked?</strong> Most expire in 60–90 days; ask about annual rate increases.</li>
+        <li><strong>What is the exact deposit, cancellation, and rescheduling policy?</strong></li>
+        <li><strong>Are follow-up visits, compression garments, and post-op care included?</strong></li>
+        <li><strong>What is the written revision policy?</strong> Specifically, who pays facility and anesthesia fees if a touch-up is needed.</li>
+        <li><strong>What is the direct-pay wire/check price vs. financed pricing?</strong> Medical lenders charge clinics 6%–15% merchant fees—paying cash gives you leverage to ask.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <div class="eyebrow">Face Fund · Saving Face, Literally</div>
+    <h2>The point isn't the facelift. It's having options.</h2>
+    <p>Map your real routine, price your big goals honestly, and see the single monthly number that puts you in cash—with zero pressure to finance.</p>
+    <a class="top-cta" style="padding:13px 26px;font-size:0.9rem" href="/planner.html">Build my plan</a>
+    <p class="fine">Draft editorial guide prepared for Face Fund (pending Robin's review). Face Fund is a savings planner, not a bank. Any savings account you open is held in your own name at a banking partner, subject to that bank's terms and FDIC coverage limits. Price ranges and 4.0% APY examples are illustrative only; your provider's written quote and your bank's current rate are the real numbers. Nothing here is medical, tax, or financial advice.</p>
+  </footer>
+</div>
+
+<script>
+const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+
+function updateOpex() {
+  let yr = 0;
+  document.querySelectorAll("#opexChips .chip-btn[aria-pressed='true']").forEach(b => {
+    yr += Number(b.dataset.annual || 0);
+  });
+  const fiveYr = yr * 5;
+  const redirMo = (yr * 0.40) / 12;
+  const r = 0.04 / 12;
+  const fv = redirMo * ((Math.pow(1 + r, 60) - 1) / r);
+  document.getElementById("opex5Yr").textContent = fmt(fiveYr);
+  document.getElementById("opexSub").textContent = `${fmt(yr)}/yr (${fmt(yr/12)}/mo) · Redirecting 40% into a 4% APY fund = ~${fmt(fv)} in 5 years`;
+}
+
+function updateTrap() {
+  const base = Number(document.getElementById("baseQuote").value);
+  const n = Number(document.getElementById("planMonths").value);
+  let extras = 0;
+  document.querySelectorAll("#addonChecks .chk-btn[aria-pressed='true']").forEach(b => {
+    extras += Number(b.dataset.add || 0);
+  });
+  const P = base + extras;
+  document.getElementById("baseQuoteOut").textContent = fmt(base);
+  document.getElementById("planMonthsOut").textContent = n + " months";
+
+  const rs = 0.04 / 12;
+  const saveMo = P * rs / (Math.pow(1 + rs, n) - 1);
+  const outPocket = saveMo * n;
+  const earned = P - outPocket;
+
+  const rc = 0.2999 / 12;
+  const cardMo = P * (rc * Math.pow(1 + rc, n)) / (Math.pow(1 + rc, n) - 1);
+  const totalCard = cardMo * n;
+  const interestPaid = totalCard - P;
+  const swing = totalCard - outPocket;
+
+  document.getElementById("saveMo").textContent = fmt(saveMo) + "/mo";
+  document.getElementById("saveMeta").textContent = `All-in target ${fmt(P)} · +${fmt(earned)} bank interest`;
+  document.getElementById("cardMo").textContent = fmt(cardMo) + "/mo";
+  document.getElementById("cardMeta").textContent = `-${fmt(interestPaid)} paid to lender · ${fmt(totalCard)} total paid`;
+  document.getElementById("trapVerdict").textContent = `Saving ahead keeps ${fmt(swing)} in your own pocket—enough to cover consults, recovery care, and years of maintenance without paying a lender.`;
+}
+
+document.querySelectorAll("#opexChips .chip-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    updateOpex();
+  });
+});
+document.querySelectorAll("#addonChecks .chk-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    updateTrap();
+  });
+});
+document.getElementById("baseQuote").addEventListener("input", updateTrap);
+document.getElementById("planMonths").addEventListener("input", updateTrap);
+
+updateOpex();
+updateTrap();
+</script>
+</body>
+</html>

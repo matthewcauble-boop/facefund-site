@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Inflationary Cost of Aging — Face Fund</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="description" content="Everyone is complaining about $8 eggs. Nobody is talking about the CPI of your face—and how aesthetic inflation compounds 2–3x faster than the US economy." />
+<meta property="og:title" content="The Inflationary Cost of Aging — Face Fund" />
+<meta property="og:description" content="Average facelift surgeon fees jumped 40%+ since 2019, top metro quotes blew past $50K–$150K, and Botox quietly hit $25/unit. The Fed forgot to put your face in the CPI." />
+<meta property="og:image" content="https://facefund.wonderade.workers.dev/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EFE6DA;
+    --paper: #FBF4EC;
+    --card: #FFFCF8;
+    --ink: #1A2A36;
+    --ink-2: #4A5A66;
+    --muted: #8A7D70;
+    --gold: #B8924E;
+    --gold-soft: #F3E6CF;
+    --line: #E8DCCD;
+    --line-2: #D4C4B2;
+    --navy: #1E3140;
+    --on-navy: #FFF9F3;
+    --warn: #8A4B2B;
+    --display: "Cormorant Garamond", Georgia, serif;
+    --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums;
+  }
+  .page {
+    max-width: 740px;
+    margin: 0 auto;
+    background: var(--paper);
+    min-height: 100vh;
+    box-shadow: 0 0 90px rgba(30, 49, 64, 0.08);
+  }
+  header.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(251, 244, 236, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .brand b { color: var(--gold); font-weight: 500; }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-link {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-link:hover { color: var(--navy); }
+  .top-cta {
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: var(--on-navy);
+    text-decoration: none;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  article.essay { padding: 48px 36px 56px; }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6.2vw, 3.6rem);
+    line-height: 1.03;
+    color: var(--navy);
+    letter-spacing: -0.015em;
+  }
+  .subtitle {
+    margin: 0 0 22px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.4rem;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .draft-tag {
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    padding: 3px 10px;
+    font-size: 0.74rem;
+    color: var(--ink-2);
+  }
+
+  h2 {
+    margin: 38px 0 14px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 4vw, 2.2rem);
+    line-height: 1.12;
+    color: var(--navy);
+  }
+  p { margin: 0 0 18px; }
+  p.lead { font-size: 1.12rem; color: var(--navy); }
+  ul.clean, ol.clean { margin: 0 0 20px; padding-left: 22px; }
+  ul.clean li, ol.clean li { margin-bottom: 10px; }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 26px 0;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 18px 16px;
+  }
+  .kpi .lbl {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .kpi .val {
+    font-family: var(--display);
+    font-size: 2rem;
+    line-height: 1.05;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .kpi .sub { font-size: 0.82rem; color: var(--ink-2); line-height: 1.35; }
+
+  .decade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .decade {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    padding: 18px;
+  }
+  .decade .age {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .decade .px {
+    font-family: var(--display);
+    font-size: 1.7rem;
+    color: var(--navy);
+    margin: 6px 0 8px;
+    line-height: 1.05;
+  }
+  .decade p { font-size: 0.87rem; color: var(--ink-2); margin: 0; line-height: 1.45; }
+
+  /* Interactive Face Inflation Calculator */
+  .calc-box {
+    margin: 30px 0;
+    background: var(--navy);
+    color: var(--on-navy);
+    padding: 26px;
+  }
+  .calc-box .eyebrow { color: var(--gold); margin-bottom: 6px; }
+  .calc-box h3 {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.75rem;
+    color: var(--on-navy);
+    line-height: 1.1;
+  }
+  .calc-sub { font-size: 0.92rem; color: rgba(255, 249, 243, 0.78); margin: 0 0 20px; }
+  .sliders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .ctl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 243, 0.74);
+    margin-bottom: 8px;
+  }
+  .ctl label b {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--on-navy);
+    font-weight: 500;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+  .out-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .out-card {
+    background: rgba(255, 249, 243, 0.06);
+    border: 1px solid rgba(255, 249, 243, 0.16);
+    padding: 16px;
+  }
+  .out-card.hi { border-color: rgba(184, 146, 78, 0.65); background: rgba(184, 146, 78, 0.14); }
+  .out-card .k {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 243, 0.72);
+    margin-bottom: 6px;
+  }
+  .out-card .big {
+    font-family: var(--display);
+    font-size: 2.05rem;
+    line-height: 1.05;
+    color: var(--on-navy);
+    margin-bottom: 4px;
+  }
+  .out-card .m { font-size: 0.83rem; color: rgba(255, 249, 243, 0.78); }
+  .verdict {
+    border-top: 1px solid rgba(255, 249, 243, 0.16);
+    padding-top: 14px;
+    font-size: 0.92rem;
+    color: var(--gold-soft);
+  }
+
+  blockquote.pull {
+    margin: 28px 0;
+    padding: 20px 24px;
+    background: var(--card);
+    border-left: 3px solid var(--gold);
+    font-family: var(--display);
+    font-size: 1.48rem;
+    line-height: 1.3;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  .share-row {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-copy {
+    border: 1px solid var(--line-2);
+    background: var(--card);
+    color: var(--navy);
+    padding: 9px 16px;
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-copy:hover { border-color: var(--gold); }
+
+  footer.closing {
+    padding: 38px 36px 54px;
+    background: #F4EBDF;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  footer.closing h2 { margin-top: 0; margin-bottom: 10px; }
+  footer.closing p { max-width: 52ch; margin: 0 auto 20px; color: var(--ink-2); }
+  .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn-ghost {
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 11px 22px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .fine {
+    margin-top: 26px;
+    font-size: 0.77rem;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 62ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 640px) {
+    header.topbar, article.essay, footer.closing { padding-left: 20px; padding-right: 20px; }
+    .kpi-strip, .decade-grid, .sliders, .out-grid { grid-template-columns: 1fr; }
+    .nav-link { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="/">Face Fund<b>.</b></a>
+    <div class="nav-right">
+      <a class="nav-link" href="/guide">Financial Guide</a>
+      <a class="top-cta" href="/planner.html">Build my plan</a>
+    </div>
+  </header>
+
+  <article class="essay">
+    <div class="eyebrow">Face Fund · Essay</div>
+    <h1>The Inflationary Cost of Aging</h1>
+    <p class="subtitle">Everyone is complaining about $8 eggs. Nobody is talking about the CPI of your face.</p>
+    <div class="meta-row">
+      <span>4 min read</span>
+      <span>·</span>
+      <span>Voice: By Robin Levine × Face Fund</span>
+      <span class="draft-tag">Draft · pending review</span>
+    </div>
+
+    <p class="lead">Turn on the news and everyone has an opinion about inflation. Groceries are up. Insurance is up. A decent martini in Manhattan now costs what a pair of jeans did in 2014.</p>
+    <p>Yet somehow, the Federal Reserve completely forgot to add a very real line item to the Consumer Price Index: <strong>the cost of looking rested after 40.</strong></p>
+    <p>Call it <strong>Face Inflation</strong>. And if you look at the actual ledger over the last five years, your face has been inflating at roughly <strong>two to three times the rate of the US economy.</strong></p>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="lbl">ASPS Surgeon Fee</div>
+        <div class="val">+40%+</div>
+        <div class="sub">National facelift surgeon fee rose from ~$7.8K (2019) to $11,395+ before OR &amp; anesthesia.</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Tier-1 Metro All-In</div>
+        <div class="val">$40K–$150K</div>
+        <div class="sub">NYC &amp; LA deep-plane lifts routinely clear $40K–$100K+ (marquee names hit $175K).</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Botox Per Unit</div>
+        <div class="val">$20–$25+</div>
+        <div class="sub">Top NYC &amp; LA practices turned a routine 40-unit visit from $480 into $800–$1,000.</div>
+      </div>
+    </div>
+
+    <h2>1. The price per unit quietly exploded</h2>
+    <p>Back in 2019, the American Society of Plastic Surgeons pegged the national average <strong>surgeon's fee</strong> for a facelift around <strong>$7,500 to $8,000</strong>. In recent ASPS reporting, that baseline surgeon fee jumped to <strong>$11,395</strong>—a 40%+ surge in roughly five years (about 7% to 10% a year), before operating room facility fees, board-certified MD anesthesia, or recovery care.</p>
+    <p>In major metros like New York and Los Angeles, the inflation curve looks less like CPI and more like a luxury watch chart. All-in deep-plane facelifts that sat in the $20,000 to $35,000 range a decade ago routinely clear $40,000 to $100,000+ today—with marquee Upper East Side and Beverly Hills names quoting $125,000 to $175,000+ without blinking.</p>
+    <ul class="clean">
+      <li><strong>Botox crept up right under our noses:</strong> National averages climbed from $10–$14/unit in 2019 to $12–$16/unit today—and $20–$25+/unit at top NYC and LA practices.</li>
+      <li><strong>Operating rooms and staffing jumped post-2020:</strong> Nursing wages, surgical accreditation overhead, and medical supplies all rose—and unlike insurance-billed hospital care, aesthetic practices pass 100% of those increases straight to cash-paying patients.</li>
+      <li><strong>Technique inflation:</strong> Nobody wants a tight, wind-tunnel skin pull anymore. Today's gold standard—3-to-4-hour deep-plane lifts paired with fat transfer, eyelid work, or CO2 laser—takes more time, more skill, and a lot more money.</li>
+    </ul>
+
+    <h2>2. The double whammy: basket creep</h2>
+    <p>Here is what actually catches smart women off guard. It isn't just that the same procedure costs 40% more than it did five years ago. <strong>Your personal beauty basket expands every single decade.</strong></p>
+
+    <div class="decade-grid">
+      <div class="decade">
+        <div class="age">Your 30s</div>
+        <div class="px">$1.5K–$2K / yr</div>
+        <p>Good SPF, prescription tretinoin, and 30 units of Botox a couple times a year. Easy to absorb out of checking.</p>
+      </div>
+      <div class="decade">
+        <div class="age">Your 40s</div>
+        <div class="px">$5.5K–$9K / yr</div>
+        <p>Quarterly tox, filler or biostimulators, an annual BBL or Halo laser, plus a drawer of $160 late-night serums.</p>
+      </div>
+      <div class="decade">
+        <div class="age">Your 50s</div>
+        <div class="px">$30K–$60K+</div>
+        <p>OpEx flips to structural CapEx: upper bleph, lower face &amp; neck, $2K–$5K in vetted consults, and a recovery nurse.</p>
+      </div>
+    </div>
+
+    <p>Every five years, both the <strong>prices</strong> go up and the <strong>scope</strong> goes up. That is compounding inflation working directly against your checking account.</p>
+
+    <div class="calc-box">
+      <div class="eyebrow">Interactive Check · Face Inflation Compounder</div>
+      <h3>What will today's procedure cost when you're actually ready?</h3>
+      <p class="calc-sub">Model realistic 7% annual aesthetic inflation over your timeline—and see the monthly high-yield transfer that beats it in cash.</p>
+      <div class="sliders">
+        <div class="ctl">
+          <label for="todayPx"><span>Today's All-In Price</span><b id="todayPxOut">$30,000</b></label>
+          <input id="todayPx" type="range" min="5000" max="80000" step="2500" value="30000" />
+        </div>
+        <div class="ctl">
+          <label for="waitYrs"><span>Years Until You Book</span><b id="waitYrsOut">4 years</b></label>
+          <input id="waitYrs" type="range" min="1" max="10" step="1" value="4" />
+        </div>
+      </div>
+      <div class="out-grid">
+        <div class="out-card">
+          <div class="k">Projected Price (@ 7%/yr Inflation)</div>
+          <div class="big" id="futurePx">$39,324</div>
+          <div class="m" id="inflationDelta">+$9,324 in pure price inflation while waiting</div>
+        </div>
+        <div class="out-card hi">
+          <div class="k">Monthly Save Ahead (4.0% APY)</div>
+          <div class="big" id="monthlySave">$756/mo</div>
+          <div class="m" id="interestHelped">Bank interest covers ~$3,036 of the bill</div>
+        </div>
+      </div>
+      <div class="verdict" id="infVerdict">Waiting 4 years adds $9,324 to the price tag. Starting a boring monthly transfer today keeps you ahead of the hike—and off a 29.99% medical credit card.</div>
+    </div>
+
+    <h2>3. Why waiting until "someday" is the most expensive strategy</h2>
+    <p>If you spent fifteen years on Wall Street, you know there are only two ways to handle a predictable future liability inflating at 7%–10% a year:</p>
+    <ol class="clean">
+      <li><strong>Ignore it until the mirror forces your hand.</strong> Your cash sits in a 0.01% checking account, the procedure climbs another $5,000–$10,000 while you procrastinate, and you end up signing a 29.99% APR deferred-interest medical credit card at the front desk—paying $13,000+ in lender interest on top of an already-inflated quote.</li>
+      <li><strong>Treat it like a real financial goal years before you book.</strong> Price the actual all-in number (consults, anesthesia, recovery, and an inflation cushion), automate one boring monthly transfer into a dedicated high-yield savings account in your own name, and let compound interest fight back on your side.</li>
+    </ol>
+
+    <blockquote class="pull">You can be 100% committed to aging naturally right up until the Tuesday morning you aren't—and if that day ever comes, the only thing better than finding the right surgeon is already having the cash sitting quietly in your own name.</blockquote>
+
+    <p>You cannot stop the inflationary cost of aging. Top surgeons are not cutting their rates next year, and operating rooms are not getting cheaper. What you can stop is letting it ambush you.</p>
+    <p>That's why we built <strong>Face Fund</strong>. Not to sell you a procedure—just to make sure inflation never takes away your options.</p>
+
+    <div class="share-row">
+      <span style="font-size:0.86rem;color:var(--muted)">Share this piece</span>
+      <button class="btn-copy" type="button" id="copyLinkBtn">Copy share link</button>
+    </div>
+  </article>
+
+  <footer class="closing">
+    <div class="eyebrow">Face Fund · Saving Face, Literally</div>
+    <h2>Want the full financial playbook?</h2>
+    <p>Read the complete Financial Guide to Beauty or put your real treatments on a calendar to see your exact payday number.</p>
+    <div class="btn-row">
+      <a class="btn-ghost" href="/guide">Read the full guide</a>
+      <a class="top-cta" style="padding:12px 22px;font-size:0.84rem" href="/planner.html">Build my plan</a>
+    </div>
+    <p class="fine">Draft editorial post prepared for Face Fund (pending review). Face Fund is a savings planner, not a bank. Any savings account you open is held in your own name at a banking partner, subject to that bank's terms and FDIC coverage limits. National benchmarks cite American Society of Plastic Surgeons (ASPS) surgeon-fee averages; metro all-in ranges, 7% annual inflation, and 4.0% APY examples are illustrative only. Nothing here is medical, tax, or financial advice.</p>
+  </footer>
+</div>
+
+<script>
+const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+function updateInflation() {
+  const P0 = Number(document.getElementById("todayPx").value);
+  const yrs = Number(document.getElementById("waitYrs").value);
+  const mos = yrs * 12;
+  const future = P0 * Math.pow(1.07, yrs);
+  const delta = future - P0;
+  const r = 0.04 / 12;
+  const saveMo = future * r / (Math.pow(1 + r, mos) - 1);
+  const earned = future - (saveMo * mos);
+
+  document.getElementById("todayPxOut").textContent = fmt(P0);
+  document.getElementById("waitYrsOut").textContent = yrs + (yrs === 1 ? " year" : " years");
+  document.getElementById("futurePx").textContent = fmt(future);
+  document.getElementById("inflationDelta").textContent = `+${fmt(delta)} in pure price inflation while waiting`;
+  document.getElementById("monthlySave").textContent = fmt(saveMo) + "/mo";
+  document.getElementById("interestHelped").textContent = `Bank interest covers ~${fmt(earned)} of the bill`;
+  document.getElementById("infVerdict").textContent = `Waiting ${yrs} ${yrs === 1 ? "year" : "years"} adds ${fmt(delta)} to the price tag. Starting a boring monthly transfer today keeps you ahead of the hike—and off a 29.99% medical card.`;
+}
+document.getElementById("todayPx").addEventListener("input", updateInflation);
+document.getElementById("waitYrs").addEventListener("input", updateInflation);
+document.getElementById("copyLinkBtn").addEventListener("click", function() {
+  navigator.clipboard.writeText(window.location.href);
+  this.textContent = "Link copied";
+  setTimeout(() => { this.textContent = "Copy share link"; }, 1600);
+});
+updateInflation();
+</script>
+</body>
+</html>

@@ -51,7 +51,7 @@ async function sera(request, env) {
       tools: TOOLS,
       messages,
     });
-    if (msg.stop_reason === "refusal") return json({ stop_reason: "end_turn", content: [{ type: "text", text: "That is not one I can help with, love. | Ask me about your plan and I will do the sums. || What's my next visit? | How could I get there sooner?" }] });
+    if (msg.stop_reason === "refusal") return json({ stop_reason: "end_turn", content: [{ type: "text", text: "That one's outside my lane. | Ask me about your numbers or timeline and I'll run the math. || What's my next visit? | How could I get there sooner?" }] });
     return json({ stop_reason: msg.stop_reason, content: msg.content });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) return json({ error: "rate_limited" }, 429);
