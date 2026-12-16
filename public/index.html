@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Face Fund is the budget and financial planner for cosmetics, skincare, beauty routines, and aesthetic procedures. One calm monthly number. No debt. Your timeline.">
+<meta name="description" content="Face Fund is the budget and financial planner for cosmetics, skincare, salon upkeep, and aesthetic procedures. One calm monthly number. No debt. Your timeline.">
 <meta name="theme-color" content="#1E3140">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myfacefund.com/">
@@ -50,7 +50,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
 .btn.outline:hover{background:rgba(30,49,64,.06)}
 .btn:disabled{opacity:.6}
 .btn{transition:background-color .15s ease-out}.btn:hover{background:#16252F}.btn.gold:hover{background:#A6823F}
-.btn:focus-visible,.chip:focus-visible,.email:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.btn:focus-visible,.chip:focus-visible,.email:focus-visible,.city-input:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 h1,h2{font-family:var(--serif);font-weight:500;color:var(--navy);margin:0;letter-spacing:-.01em}
 h1{font-size:2.3rem;line-height:1.02;padding:.25rem var(--pad) .5rem}
 .hero-sub{max-width:620px;margin:0 auto 1.15rem;padding:0 var(--pad);font-size:.98rem;line-height:1.45;color:var(--ink2)}
@@ -64,24 +64,37 @@ section{padding:2.5rem var(--pad)}
 .sub{color:var(--ink2);margin:0}
 .fine{font-size:.78rem;color:var(--muted);margin:.75rem 0 0;line-height:1.45}
 
-/* 1 · Robin */
-.stage{position:relative;aspect-ratio:8/9;overflow:hidden;background:#cfd8de;cursor:pointer}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
-.tag{position:absolute;left:.75rem;top:.75rem;margin:0;padding:.5rem .75rem;border-radius:999px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.75rem}
-.pill{position:absolute;border:0;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 .8rem var(--sans);padding:.5rem .75rem;cursor:pointer}
+/* 1 · Robin editorial portrait + interactive budget chat */
+.stage{position:relative;aspect-ratio:8/9;overflow:hidden;background:#e6dfd6}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(to top,rgba(18,30,40,.84) 0%,rgba(18,30,40,.32) 55%,rgba(18,30,40,0) 100%);pointer-events:none}
+.trust-card{position:absolute;left:.9rem;right:.9rem;bottom:.9rem;z-index:2;color:#fff}
+.trust-card b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:500;line-height:1.1}
+.trust-card .cred{display:block;font-size:.82rem;color:#EFE5D8;margin-top:.2rem;line-height:1.35}
+.trust-pills{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
+.trust-pills span{font-size:.7rem;font-weight:600;letter-spacing:.03em;padding:.24rem .6rem;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
+.pill{position:absolute;z-index:3;border:0;border-radius:999px;background:rgba(18,30,40,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 .8rem var(--sans);padding:.45rem .8rem;cursor:pointer}
 .back{right:.75rem;top:.75rem}
-.sound{left:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.5rem;line-height:1}
-.sound svg{width:18px;height:18px;flex:none}
-.sound.invite{left:50%;top:86%;bottom:auto;transform:translate(-50%,-50%);flex-direction:column;gap:.5rem;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:1rem;text-shadow:0 1px 10px rgba(0,0,0,.55)}
-.sound.invite svg{width:30px;height:30px;padding:22px 20px 22px 24px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.75)}
-.chat{background:#fff;padding:1rem 1rem 1rem;font-family:-apple-system,system-ui,sans-serif}
+.step-ind{left:.75rem;top:.75rem;cursor:default;font-weight:500}
+.chat{background:#fff;padding:1.1rem 1rem 1.15rem;font-family:-apple-system,system-ui,sans-serif}
 .say{display:flex;gap:.5rem;align-items:flex-end}
 .say img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
-.bubble{background:#E9E9EB;border-radius:20px;padding:.5rem .75rem;font-size:1.03rem;line-height:1.32;max-width:85%;margin:0;transition:opacity .16s}
+.bubble{background:#E9E9EB;border-radius:20px;padding:.55rem .85rem;font-size:1.02rem;line-height:1.34;max-width:88%;margin:0;transition:opacity .16s}
 .bubble.swap{opacity:0}
-.chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;margin-top:.75rem}
-.chip{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:.5rem 1rem;font:500 .95rem -apple-system,system-ui,sans-serif;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;margin-top:.85rem}
+.chip{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:.5rem .95rem;font:500 .95rem -apple-system,system-ui,sans-serif;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--blue);color:#fff}
+.city-box{width:100%;display:grid;gap:.65rem;margin-top:.2rem}
+.city-row{display:flex;gap:.45rem;width:100%}
+.city-input{flex:1;min-width:0;font:16px var(--sans);padding:.65rem .9rem;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+.city-input:focus{border-color:var(--navy)}
+.city-go{border:0;border-radius:999px;background:var(--navy);color:#fff;font:600 .92rem var(--sans);padding:.65rem 1.15rem;cursor:pointer;white-space:nowrap}
+.city-go:hover{background:#16252F}
+.city-hint{font-size:.76rem;color:var(--muted);text-align:right;margin:0}
+.city-quick{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.4rem}
+.city-quick .chip{padding:.36rem .75rem;font-size:.84rem;border-color:var(--line);color:var(--ink2)}
+.city-quick .chip:hover{border-color:var(--navy);color:var(--navy)}
+.city-quick .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 
 /* 2 · number + planner CTA + signup */
 .num{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -217,9 +230,9 @@ details[open] summary::after{content:"–"}
 details p{margin:.5rem 0 0;color:var(--ink2);line-height:1.5}
 footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-height:1.5;max-width:560px;margin:0 auto}
 
-/* Short phones (iPhone SE): shorter video so her answers stay on the first screen */
-@media(max-width:899px) and (max-height:720px){.stage{aspect-ratio:auto;height:46vh}.sound.invite{top:76%}}
-/* Desktop: Robin on the left, the chat on the right */
+/* Short phones (iPhone SE): compact portrait so answers stay on the first screen */
+@media(max-width:899px) and (max-height:720px){.stage{aspect-ratio:auto;height:44vh}}
+/* Desktop: Robin portrait on the left, interactive budget chat on the right */
 @media(min-width:900px){
   html{font-size:18px}
   .in,.candy-card,footer{max-width:720px}
@@ -232,7 +245,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
   section{padding:4rem var(--pad)}
 }
 @media(min-width:1280px){html{font-size:20px}.in,.candy-card,footer{max-width:780px}.top{max-width:min(1160px,calc((100vh - 15rem)*16/9))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sound.invite svg{animation:none}.bubble{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bubble{transition:none}}
 </style>
 </head>
 <body>
@@ -247,15 +260,23 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
 </header>
 
 <main>
-  <!-- 1 · Robin + beauty budget estimator -->
+  <!-- 1 · Robin editorial portrait + beauty budget estimator -->
   <h1 id="start">Your beauty budget, <em>finally clear.</em></h1>
   <p class="hero-sub">The financial planner for cosmetics, skincare, salon upkeep, tweakments, and procedures. One calm monthly number&mdash;zero credit-card guesswork.</p>
   <div class="top">
     <div class="stage" id="stage">
-      <video id="robinVideo" src="media/robin/step1.mp4" poster="images/robin-editorial.jpg" autoplay muted loop playsinline preload="auto"></video>
-      <p class="tag"><b>Robin Levine</b> &nbsp;Founder, Face Fund</p>
-      <button type="button" class="pill sound invite" id="robinSound" aria-pressed="false"></button>
+      <img src="images/robin-editorial.jpg" alt="Robin Levine, founder of Face Fund">
+      <span class="pill step-ind" id="stepInd">Step 1 of 4</span>
       <button type="button" class="pill back" id="chatBack" hidden>&lsaquo; Back</button>
+      <div class="trust-card">
+        <b>Robin Levine</b>
+        <span class="cred">Founder, Face Fund &middot; Former J.P. Morgan finance analyst &amp; beauty insider</span>
+        <div class="trust-pills">
+          <span>15 yrs Wall Street</span>
+          <span>Zero judgment</span>
+          <span>100% transparent math</span>
+        </div>
+      </div>
     </div>
     <div class="chat" id="chat">
       <div class="say"><img src="images/robin-editorial.jpg" alt=""><p class="bubble" id="robinSay" aria-live="polite"></p></div>
@@ -277,7 +298,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <ol class="steps" id="steps" aria-label="Your beauty financial plan in three steps">
         <li class="ok">Your beauty budget</li>
         <li class="now">Save your plan</li>
-        <li>Track &amp; automate<small>at launch</small></li>
+        <li>Track your spend<small>at launch</small></li>
       </ol>
       <form id="signup" novalidate>
         <input class="hp" id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -289,7 +310,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         </label>
         <button class="btn big" id="signupBtn" type="submit">Save my budget plan</button>
         <p class="status" id="status" role="status"></p>
-        <p class="fine">We&rsquo;ll save your numbers and invite you first when automated spend tracking &amp; partner savings accounts launch. Prefer to text? Add your mobile. No spam.</p>
+        <p class="fine">We&rsquo;ll save your numbers and let you in first as automated beauty spend-tracking and planning tools launch. Prefer to text? Add your mobile. No spam.</p>
       </form>
       <div id="joined" hidden>
         <p class="done">You&rsquo;re on Robin&rsquo;s list. Your beauty budget is saved.</p>
@@ -308,7 +329,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <h2 id="billHead">Beauty isn&rsquo;t one receipt. It&rsquo;s a whole budget.</h2>
       <p class="kick" id="billKick">Face Fund budgets every line&mdash;from daily skincare and cosmetics restocks to clinical visits and big procedures.</p>
       <ul class="inv" id="bill"></ul>
-      <p class="fine">Estimates based on typical US/city pricing, not quotes. Edit any line item, frequency, or price inside the <a href="/planner.html" style="color:var(--navy);font-weight:600">interactive planner</a>.</p>
+      <p class="fine">Estimates based on typical market pricing, not quotes. Edit any line item, frequency, or price inside the <a href="/planner.html" style="color:var(--navy);font-weight:600">interactive planner</a>.</p>
       <a class="bridge" href="#story">Why Robin built this <span>&darr;</span></a>
     </div>
   </section>
@@ -320,22 +341,22 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <h2>Fifteen years on Wall Street. <em>One messy beauty spreadsheet.</em></h2>
       <div class="storyhead">
         <img src="images/robin-story.jpg" alt="Robin Levine">
-        <p class="sub">Robin spent 15 years in finance at J.P. Morgan. Even she tracked skincare, injectables, and long-term surgical savings the hard way: mixed into checking and a 400-row spreadsheet.</p>
+        <p class="sub">Robin spent 15 years in finance at J.P. Morgan. Even she tracked skincare, injectables, and major procedures the hard way: scattered across cards and a 400-row spreadsheet.</p>
       </div>
-      <div class="sheet" aria-label="Robin's spreadsheet of cosmetics, beauty spending, and facelift savings">
+      <div class="sheet" aria-label="Robin's spreadsheet of cosmetics, beauty spending, and procedure planning">
         <div class="cap"><span>Robin&rsquo;s beauty &amp; procedure budget, tracked by hand (illustrative)</span></div>
         <div><span>Mar &middot; Skincare, SPF &amp; cosmetics restock</span><span>&minus;$285</span></div>
-        <div><span>Apr &middot; Set aside for beauty &amp; face goals</span><span>+$700</span></div>
-        <div><span>May &middot; Roof deposit, same account</span><span>&minus;$8,000</span></div>
+        <div><span>Apr &middot; Monthly beauty budget set-aside</span><span>+$700</span></div>
+        <div><span>May &middot; Unexpected home repair, same budget</span><span>&minus;$8,000</span></div>
         <div><span>Jun &middot; Botox, facial &amp; salon, same card</span><span>&minus;$1,340</span></div>
         <div class="h"><span>Actual beauty budget left?</span><span>??</span></div>
         <div><span>Row 412 of 412&hellip;</span><span></span></div>
       </div>
       <ol class="time">
-        <li><b>The everyday bleed</b><strong>Routine spend hides in plain sight.</strong><span>Sephora restocks, dermatologist prescriptions, hair, facials, and Botox quietly add up to $4,000&ndash;$12,000+ a year&mdash;scattered across three cards with no monthly plan.</span></li>
-        <li><b>Years 2&ndash;5</b><strong>Her beauty savings got spent. Twice.</strong><span>Because it sat in the same checking and general savings pots as home repairs and trips, nothing separated everyday beauty upkeep from long-term procedure goals.</span></li>
-        <li><b>Age 46</b><strong>Thirteen consults. About $5,000.</strong><span>New York, Florida, Texas and California, plus Zoom calls with Seoul and Istanbul, at $250&ndash;$1,000 each&mdash;costs almost nobody puts in a budget ahead of time.</span></li>
-        <li><b>Age 47</b><strong>Paid in cash. Zero credit-card debt.</strong><span>Deep-plane face and neck lift in Palm Beach plus four nights of recovery care ($6,400), paid entirely from planned savings&mdash;nothing financed at 29.99%.</span></li>
+        <li><b>The everyday bleed</b><strong>Routine spend hides in plain sight.</strong><span>Sephora restocks, dermatologist prescriptions, hair, facials, and Botox quietly add up to $4,000&ndash;$12,000+ a year&mdash;scattered across cards with no monthly plan.</span></li>
+        <li><b>Years 2&ndash;5</b><strong>Her beauty budget got raided. Twice.</strong><span>Without a dedicated beauty plan separating everyday upkeep from long-term goals, home repairs and trips quietly absorbed what she&rsquo;d set aside.</span></li>
+        <li><b>Age 46</b><strong>Thirteen consults. About $5,000.</strong><span>New York, Florida, Texas and California, plus Zoom calls with Seoul and Istanbul, at $250&ndash;$1,000 each&mdash;costs almost nobody budgets ahead of time.</span></li>
+        <li><b>Age 47</b><strong>Paid in cash. Zero credit-card debt.</strong><span>Deep-plane face and neck lift in Palm Beach plus four nights of recovery care ($6,400), paid entirely in cash&mdash;nothing financed at 29.99%.</span></li>
       </ol>
       <div class="twist" id="twist">
         <p class="twist-pre">The end? <em>Not quite.</em></p>
@@ -361,9 +382,9 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <p class="kick" style="color:#D9CFC2">Skincare, cosmetics, salon maintenance, med-spa visits, and big goals&mdash;organized into one calm monthly number.</p>
       <div class="tiles">
         <div class="tile"><b>Every category, one calendar</b><span>Daily skincare, makeup restocks, hair &amp; nails, injectables, lasers, and surgical goals.</span></div>
-        <div class="tile"><b>Routine funded first</b><span>Covers recurring restocks and appointments before allocating to big goals, so upkeep never steals your timeline.</span></div>
-        <div class="tile"><b>AI beauty CFO (Robin)</b><span>Ask &ldquo;what if I stretch Botox to 5 months?&rdquo; or &ldquo;can I afford laser in fall?&rdquo; and watch the math update live.</span></div>
-        <div class="tile"><b>Cash, never 29.99% debt</b><span>Keep your beauty fund in your own high-yield savings account. Neutral, discreet, and always in your name.</span></div>
+        <div class="tile"><b>Routine funded first</b><span>Covers recurring restocks and appointments before allocating to bigger goals, so upkeep never wrecks your timeline.</span></div>
+        <div class="tile"><b>AI beauty planner (Robin)</b><span>Ask &ldquo;what if I stretch Botox to 5 months?&rdquo; or &ldquo;can I add laser this fall?&rdquo; and watch the math update live.</span></div>
+        <div class="tile"><b>Cash, never 29.99% debt</b><span>Know your exact monthly number ahead of time so every beauty purchase is planned in cash, with zero financing pressure.</span></div>
       </div>
       <div class="check">
         <p class="eyebrow">Built-in budget check</p>
@@ -372,7 +393,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <div class="row" aria-hidden="true"><span class="keep">Adjust routine</span><span class="out">Keep timeline</span></div>
       </div>
       <div class="later" style="margin-top:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)">
-        <p class="eyebrow">Read-only spend insights (demo live in planner)</p>
+        <p class="eyebrow">Spend insights (demo live in planner)</p>
         <h3>No more beauty spreadsheet.</h3>
         <p style="margin:0;line-height:1.5">See what the last 12 months of cosmetics, salon, and med-spa spending actually totaled&mdash;and turn it into a realistic monthly budget in one tap.</p>
         <div class="ping" aria-hidden="true"><b>Face Fund Planner &middot; now</b>$640 across Sephora, salon &amp; med spa this month &mdash; $85 under your monthly beauty budget.</div>
@@ -387,10 +408,10 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <h2>Questions</h2>
       <div style="margin-top:1rem">
         <details><summary>What can I budget in Face Fund?</summary><p>Your entire cosmetics and beauty spend: daily skincare and SPF, makeup restocks, fragrance, hair color and cuts, nails and brows, facials, Botox/Dysport, filler, lasers, and major surgical goals (including consults, recovery care, and time off).</p></details>
-        <details><summary>Is Face Fund a bank?</summary><p>No. Face Fund is a financial planning tool, not a bank or a lender. You keep your beauty money in your own high-yield savings account (or an optional partner bank account at launch, in your name). Face Fund never holds your funds.</p></details>
-        <details><summary>How does the interactive planner work?</summary><p>Pick what&rsquo;s in your cosmetics &amp; beauty routine plus any bigger goals. The planner calculates the single paycheck or monthly amount that pays every restock and appointment on time, shows a 12-month calendar, and lets you chat with Robin (AI concierge) to test &ldquo;what-if&rdquo; tradeoffs.</p></details>
-        <details><summary>Why budget cosmetics and procedures together?</summary><p>Because everyday beauty upkeep is what quietly drains big savings goals. Seeing Sephora, salon visits, injectables, and long-term procedures in one plan stops credit-card creep and 29.99% medical financing.</p></details>
-        <details><summary>What does it cost?</summary><p>The interactive beauty budget planner is free to try right now in your browser (your numbers stay locally on your device). Pricing for automated card tracking and partner savings features will be announced at launch.</p></details>
+        <details><summary>How is this different from a regular budgeting app?</summary><p>Generic apps dump Sephora, salon visits, and med-spa charges into vague &ldquo;Shopping&rdquo; or &ldquo;Personal Care&rdquo; buckets. Face Fund models real beauty cadences&mdash;every-2-month skincare restocks, quarterly Botox, annual lasers, and multi-year procedure goals&mdash;so you see the true monthly number.</p></details>
+        <details><summary>How does the interactive planner work?</summary><p>Pick what&rsquo;s in your cosmetics &amp; beauty routine plus any bigger goals. The planner calculates the single paycheck or monthly amount that covers every restock and appointment on time, maps a 12-month calendar, and lets you chat with Robin (AI planner) to test &ldquo;what-if&rdquo; tradeoffs.</p></details>
+        <details><summary>Why budget cosmetics and procedures together?</summary><p>Because everyday beauty upkeep is what quietly crowds out bigger goals. Seeing skincare, makeup, salon visits, injectables, and long-term procedures in one plan stops credit-card creep and 29.99% medical financing.</p></details>
+        <details><summary>What does it cost?</summary><p>The interactive beauty budget planner is free to try right now in your browser, and your numbers stay privately on your device. Pricing for upcoming automated spend-tracking features will be announced at launch.</p></details>
       </div>
       <div class="guides">
         <a class="gcard" href="/guide/">
@@ -439,7 +460,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
   </section>
 </main>
 
-<footer>Concept preview. Face Fund is a financial planning tool, not a bank or a lender, and nothing here is medical or financial advice. No live accounts yet; any future partner banking accounts would be held at a named Member FDIC bank in your name. Prices are estimates, not quotes. Robin&rsquo;s story is dramatized. &copy; 2026 Face Fund. &middot; <a href="/planner.html">Planner</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></footer>
+<footer>Concept preview. Face Fund is a budgeting and financial planning tool for cosmetics and beauty. Nothing here is medical, tax, or financial advice. Prices are estimates, not quotes. Robin&rsquo;s story is dramatized. &copy; 2026 Face Fund. &middot; <a href="/planner.html">Planner</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -458,13 +479,7 @@ const FOCUSES=[
   ["both","Full routine + big goal"],
   ["surgery","Major procedure goal"]
 ];
-const CITIES=[
-  ["nyc","New York",1.28],
-  ["la","Los Angeles",1.22],
-  ["miami","Miami",1.08],
-  ["dallas","Dallas",0.98],
-  ["other","US typical",0.92]
-];
+const QUICK_CITIES=["New York","Los Angeles","Miami","Chicago","Austin","Dallas"];
 const WHENS=[[12,"12 months"],[18,"18 months"],[24,"24 months"],[36,"36 months"]];
 const TIERS=[
   ["luxury","Prestige & top specialists",1.35],
@@ -472,7 +487,22 @@ const TIERS=[
   ["smart","Smart essentials",0.72]
 ];
 
-let plan={focus:"both",city:"nyc",when:24,tier:"balanced"};
+// Map any free-response city into regional pricing & planner/Kit market codes
+function cityInfo(raw){
+  const label=(raw||"").trim()||"New York";
+  const s=label.toLowerCase();
+  if(/\b(nyc|new york|manhattan|brooklyn|hamptons|greenwich|westchester|hoboken)\b/.test(s))
+    return {label, mult:1.28, plannerCity:"ny", kitKey:"nyc"};
+  if(/\b(la|los angeles|beverly hills|santa monica|malibu|west hollywood|orange county|newport|san francisco|sf|bay area|palo alto|marin|aspen|palm beach|boca)\b/.test(s))
+    return {label, mult:1.22, plannerCity:"la", kitKey:/\b(la|los angeles|beverly|santa monica|malibu|hollywood)\b/.test(s)?"la":"other"};
+  if(/\b(miami|coral gables|fort lauderdale|naples|boston|seattle|washington|dc|chicago|scottsdale|san diego|denver|austin|atlanta|nashville|charlotte|philadelphia|london|toronto)\b/.test(s))
+    return {label, mult:1.08, plannerCity:"us", kitKey:/miami/.test(s)?"miami":"other"};
+  if(/\b(dallas|houston|fort worth|plano|san antonio|phoenix|tampa|orlando|minneapolis|portland|raleigh)\b/.test(s))
+    return {label, mult:0.98, plannerCity:"us", kitKey:/dallas/.test(s)?"dallas":"other"};
+  return {label, mult:0.94, plannerCity:"us", kitKey:"other"};
+}
+
+let plan={focus:"both",cityText:"New York",when:24,tier:"balanced"};
 const picked=new Set();
 
 const money=n=>"$"+Math.round(n).toLocaleString("en-US");
@@ -480,7 +510,8 @@ const name=(list,k)=>list.find(x=>x[0]===k)[1];
 const round25=n=>Math.max(25,Math.round(n/25)*25);
 
 function bill(){
-  const cMult=CITIES.find(x=>x[0]===plan.city)[2];
+  const ci=cityInfo(plan.cityText);
+  const cMult=ci.mult;
   const tMult=TIERS.find(x=>x[0]===plan.tier)[2];
   const m=cMult*tMult;
   const yrs=plan.when/12;
@@ -499,7 +530,7 @@ function bill(){
       ["Fragrance &amp; seasonal splurges (per year)",frag]
     ];
     head="A beauty routine isn&rsquo;t one receipt.";
-    subLabel=`${money(annual)} / year in planned cosmetics &amp; upkeep — zero surprise card bills.`;
+    subLabel=`${money(annual)} / year in planned cosmetics & upkeep — zero surprise card bills.`;
   } else if(plan.focus==="clinical"){
     const skin=round25(1050*m), botox=round25(1800*m), filler=round25(1200*m), facial=round25(1650*m), laser=round25(1800*m);
     const annual=skin+botox+filler+facial+laser;
@@ -513,9 +544,8 @@ function bill(){
       ["Laser or RF microneedling series (per year)",laser]
     ];
     head="Clinical beauty adds up fast.";
-    subLabel=`${money(annual)} / year funded calmly each month — every appointment covered before you book.`;
+    subLabel=`${money(annual)} / year funded calmly each month — every appointment budgeted before you book.`;
   } else if(plan.focus==="both"){
-    const routineYr=round25((1200+1600+1500)*m); // skincare/cosmetics + salon + med-spa upkeep
     const skinYr=round25(1200*m), salonYr=round25(1600*m), medYr=round25(1800*m);
     const goalBase=Math.round((14000*m)/500)*500;
     const goalExtras=Math.round((2800*cMult)/100)*100;
@@ -529,7 +559,7 @@ function bill(){
       ["Big procedure goal (quote + consults + recovery)",goalTotal]
     ];
     head="Everyday beauty + a big goal need one plan.";
-    subLabel=`Covers ${money(skinYr+salonYr+medYr)}/yr of cosmetics &amp; routine AND funds your ${money(goalTotal)} goal in ${plan.when} months.`;
+    subLabel=`Covers ${money(skinYr+salonYr+medYr)}/yr of cosmetics & routine AND funds your ${money(goalTotal)} goal in ${plan.when} months.`;
   } else {
     const grow=Math.pow(1.02,yrs);
     const surgeon=Math.round(52000*m*grow/500)*500;
@@ -544,16 +574,17 @@ function bill(){
       ["Post-op skincare &amp; aftercare",after]
     ];
     head="A major procedure isn&rsquo;t one bill.";
-    subLabel=`${money(total)} funded in cash in ${plan.when} months — before savings interest, nothing on a card.`;
+    subLabel=`${money(total)} planned in cash over ${plan.when} months — nothing on a credit card.`;
   }
-  const aprCost=Math.round(total*0.2999*0.55); // illustrative ~2-yr financing interest cost at 29.99% APR
-  return {lines,total,monthly,dailyMo,clinMo,goalMo,head,subLabel,aprCost};
+  const aprCost=Math.round(total*0.2999*0.55);
+  return {lines,total,monthly,dailyMo,clinMo,goalMo,head,subLabel,aprCost,city:ci};
 }
 
 function plannerHref(b){
   const p=new URLSearchParams({
     focus:plan.focus,
-    city:plan.city==="nyc"?"ny":plan.city==="la"?"la":"us",
+    city:b.city.plannerCity,
+    cityName:b.city.label,
     when:String(plan.when),
     tier:plan.tier,
     monthly:String(Math.round(b.monthly))
@@ -563,7 +594,7 @@ function plannerHref(b){
 
 function render(){
   const b=bill();
-  $("planLabel").textContent=`Your ${name(FOCUSES,plan.focus).toLowerCase()} budget · ${name(CITIES,plan.city)}${picked.size?"":" (example)"}`;
+  $("planLabel").textContent=`Your ${name(FOCUSES,plan.focus).toLowerCase()} budget · ${b.city.label}${picked.size?"":" (example)"}`;
   $("monthly").innerHTML=`${money(b.monthly)}<small> / month</small>`;
   $("readyLine").textContent=b.subLabel;
   $("billHead").innerHTML=b.head;
@@ -590,46 +621,71 @@ function render(){
     +`<li class="note-row"><span>Avoided vs. 29.99% card / medical financing (est.)</span><span>+${money(b.aprCost)}</span></li>`;
 }
 
-// Robin's four steps; each answer updates her line, clip, and live beauty budget.
+// Robin's four-step interactive budget builder (free-response city on Step 2)
 const ROBIN={
   1:{line:"Hey, I'm Robin. Whether it's Sephora, Botox, or a major procedure, let's put real numbers to your beauty budget. What are you planning?",items:FOCUSES,key:"focus"},
-  2:{line:"Smart place to start. Beauty and clinical prices swing a lot by market. Where do you mostly shop and book?",items:CITIES,key:"city"},
-  3:{line:"Got it. What planning horizon should we model?",items:WHENS,key:"when"},
+  2:{line:"Smart place to start. Beauty and clinical prices swing a lot by market. Type your city below—anywhere works.",type:"city"},
+  3:{line:"Got it. What planning window should we model?",items:WHENS,key:"when"},
   4:{line:"Last one: pick your spend style and I'll build your monthly cosmetics & beauty budget.",items:TIERS,key:"tier"}
 };
-const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-let soundOn=false, touched=false, engaged=false, step=1;
+let engaged=false, step=1;
 const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function paintSound(){
-  const v=$("robinVideo"), on=!v.muted, invite=!on&&!touched;
-  $("robinSound").innerHTML=(on?ICON_ON:ICON_PLAY)+`<span>${on?"Sound on":invite?"Hear Robin":"Tap to hear Robin"}</span>`;
-  $("robinSound").setAttribute("aria-label",on?"Mute Robin":"Play Robin with sound");
-  $("robinSound").setAttribute("aria-pressed",on);
-  $("robinSound").classList.toggle("invite",invite);
+function submitCity(val){
+  const txt=(val||"").trim();
+  if(!txt) return;
+  engaged=true;
+  picked.add(2);
+  plan.cityText=txt;
+  render();
+  track("answer-city",{value:txt});
+  turn(3);
 }
-function play(n){
-  const v=$("robinVideo");
-  v.muted=!soundOn; v.loop=!touched;
-  v.src=`media/robin/step${n}.mp4`;
-  v.addEventListener("loadeddata",()=>v.play().catch(()=>{v.muted=true;paintSound();v.play().catch(()=>{});}),{once:true});
-  paintSound();
-}
-$("stage").addEventListener("click",()=>{
-  const v=$("robinVideo");
-  touched=true; v.loop=false; soundOn=v.muted; v.muted=!soundOn;
-  if(soundOn) track("robin-sound-on",{step});
-  if(soundOn){v.currentTime=0;v.play().catch(()=>{});}
-  paintSound();
-});
+
 function turn(n){
-  step=n; play(n);
+  step=n;
+  $("stepInd").textContent=`Step ${n} of 4`;
   const r=ROBIN[n], say=$("robinSay"), fade=engaged&&!still();
   say.classList.toggle("swap",fade);
   setTimeout(()=>{say.textContent=r.line;say.classList.remove("swap");},fade?160:0);
   $("chatBack").hidden=n===1;
   const chips=$("chips"); chips.innerHTML="";
+
+  if(r.type==="city"){
+    const box=document.createElement("div");
+    box.className="city-box";
+    const row=document.createElement("div");
+    row.className="city-row";
+    const inp=document.createElement("input");
+    inp.type="text"; inp.className="city-input"; inp.id="cityFreeInput";
+    inp.placeholder="Type your city (e.g. Austin, Chicago, NYC)";
+    inp.setAttribute("aria-label","Your city");
+    inp.value=picked.has(2)?plan.cityText:"";
+    const goBtn=document.createElement("button");
+    goBtn.type="button"; goBtn.className="city-go"; goBtn.textContent="Next →";
+    goBtn.onclick=()=>submitCity(inp.value);
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); submitCity(inp.value); } });
+    row.appendChild(inp); row.appendChild(goBtn);
+
+    const hint=document.createElement("p");
+    hint.className="city-hint";
+    hint.textContent="Or tap a quick pick:";
+
+    const qwrap=document.createElement("div");
+    qwrap.className="city-quick";
+    QUICK_CITIES.forEach(c=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="chip"; b.textContent=c;
+      b.setAttribute("aria-pressed",picked.has(2)&&plan.cityText.toLowerCase()===c.toLowerCase());
+      b.onclick=()=>submitCity(c);
+      qwrap.appendChild(b);
+    });
+    box.appendChild(row); box.appendChild(hint); box.appendChild(qwrap);
+    chips.appendChild(box);
+    setTimeout(()=>inp.focus({preventScroll:true}),180);
+    return;
+  }
+
   r.items.forEach(([k,label])=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"; b.textContent=label;
@@ -672,7 +728,7 @@ $("signup").addEventListener("submit",async e=>{
     fd.append("email_address",email);
     if(phone){ fd.append("fields[phone]",phone); fd.append("fields[sms_consent]",`yes ${new Date().toISOString()} ${location.href}`); tags.push(KIT_TAGS.sms); }
     if(picked.has(1)){ tags.push(KIT_TAGS.proc[plan.focus]); fd.append("fields[budget_focus]",name(FOCUSES,plan.focus)); }
-    if(picked.has(2)){ tags.push(KIT_TAGS.city[plan.city]); fd.append("fields[city]",name(CITIES,plan.city)); }
+    if(picked.has(2)){ tags.push(KIT_TAGS.city[b.city.kitKey]); fd.append("fields[city]",b.city.label); }
     if(picked.has(3)) fd.append("fields[timing]",plan.when+" months");
     if(picked.has(4)) fd.append("fields[tier]",name(TIERS,plan.tier));
     if(picked.has(1)&&picked.has(2)){
@@ -689,7 +745,7 @@ $("signup").addEventListener("submit",async e=>{
     }
     if(!res.ok||!data||data.status!=="success") throw new Error((data&&data.errors&&data.errors.join(", "))||"");
     localStorage.setItem(JOINED_KEY,"1");
-    track("signup",{focus:picked.has(1)?name(FOCUSES,plan.focus):"none",answered:picked.size});
+    track("signup",{focus:picked.has(1)?name(FOCUSES,plan.focus):"none",city:picked.has(2)?b.city.label:"none",answered:picked.size});
     showJoined();
     $("robinSay").textContent="Saved. Jump into the live planner anytime to customize every skincare and treatment line.";
   }catch(err){

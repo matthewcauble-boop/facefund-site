@@ -222,7 +222,7 @@ select.sel,input.txt{border:0;border-bottom:1px solid var(--line-2);background:t
     <div id="upcoming"></div>
     <div id="connectRow"></div>
     <div class="foot"><button class="link" id="settingsBtn">Plan settings</button><button class="link" id="startOwn">Start my plan</button></div>
-    <div class="fine"><p>Design preview. Nothing here opens an account or moves money. Face Fund is not a bank.</p><p>Prices are typical estimates; your provider's quote is the real number. Not medical or financial advice.</p></div>
+    <div class="fine"><p>Beauty budget planner preview. Your numbers stay privately in this browser.</p><p>Prices are typical estimates; edit any line to match your real spend. Not medical or financial advice.</p></div>
   </section>
 
   <section class="view" data-view="routine" hidden>
@@ -299,7 +299,7 @@ const KEY = "facefund-planner-v3";
 const D = new Date(), NOW = D.getFullYear()*12 + D.getMonth();
 const price = (list,k,c) => Math.round(list.find(x=>x.k===k).p*MULT[c]/5)*5;
 const catOf = it => (ROUTINE.find(x=>x.k===it.k) || {}).cat || "Custom";
-const example = () => ({city:"ny", freq:12, per:550, bal:1200, apy:4, edited:false, seq:10, spend:null,
+const example = () => ({city:"ny", cityName:"New York", freq:12, per:550, bal:1200, apy:0, edited:false, seq:10, spend:null,
   routine:[
     {id:1, k:"skincare", nm:"Daily skincare & SPF", price:price(ROUTINE,"skincare","ny"), am:NOW+1, every:2, custom:false},
     {id:2, k:"makeup", nm:"Makeup & cosmetics restock", price:price(ROUTINE,"makeup","ny"), am:NOW+2, every:3, custom:false},
@@ -307,13 +307,14 @@ const example = () => ({city:"ny", freq:12, per:550, bal:1200, apy:4, edited:fal
     {id:4, k:"botox", nm:"Botox or Dysport", price:price(ROUTINE,"botox","ny"), am:NOW+3, every:4, custom:false}],
   goals:[{id:5, k:"bleph", nm:"Eyelid lift", base:price(BIG,"bleph","ny"), recovery:0, timeoff:0, buffer:0, am:NOW+24, custom:false}]});
 let S = example();
-try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && Array.isArray(o.routine) && Array.isArray(o.goals)) S = Object.assign(example(), o); } catch(e) {}
+try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && Array.isArray(o.routine) && Array.isArray(o.goals)) S = Object.assign(example(), o, {apy:0}); } catch(e) {}
 // Pre-populate from homepage budget estimator query params when present
 (function applyQueryPreset(){
   const qs = new URLSearchParams(location.search);
   const focus = qs.get("focus");
   if (!focus) return;
-  const city = ["ny","la","us"].includes(qs.get("city")) ? qs.get("city") : "ny";
+  const city = ["ny","la","us"].includes(qs.get("city")) ? qs.get("city") : "us";
+  const cityName = (qs.get("cityName") || "").trim() || (city === "ny" ? "New York" : city === "la" ? "Los Angeles" : "US typical");
   const when = Math.max(6, Math.min(60, parseInt(qs.get("when") || "24", 10) || 24));
   const tier = qs.get("tier") || "balanced";
   const tMult = tier === "luxury" ? 1.25 : tier === "smart" ? 0.78 : 1.0;
@@ -332,7 +333,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && Array.
     routine = [mk("skincare",1), mk("makeup",2), mk("hair",1), mk("botox",3)];
     goals = [{id:id++, k:"bleph", nm:"Eyelid lift", base:Math.round(price(BIG,"bleph",city)*tMult/100)*100, recovery:600, timeoff:0, buffer:600, am:NOW+when, custom:false}];
   }
-  S = Object.assign(example(), {city, freq:12, per:monthly, bal:1000, edited:true, seq:20, routine, goals});
+  S = Object.assign(example(), {city, cityName, freq:12, per:monthly, bal:1000, apy:0, edited:true, seq:20, routine, goals});
   try { localStorage.setItem(KEY, JSON.stringify(S)); history.replaceState(null, "", location.pathname + (location.hash || "")); } catch(e) {}
 })();
 const save = () => { S.edited = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
@@ -541,11 +542,11 @@ function applyFix(v){ keep(); const before = undo;
   P = plan(S); changeNote = diffText(before).concat(resultLine()).join(" "); commit(); }
 function settingsSheet(){
   openSheet(`<h2>Plan settings</h2>
-    <div class="ctl"><label class="lbl" for="setBal">Already saved</label><div class="money"><span>$</span><input id="setBal" inputmode="numeric" value="${Math.round(S.bal)}"></div></div>
-    <div class="pair"><div class="ctl"><label class="lbl" for="setCity">Prices for</label><select class="sel" id="setCity"><option value="ny">New York</option><option value="la">Los Angeles</option><option value="us">US typical</option></select></div>
-      <div class="ctl"><label class="lbl" for="setApy">Savings rate (APY)</label><div class="money"><input id="setApy" inputmode="decimal" value="${Number(S.apy).toFixed(2)}"><span>%</span></div></div></div>
-    <p class="small">The rate is a placeholder, not an offer. Face Fund is a financial technology company, not a bank. Savings would sit in your own account at a partner bank, Member FDIC.</p>
-    <p class="small">Your plan is kept only in this browser. Connecting accounts here is a demonstration with sample transactions: no bank is contacted.</p>
+    <div class="ctl"><label class="lbl" for="setBal">Already set aside</label><div class="money"><span>$</span><input id="setBal" inputmode="numeric" value="${Math.round(S.bal)}"></div></div>
+    <div class="pair"><div class="ctl"><label class="lbl" for="setCityName">Your city</label><input class="txt" id="setCityName" maxlength="40" value="${esc(S.cityName || "")}" placeholder="e.g. Austin, Chicago, NYC"></div>
+      <div class="ctl"><label class="lbl" for="setCity">Price tier</label><select class="sel" id="setCity"><option value="ny">Major metro (NYC / SF)</option><option value="la">High-cost metro (LA / Miami)</option><option value="us">US typical</option></select></div></div>
+    <p class="small">Face Fund is a cosmetics &amp; beauty budget planner. Your numbers stay locally in this browser—nothing leaves your device unless you chat with Robin.</p>
+    <p class="small">The 12-month spend scan here is a demo with sample beauty transactions.</p>
     <div class="acts"><button class="btn gold" data-close>Done</button></div>`);
   $("setCity").value = S.city;
 }
@@ -671,8 +672,8 @@ function spendStats(groups){
 }
 let conn = null;
 function connectSheet(){
-  if (conn.step === 0) return openSheet(`<h2>Connect an account</h2><p class="small">In the live product this opens a secure bank connection. Here, pick a sample account to see how it works. Nothing real is connected.</p>
-    <div class="picks"><button class="pick" data-bank="Northlight Rewards Card">Northlight Rewards Card<small>sample</small></button><button class="pick" data-bank="Harbor Checking">Harbor Checking<small>sample</small></button></div>
+  if (conn.step === 0) return openSheet(`<h2>Scan your beauty spend (demo)</h2><p class="small">See how Face Fund automatically spots Sephora, skincare, salon, and med-spa transactions to build a real budget. Pick a sample statement below—nothing real is connected.</p>
+    <div class="picks"><button class="pick" data-bank="Northlight Rewards Card">Northlight Rewards Card<small>sample</small></button><button class="pick" data-bank="Harbor Everyday Card">Harbor Everyday Card<small>sample</small></button></div>
     <div class="acts"><button class="link" data-close>Cancel</button></div>`);
   const gs = SPEND.filter(g => conn.on.has(g.id)), st = spendStats(gs);
   openSheet(`<h2>Here's what we found</h2><p class="small">${esc(conn.bank)} · last 12 months · sample data. Tick what belongs in your plan. We ask about anything we can't place.</p>
@@ -695,7 +696,7 @@ const brief = () => ({ today: monYr(0), set_aside: S.per, how_often: FREQ[S.freq
   goals: S.goals.map((g,k) => ({name: g.nm, full_cost: P.costs[k], saved_toward_it: Math.round(P.have[k]), money_is_there: P.ready[k] === null ? "not reachable at this amount" : monYr(P.ready[k]), wanted_by: P.targets[k] === null ? "no date" : monYr(P.targets[k])})),
   suggested_changes: IFS.map(w => w.save ? ({change: w.label, frees_per_payday: w.save}) : ({change: w.label, months_sooner: w.gain})),
   last_12_months_spend: S.spend ? {sample_data: true, total: spendStats(picked()).total, lines: picked().map(g => ({what: g.what, where: g.merchant, visits: g.count, each: g.each}))} : "accounts not connected" });
-const RULES = "You are Robin, the AI beauty financial planner inside Face Fund, a budget and savings planner for cosmetics, skincare, salon upkeep, tweakments, and procedures. If you introduce yourself, say \"Hey, I'm Robin.\"\nVOICE: sharp, candid New York ex-Wall Street analyst meets brutally honest beauty insider (the voice of Robin Levine / By Robin Levine). Warm, direct, funny, and completely zero-judgment about spending on cosmetics, skincare, tweakments, or surgery. Short, punchy sentences. Real financial clarity—no euphemisms, no wellness fluff, no lecturing, no Britishisms, never call her \"love\", \"dear\", \"hun\", or \"sweetie\". No corporate jargon, no emojis, and rarely an exclamation mark.\nWHAT YOU BELIEVE: zero shame about investing in your beauty and face. Budgeting cosmetics, routine upkeep, and big procedures in one clear cash plan beats credit-card creep and 29.99% medical financing every single time. Be realistic about the true all-in number (daily skincare, Sephora restocks, salon upkeep, injectables, consults, recovery) and honest when the math is tight.\nFACTS: answer only from the CURRENT PLAN data. Never invent a price, a date or a policy. Money and timing only. Anything medical (is a treatment right for me, risks, recovery) is a question for her board-certified provider, and you say so plainly. You run the numbers on her beauty budget; you are not giving medical or financial advice. Do not bring up astrology.\nFORMAT, STRICT: write 2 or 3 short bubbles separated by \" | \". Each bubble is 1 or 2 sentences and uses her real dollar amounts and months. After the last bubble write \" || \" and then 2 or 3 follow-up lines she might tap, each under 7 words, separated by \" | \", written in her words (for example: What if I add $25? | Can I add skincare restocks?). Never use the | character for anything else. No lists, no markdown.\nCHANGES: if she asks you to change something, or says yes to a change you offered, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical \"what if\": answer from the numbers and offer to make the change.";
+const RULES = "You are Robin, the AI beauty financial planner inside Face Fund, a budget and planning tool for cosmetics, skincare, salon upkeep, tweakments, and procedures. If you introduce yourself, say \"Hey, I'm Robin.\"\nVOICE: sharp, candid New York ex-Wall Street analyst meets brutally honest beauty insider (the voice of Robin Levine / By Robin Levine). Warm, direct, funny, and completely zero-judgment about spending on cosmetics, skincare, tweakments, or surgery. Short, punchy sentences. Real financial clarity—no euphemisms, no wellness fluff, no lecturing, no Britishisms, never call her \"love\", \"dear\", \"hun\", or \"sweetie\". No corporate jargon, no emojis, and rarely an exclamation mark.\nWHAT YOU BELIEVE: zero shame about investing in your beauty and face. Budgeting cosmetics, routine upkeep, and big procedures in one clear cash plan beats credit-card creep and 29.99% medical financing every single time. Be realistic about the true all-in number (daily skincare, Sephora restocks, salon upkeep, injectables, consults, recovery) and honest when the math is tight.\nFACTS: answer only from the CURRENT PLAN data. Never invent a price, a date or a policy. Do not mention bank accounts, APY, or FDIC. Money and timing only. Anything medical (is a treatment right for me, risks, recovery) is a question for her board-certified provider, and you say so plainly. You run the numbers on her beauty budget; you are not giving medical or financial advice. Do not bring up astrology.\nFORMAT, STRICT: write 2 or 3 short bubbles separated by \" | \". Each bubble is 1 or 2 sentences and uses her real dollar amounts and months. After the last bubble write \" || \" and then 2 or 3 follow-up lines she might tap, each under 7 words, separated by \" | \", written in her words (for example: What if I add $25? | Can I add skincare restocks?). Never use the | character for anything else. No lists, no markdown.\nCHANGES: if she asks you to change something, or says yes to a change you offered, call the matching tool, then say what changed and what it did to her dates. Do not call a tool for a hypothetical \"what if\": answer from the numbers and offer to make the change.";
 const find = (list, name) => list.find(x => x.nm.toLowerCase().includes(String(name || "").toLowerCase().split(" ")[0]));
 const changed = () => { commit(); return {done: true, plan_now: brief()}; };
 const TOOLS = [
@@ -903,7 +904,7 @@ $("sheet").addEventListener("click", e => { const b = e.target.closest("button")
   if ("build" in d){ CHAT = []; SUGG = []; PROP = null; return buildFromSpend(); }
   if (d.fix !== undefined){ applyFix(d.fix); return closeSheet(); } });
 $("sheet").addEventListener("input", e => { if (mode !== "settings") return;
-  if (e.target.id === "setBal") S.bal = num(e.target); if (e.target.id === "setApy") S.apy = Math.min(15, num(e.target));
+  if (e.target.id === "setBal") S.bal = num(e.target); if (e.target.id === "setCityName") S.cityName = e.target.value.trim();
   save(); P = plan(S); IFS = whatIfs(S, P); renderPlan(); renderRoutine(); renderGoals(); renderPin(); });
 $("sheet").addEventListener("change", e => { if (e.target.id !== "setCity") return; S.city = e.target.value;
   S.routine.forEach(it => { if (!it.custom && it.k !== "custom") it.price = price(ROUTINE, it.k, S.city); });
