@@ -1,1861 +1,559 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Face Fund — Saving face. Literally. A private savings plan that helps women plan and save for aesthetic procedures without debt as the default.">
+<meta name="description" content="Saving face. Literally. Face Fund is a private savings account, in your name, just for your facelift. No fees. No debt. Your timeline.">
 <meta name="theme-color" content="#1E3140">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myfacefund.com/">
-<meta property="og:title" content="Face Fund">
-<meta property="og:description" content="Saving face. Literally. A private savings plan that helps women plan and save for aesthetic care — without debt as the default.">
-<meta property="og:image" content="https://myfacefund.com/og-image.png">
+<meta property="og:site_name" content="Face Fund">
+<meta property="og:title" content="How did you pay for your facelift? Ask Robin.">
+<meta property="og:description" content="Saving face. Literally. A private savings account, in your name, just for your facelift.">
+<meta property="og:image" content="https://myfacefund.com/og-robin2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Robin, founder of Face Fund. Saving face. Literally.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Face Fund">
-<meta name="twitter:description" content="Saving face. Literally. Plan and save for aesthetic care — without debt as the default.">
-<meta name="twitter:image" content="https://myfacefund.com/twitter-image.png">
+<meta name="twitter:title" content="How did you pay for your facelift? Ask Robin.">
+<meta name="twitter:description" content="Saving face. Literally. A private savings account, in your name, just for your facelift.">
+<meta name="twitter:image" content="https://myfacefund.com/og-robin2.jpg">
 <title>Face Fund — Saving face. Literally.</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png?v=2" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
-:root{
-  --ivory:#FBF4EC;
-  --ivory-2:#F4E9DC;
-  --card:#FFFCF8;
-  --navy:#1E3140;
-  --navy-2:#152430;
-  --ink:#1A2A36;
-  --ink-2:#3E4F5C;
-  --muted:#6A5E54;
-  --gold:#B8924E;
-  --gold-soft:#F3E6CF;
-  --blush:#EFD3C4;
-  --line:#E5D9CC;
-  --line-strong:#D4C4B2;
-  --good:#2F6B52;
-  --rose:#7A2E34;
-  --warn:#8A5A2B;
-  --on-dark:#FFF9F3;
-  --glow:rgba(233,196,168,.35);
-  --shadow:0 28px 60px rgba(70,45,30,.07);
-  --shadow-soft:0 12px 32px rgba(70,45,30,.05);
-  --display:"Cormorant Garamond","Times New Roman",Times,serif;
-  --sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --r:2px;
-  --r-lg:4px;
-  --max:1180px;
-  --pad:clamp(1.25rem,4.5vw,2.75rem);
-  --banner-h:2.35rem;
-  --space-1:.5rem;
-  --space-2:1rem;
-  --space-3:1.5rem;
-  --space-4:2.5rem;
-  --space-5:4rem;
-  --space-6:6.5rem;
-}
+:root{--navy:#1E3140;--cream:#FBF4EC;--card:#FFFCF8;--gold:#B8924E;--brass:#8A6A30;--ink:#1A2A36;--ink2:#3E4F5C;--muted:#6A5E54;--line:#E5D9CC;--blue:#0A7CFF;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Source Sans 3",-apple-system,system-ui,sans-serif;--pad:1.25rem}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:light}
-body{
-  margin:0;
-  font-family:var(--sans);
-  font-size:1.0625rem;
-  font-weight:400;
-  line-height:1.65;
-  color:var(--ink);
-  background:var(--ivory);
-  -webkit-font-smoothing:antialiased;
-}
-body::before{
-  content:"";pointer-events:none;position:fixed;inset:0;z-index:0;opacity:.028;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-}
-body>*{position:relative;z-index:1}
-img{max-width:100%;display:block;height:auto}
-[hidden]{display:none!important}
-a{color:inherit}
-button,input,select,textarea{font:inherit}
-:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
-.skip{
-  position:absolute;left:-999px;top:0;background:var(--navy);color:var(--on-dark);
-  padding:.6rem 1rem;z-index:100
-}
-.skip:focus{left:0}
-.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-family:var(--mono);font-size:.95em;letter-spacing:.02em}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.note{background:var(--navy);color:#E9DFD2;font-size:.75rem;text-align:center;padding:.5rem .75rem;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:.75rem var(--pad);max-width:1080px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.5rem;font-family:var(--serif);font-size:1.35rem;color:var(--navy);text-decoration:none}
+.logo i{display:grid;place-items:center;width:30px;height:30px;background:var(--navy);color:#fff;font-style:normal;font-size:1rem}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 .9rem var(--sans);padding:.5rem 1rem;text-decoration:none;cursor:pointer}
+.btn.big{display:block;width:100%;border-radius:12px;padding:1rem;font-size:1rem;text-align:center}
+.btn:disabled{opacity:.6}
+.btn{transition:background-color .15s ease-out}.btn:hover{background:#16252F}.btn.gold:hover{background:#A6823F}
+.btn:focus-visible,.chip:focus-visible,.email:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+h1,h2{font-family:var(--serif);font-weight:500;color:var(--navy);margin:0;letter-spacing:-.01em}
+h1{font-size:2.3rem;line-height:1.02;padding:.25rem var(--pad) 1rem}
+h2{font-size:2rem;line-height:1.05}
+em{font-style:normal;color:var(--brass)}
+.dark em,.twist em{color:var(--gold)}
+section{padding:2.5rem var(--pad)}
+.in{max-width:560px;margin:0 auto}
+.kick{font-size:.95rem;color:var(--ink2);margin:.5rem 0 0;line-height:1.45}
+.eyebrow{font-size:.85rem;color:var(--muted);font-weight:600;margin:0 0 .5rem}
+.sub{color:var(--ink2);margin:0}
+.fine{font-size:.78rem;color:var(--muted);margin:.75rem 0 0;line-height:1.45}
 
-/* Banner */
-.concept-banner{
-  position:sticky;top:0;z-index:60;
-  background:var(--navy);color:rgba(255,249,243,.92);
-  font-size:.8rem;letter-spacing:.04em;line-height:1.4;
-  text-align:center;padding:.5rem var(--pad);
-}
-.concept-banner strong{font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
-.illust{
-  display:inline-flex;align-items:center;gap:.35rem;
-  font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--line-strong);
-  border-radius:0;padding:.1rem 0;background:transparent;vertical-align:baseline;white-space:nowrap
-}
-.illust-dot{width:.25rem;height:.25rem;border-radius:50%;background:var(--gold)}
+/* 1 · Robin */
+.stage{position:relative;aspect-ratio:8/9;overflow:hidden;background:#cfd8de;cursor:pointer}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
+.tag{position:absolute;left:.75rem;top:.75rem;margin:0;padding:.5rem .75rem;border-radius:999px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.75rem}
+.pill{position:absolute;border:0;border-radius:999px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 .8rem var(--sans);padding:.5rem .75rem;cursor:pointer}
+.back{right:.75rem;top:.75rem}
+.sound{left:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.5rem;line-height:1}
+.sound svg{width:18px;height:18px;flex:none}
+.sound.invite{left:50%;top:86%;bottom:auto;transform:translate(-50%,-50%);flex-direction:column;gap:.5rem;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:1rem;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.sound.invite svg{width:30px;height:30px;padding:22px 20px 22px 24px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.75)}
+.chat{background:#fff;padding:1rem 1rem 1rem;font-family:-apple-system,system-ui,sans-serif}
+.say{display:flex;gap:.5rem;align-items:flex-end}
+.say img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.bubble{background:#E9E9EB;border-radius:20px;padding:.5rem .75rem;font-size:1.03rem;line-height:1.32;max-width:85%;margin:0;transition:opacity .16s}
+.bubble.swap{opacity:0}
+.chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;margin-top:.75rem}
+.chip{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:.5rem 1rem;font:500 1rem -apple-system,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff}
 
-.wrap{width:min(100% - 2*var(--pad), var(--max));margin-inline:auto}
-.section{padding:var(--space-6) 0}
-.section.tight{padding:var(--space-5) 0}
-.section.band{
-  background:transparent;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
-.section.navy{background:var(--navy);color:var(--on-dark);border:0}
-.section.navy .muted,.section.navy .lede{color:rgba(250,247,240,.82)}
-.eyebrow{
-  font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 1.1rem;font-family:var(--sans)
-}
-.section.navy .eyebrow{color:var(--gold)}
-h1,h2,h3,.display{
-  font-family:var(--display);font-weight:500;line-height:1.08;letter-spacing:-.015em;margin:0;color:var(--navy)
-}
-h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:500}
-h2{font-size:clamp(2.1rem,4.8vw,3.4rem);margin-bottom:1.1rem;font-weight:500}
-h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
-.lede{font-size:clamp(1.08rem,1.7vw,1.22rem);line-height:1.6;color:var(--ink-2);max-width:34em;margin:0;font-weight:400}
-.muted{color:var(--muted)}
-.hairline{height:1px;background:var(--line);border:0;margin:0}
-.gold-rule{width:2.75rem;height:1px;background:var(--gold);border:0;margin:1.25rem 0 1.6rem}
+/* 2 · number + signup */
+.num{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.amount{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--navy);margin:.25rem 0 .25rem}
+.amount small{font-size:1.4rem;color:var(--muted)}
+form{margin:1rem 0 0}
+.consent{display:flex;gap:.5rem;align-items:flex-start;margin:-0rem 0 .75rem;font-size:.78rem;line-height:1.4;color:var(--muted);cursor:pointer}
+.consent input{width:20px;height:20px;margin:0rem 0 0;flex:none;accent-color:var(--navy)}
+.consent b{color:var(--ink);font-weight:600}
+.consent a,footer a{color:inherit}
+.steps{display:flex;gap:.5rem;list-style:none;padding:0;margin:1.25rem 0 0;counter-reset:s}
+.steps li{flex:1;counter-increment:s;font-size:.78rem;font-weight:600;color:var(--muted);text-align:center;padding:.5rem .25rem;border-radius:12px;border:1px solid var(--line);background:#fff;line-height:1.2}
+.steps li::before{content:counter(s);display:block;width:22px;height:22px;margin:0 auto .25rem;border-radius:50%;background:var(--line);color:var(--ink2);font-size:.75rem;line-height:22px}
+.steps li small{display:block;font-weight:400;font-size:.7rem;margin-top:.25rem}
+.steps li.ok::before{content:"\2713";background:#2F7A4A;color:#fff}
+.steps li.now{border-color:var(--navy);color:var(--navy)}
+.steps li.now::before{background:var(--navy);color:#fff}
+.email{width:100%;font:16px var(--sans);padding:1rem;border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 .5rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.status{font-size:.85rem;margin:.5rem 0 0;color:var(--ink2);min-height:1px}
+.status[data-state="error"]{color:#A3372B}
+.done{font-family:var(--serif);font-size:1.5rem;color:var(--navy);margin:1.25rem 0 0}
 
-/* Header */
-.site-header{
-  position:sticky;top:var(--banner-h);z-index:50;
-  background:rgba(251,244,236,.82);backdrop-filter:blur(16px) saturate(1.1);
-  border-bottom:1px solid transparent;
-  transition:border-color .3s ease, background .3s ease
-}
-.site-header.is-scrolled{border-bottom-color:var(--line);background:rgba(251,244,236,.94)}
-.header-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:1.25rem;
-  min-height:4.4rem;padding:.85rem 0
-}
-.brand{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--navy)}
-.brand-mark{
-  width:1.85rem;height:1.85rem;border-radius:0;background:var(--navy);color:var(--ivory);
-  display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1.05rem;position:relative
-}
-.brand-mark::after{
-  content:"";position:absolute;right:.22rem;bottom:.22rem;width:.22rem;height:.22rem;
-  border-radius:50%;background:var(--gold)
-}
-.brand-name{font-family:var(--display);font-size:1.5rem;font-weight:500;letter-spacing:.01em}
-.brand-name span{color:var(--gold)}
-.nav-desktop{display:none;align-items:center;gap:.1rem}
-.nav-desktop a{
-  text-decoration:none;color:var(--ink-2);font-size:.88rem;font-weight:500;letter-spacing:.02em;
-  padding:.5rem .85rem;border-radius:0;position:relative
-}
-.nav-desktop a:hover{color:var(--navy)}
-.nav-desktop a[aria-current="page"]{color:var(--navy)}
-.nav-desktop a[aria-current="page"]::after{
-  content:"";position:absolute;left:.85rem;right:.85rem;bottom:.2rem;height:1px;background:var(--gold)
-}
-.nav-cta{margin-left:.75rem!important}
-.header-actions{display:flex;align-items:center;gap:.55rem}
-.socials{display:none}
-.menu-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
-  border:1px solid var(--line-strong);background:transparent;border-radius:0;
-  padding:.5rem .9rem;cursor:pointer;color:var(--navy);font-weight:500;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase
-}
-.menu-btn .bars{display:grid;gap:4px}
-.menu-btn .bars i{display:block;width:16px;height:1px;background:var(--navy)}
-@media(min-width:960px){
-  .nav-desktop{display:flex}
-  .menu-btn{display:none}
-}
+.substack{display:flex;gap:1rem;align-items:center;margin-top:1rem;padding:1rem;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.substack img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.substack small{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.substack b{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.2;color:var(--navy);margin:.25rem 0}
+.substack .muted-line{display:block;font-size:.85rem;color:var(--ink2);margin-bottom:.25rem}
+.substack i{font-style:normal;color:#FF6719;font-weight:600;font-size:.9rem}
+/* 3 · the whole bill */
+.inv{list-style:none;padding:0;margin:1.5rem 0 0;border-top:1px solid var(--line)}
+.inv li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:1.02rem}
+.inv li span:last-child{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:600;white-space:nowrap}
+.inv li.total{border-bottom:0;font-weight:600}
+.inv li.total span{font-family:var(--serif);font-size:1.5rem}
 
-.nav-sheet{
-  position:fixed;inset:0;z-index:80;background:rgba(18,36,48,.35);
-  opacity:0;pointer-events:none;transition:opacity .35s ease
-}
-.nav-sheet.open{opacity:1;pointer-events:auto}
-.nav-panel{
-  position:absolute;top:0;right:0;height:100%;width:min(22rem,92vw);
-  background:var(--ivory);padding:1.4rem 1.5rem 2rem;
-  transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);
-  display:flex;flex-direction:column;gap:.15rem;border-left:1px solid var(--line)
-}
-.nav-sheet.open .nav-panel{transform:none}
-.nav-panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
-.nav-panel a{
-  text-decoration:none;color:var(--ink);font-size:1.15rem;font-family:var(--display);font-weight:500;
-  padding:.85rem 0;border-bottom:1px solid var(--line)
-}
-.nav-panel .sheet-cta{margin-top:1.2rem;border:0}
-.nav-panel .sheet-social{margin-top:auto;padding-top:1.2rem;border-top:1px solid var(--line)}
-.nav-panel .sheet-social .socials{display:flex}
+/* Robin's Substack, candy */
+.candy{padding:2.4rem var(--pad);background:#FFF1F6}
+.candy-card{position:relative;max-width:560px;margin:0 auto;border-radius:28px;padding:1.4rem 1.2rem 1.3rem;color:#fff;
+  background:linear-gradient(135deg,#FF4FA3 0%,#FF7A59 55%,#FFC24B 100%);box-shadow:0 8px 0 #D63384,0 18px 40px rgba(255,79,163,.35)}
+.candy-sticker{position:absolute;top:-14px;right:16px;transform:rotate(6deg);background:#FFE14D;color:#7A2E00;font:800 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.45rem .7rem;border-radius:999px;box-shadow:0 3px 0 #E0A800;animation:wiggle 2.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-4deg) scale(1.06)}}
+.candy-top{display:flex;align-items:center;gap:.6rem}
+.candy-top img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.candy-top b{font:800 .95rem var(--sans)}.candy-top span{display:block;font-size:.8rem;opacity:.9}
+.candy-post{display:block;margin-top:1rem;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.candy-post img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.candy-post div{padding:.9rem 1rem 1rem}
+.candy-post small{font:800 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#FF4FA3}
+.candy-post strong{display:block;font-family:var(--serif);font-size:1.45rem;line-height:1.1;color:var(--navy);margin:.25rem 0 .35rem}
+.candy-post p{margin:0;font-size:.9rem;color:var(--ink2);line-height:1.4}
+.candy-btn{display:block;margin-top:1rem;text-align:center;background:#fff;color:#FF4FA3;font:800 1.05rem var(--sans);padding:1rem;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 #D63384;transition:transform .12s,box-shadow .12s}
+.candy-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D63384}
+@media(prefers-reduced-motion:reduce){.candy-sticker{animation:none}}
+.bridge{display:block;margin-top:1.75rem;text-align:center;font-family:var(--serif);font-size:1.3rem;color:var(--navy);text-decoration:none}
+.bridge span{display:block;color:var(--brass);font-size:1.2rem}
+.btn.gold{background:var(--gold);color:#fff}
+.close{text-align:center;padding-bottom:1rem}
+/* 4 · how */
+.dark{background:var(--navy);color:#EDE3D6}
+.dark h2{color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.5rem}
+.tile{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:1rem}
+.tile b{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:500;color:#fff}
+.tile span{font-size:.85rem;color:#C9BFB2}
+.check{margin-top:1rem;background:#fff;color:var(--ink);border-radius:18px;padding:1rem}
+.check .q{font-family:var(--serif);font-size:1.45rem;color:var(--navy);margin:.25rem 0 .75rem}
+.row{display:flex;gap:.5rem}.row span{flex:1;text-align:center;border-radius:10px;padding:.5rem;font-weight:600;font-size:.9rem}
+.keep{background:var(--gold);color:#fff}.out{border:1px solid var(--line);color:var(--ink2)}
 
-/* Buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
-  border-radius:0;border:1px solid transparent;padding:.95rem 1.6rem;
-  font-weight:500;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;
-  text-decoration:none;cursor:pointer;line-height:1.1;transition:background .2s ease,border-color .2s ease,color .2s ease
-}
-.btn.navy{background:var(--navy);color:var(--on-dark);border-color:var(--navy)}
-.btn.navy:hover{background:var(--navy-2)}
-.btn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.btn.gold:hover{filter:brightness(.97)}
-.btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--navy)}
-.btn.ghost:hover{border-color:var(--navy)}
-.btn.ghost.on-dark{border-color:rgba(250,247,240,.4);color:var(--on-dark)}
-.btn.ghost.on-dark:hover{border-color:var(--gold);color:var(--gold)}
-.btn.block{width:100%}
-.btn-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;align-items:center}
-.btn-row .text-link{
-  font-size:.95rem;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong);
-  padding-bottom:.15rem;letter-spacing:.02em
-}
-.btn-row .text-link:hover{color:var(--navy);border-color:var(--navy)}
-@media(max-width:560px){
-  .btn-row .btn{width:100%}
-}
+/* Robin's story */
+.story{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.storyhead{display:flex;gap:1rem;align-items:center;margin-top:1.25rem}
+.storyhead img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.sheet{margin:1.5rem 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;font:.82rem/1.3 ui-monospace,Menlo,monospace;color:var(--ink2)}
+.sheet div{display:flex;justify-content:space-between;gap:.75rem;padding:.5rem .75rem;border-bottom:1px solid #F0E8DE}
+.sheet div:nth-child(odd){background:#FCF9F5}
+.sheet div:last-child{border-bottom:0;color:var(--muted)}
+.sheet .cap{background:var(--navy) !important;color:#E9DFD2;font-family:var(--sans);font-size:.78rem;font-style:normal !important}
+.sheet .h{background:#EDF3EC !important;color:#2F5D3A;font-weight:600}
+.time{list-style:none;padding:0;margin:1.5rem 0 0;border-left:2px solid var(--gold)}
+.time li{position:relative;padding:0 0 1.25rem 1rem}
+.time li::before{content:"";position:absolute;left:-7px;top:.25rem;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.time b{display:block;font-size:.85rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.time strong{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--navy);line-height:1.15;margin:.25rem 0 .25rem}
+.time span{color:var(--ink2);line-height:1.45}
+.twist{margin:0 0 1.5rem;padding:1.5rem 1.25rem;border-radius:20px;background:var(--navy);color:#EDE3D6;text-align:center;position:relative;overflow:hidden}
+.twist p{position:relative;margin:0}
+.twist-pre{font-size:.9rem;color:#C9BFB2}
+.twist-pre em{color:var(--gold);font-style:normal}
+.twist-when{font-family:var(--serif);font-size:1.3rem;color:#E9DFD2;margin-top:1rem !important}
+.twist-head{font-family:var(--serif);font-size:2.4rem;line-height:1;color:#fff;margin:.5rem 0 1rem !important}
+.twist-body{line-height:1.5;color:#D9CFC2}
+.twist-kick{margin-top:1rem !important;padding-top:1rem;border-top:1px solid rgba(255,255,255,.18);font-family:var(--serif);font-size:1.3rem;color:var(--gold)}
+.twist.hide .twist-when,.twist.hide .twist-head,.twist.hide .twist-body,.twist.hide .twist-kick{opacity:0;transform:translateY(14px)}
+.twist .twist-when,.twist .twist-head,.twist .twist-body,.twist .twist-kick{transition:opacity .6s ease-out,transform .6s ease-out}
+.twist .twist-head{transition-delay:.7s}.twist .twist-body{transition-delay:1.2s}.twist .twist-kick{transition-delay:1.6s}
+.press{display:block;margin:0 0 1.5rem 1rem;padding:1rem 1rem;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink)}
+.press small{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.press span{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.2;color:var(--navy);margin-top:.25rem}
+.press i{font-style:normal;color:var(--brass);font-size:.85rem;font-weight:600}
+.later{margin-top:.5rem;border-radius:18px;background:var(--navy);color:#EDE3D6;padding:1.25rem}
+.later h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:#fff;margin:.25rem 0 .5rem}
+.later .eyebrow{color:#C9BFB2}
+.ping{margin-top:1rem;background:#fff;color:var(--ink);border-radius:14px;padding:.75rem 1rem;font-size:.9rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ping b{display:block;font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:.25rem}
+/* 5 · Robin, FAQ */
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:.5rem 0 0;color:var(--ink2);line-height:1.5}
+footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-height:1.5;max-width:560px;margin:0 auto}
 
-/* Reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1)}
-.reveal.in{opacity:1;transform:none}
-
-/* Hero — asymmetric editorial */
-.hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(3.5rem,9vw,6.5rem);position:relative;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:-15% 20% auto -10%;height:80%;pointer-events:none;
-  background:radial-gradient(ellipse at 40% 40%, var(--glow), transparent 68%);
+/* Short phones (iPhone SE): shorter video so her answers stay on the first screen */
+@media(max-width:899px) and (max-height:720px){.stage{aspect-ratio:auto;height:46vh}.sound.invite{top:76%}}
+/* Desktop: Robin on the left, the chat on the right */
+@media(min-width:900px){
+  html{font-size:18px} /* every rem on the page scales up together; phones keep 16px */
+  .in,.candy-card,footer{max-width:720px}
+  h2{font-size:2.5rem}
+  h1{text-align:center;font-size:3rem;padding:1rem var(--pad) 1.5rem}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:min(1040px,calc((100vh - 13rem)*16/9));margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .top .chat{display:flex;flex-direction:column;justify-content:flex-end}
+  .num{border-top:0}
+  section{padding:4rem var(--pad)}
 }
-.hero-grid{
-  display:grid;gap:clamp(2.5rem,6vw,4.5rem);align-items:end;position:relative
-}
-@media(max-width:959px){
-  .hero-grid{display:flex;flex-direction:column}
-  .hero-grid > div.reveal{display:contents}
-  .hero-copy{order:1}
-  .hero-art{order:2;margin:1.25rem 0 0}
-  .hero-actions{order:3;width:100%;margin-top:1.35rem}
-}
-@media(min-width:960px){
-  .hero-grid{grid-template-columns:1.05fr .95fr;gap:4.5rem;align-items:center}
-}
-.kicker{
-  font-size:1rem;color:var(--ink-2);font-style:italic;font-family:var(--display);
-  margin:0 0 1.1rem;font-weight:500;max-width:28em
-}
-.hero-tagline{
-  font-family:var(--display);font-style:italic;font-weight:500;color:var(--navy);
-  font-size:clamp(1.55rem,3.2vw,2.15rem);line-height:1.2;margin:0 0 .85rem;letter-spacing:-.01em
-}
-.hero-art{
-  position:relative;min-height:clamp(20rem,52vw,28rem);overflow:hidden;
-  border:1px solid rgba(201,164,108,.28);
-  background:
-    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(255,252,247,.95), transparent 58%),
-    radial-gradient(ellipse 85% 70% at 12% 88%, rgba(239,211,196,.9), transparent 55%),
-    radial-gradient(ellipse 55% 45% at 88% 78%, rgba(201,164,108,.4), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 40% 30%, rgba(245,230,207,.75), transparent 60%),
-    linear-gradient(165deg, #FFF9F3 0%, #F7E8DA 42%, #EFD3C4 100%);
-  color:var(--navy);
-  padding:clamp(1.6rem,3vw,2.1rem);
-  display:flex;flex-direction:column;justify-content:flex-end
-}
-.hero-art::before{
-  content:"";position:absolute;inset:-18%;
-  background:
-    radial-gradient(circle at 72% 22%, rgba(201,164,108,.36), transparent 42%),
-    radial-gradient(circle at 28% 70%, rgba(255,249,243,.55), transparent 45%);
-  pointer-events:none
-}
-.hero-art .ornament{
-  position:absolute;z-index:1;top:1.35rem;right:1.35rem;width:4.5rem;height:4.5rem;
-  border-radius:50%;display:grid;place-items:center;
-  font-family:var(--display);font-weight:500;color:#8A6A3A;font-size:1.55rem;
-  background:radial-gradient(circle at 35% 30%, #FFFCF8, #F5E6CF 70%, #E8D4B8);
-  box-shadow:0 8px 22px rgba(70,45,30,.08)
-}
-.hero-art .quote{
-  position:relative;z-index:1;
-  font-family:var(--display);font-style:italic;font-weight:500;
-  font-size:clamp(1.65rem,3.2vw,2.35rem);line-height:1.28;letter-spacing:-.01em;
-  color:#1A2A36;max-width:14em;margin:0
-}
-.hero-art .meta{
-  position:relative;z-index:1;margin-top:1.15rem;
-  font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3E4F5C
-}
-.hero-art .deco-botanical{
-  position:absolute;z-index:0;left:6%;top:8%;width:42%;max-width:11rem;opacity:.45;color:var(--gold);pointer-events:none
-}
-.how-est{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.85rem}
-.how-est summary{cursor:pointer;font-size:.9rem;color:var(--ink-2);list-style:none}
-.how-est summary::-webkit-details-marker{display:none}
-.how-est p{margin:.7rem 0 0;color:var(--ink-2);font-size:.95rem}
-
-/* Why / how — open editorial, fewer boxes */
-.proof-row{display:grid;gap:0;margin:2.5rem 0 0;border-top:1px solid var(--line)}
-@media(min-width:720px){.proof-row{grid-template-columns:repeat(3,1fr)}}
-.proof{
-  background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
-  padding:1.5rem 0;box-shadow:none
-}
-@media(min-width:720px){
-  .proof{border-bottom:0;border-right:1px solid var(--line);padding:1.6rem 1.4rem 1.6rem 0}
-  .proof:last-child{border-right:0;padding-right:0}
-  .proof:not(:first-child){padding-left:1.4rem}
-}
-.proof b{display:block;font-family:var(--display);font-size:1.65rem;font-weight:500;color:var(--navy);margin-bottom:.4rem}
-.proof span{color:var(--ink-2);font-size:1rem;line-height:1.5}
-.side-note{
-  border-left:1px solid var(--gold);padding:.15rem 0 .15rem 1.15rem;margin:1.6rem 0;color:var(--ink-2)
-}
-.side-note strong{color:var(--navy);font-weight:600}
-
-.grid-3{display:grid;gap:0;margin-top:2.5rem;border-top:1px solid var(--line)}
-@media(min-width:800px){.grid-3{grid-template-columns:repeat(3,1fr)}}
-.step-card,.panel,.quote-card,.faq details,.prov,.press-item{
-  background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
-  padding:1.6rem 0;box-shadow:none
-}
-@media(min-width:800px){
-  .grid-3 > .step-card,.grid-3 > .panel{
-    border-bottom:0;border-right:1px solid var(--line);padding:1.75rem 1.5rem 1.75rem 0
-  }
-  .grid-3 > :last-child{border-right:0;padding-right:0}
-  .grid-3 > :not(:first-child){padding-left:1.5rem}
-}
-.step-num{
-  font-family:var(--display);font-size:1.15rem;color:var(--gold);margin:0 0 .65rem;
-  letter-spacing:.12em;font-weight:500
-}
-.step-card h3{margin-bottom:.55rem}
-.step-card p,.panel p{color:var(--ink-2);margin:.5rem 0 0}
-
-/* Interactive surfaces keep a quiet plate */
-.guide-shell.panel,.result-card,.plan-summary,.checkin-card,.acct-layout .panel,.gift-layout .panel,.dash-layout .panel{
-  background:var(--card);
-  border:1px solid var(--line);
-  padding:1.6rem 1.5rem;
-  box-shadow:none
-}
-.guide-shell.panel{margin-top:2rem}
-
-.guide-steps{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
-.guide-steps span{
-  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600
-}
-.guide-steps span.on{color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:.2rem;background:transparent}
-.guide-q{font-family:var(--display);font-size:clamp(1.45rem,2.5vw,1.85rem);font-weight:500;margin:0 0 .35rem}
-.hint{font-size:.92rem;color:var(--muted);margin:.35rem 0 0}
-.choice-grid{display:grid;gap:.65rem;margin-top:1.25rem}
-@media(min-width:640px){.choice-grid{grid-template-columns:repeat(2,1fr)}}
-.choice{
-  text-align:left;border:1px solid var(--line);background:transparent;padding:1rem 1.1rem;cursor:pointer;
-  border-radius:0;color:var(--ink);transition:border-color .2s ease,background .2s ease
-}
-.choice:hover{border-color:var(--line-strong)}
-.choice[aria-pressed="true"]{border-color:var(--navy);background:linear-gradient(180deg,#FFFCF8,#F7EBDA)}
-.choice b{display:block;font-family:var(--display);font-size:1.2rem;font-weight:500;margin-bottom:.2rem}
-.choice span{font-size:.9rem;color:var(--ink-2)}
-.guide-nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
-.tier-grid{display:grid;gap:.85rem;margin:1.25rem 0 1.5rem}
-@media(min-width:720px){.tier-grid{grid-template-columns:1fr 1fr}}
-.tier{
-  border:1px solid var(--line);background:transparent;padding:1.2rem 1.15rem;cursor:pointer;text-align:left;border-radius:0
-}
-.tier[aria-pressed="true"]{border-color:var(--navy);background:linear-gradient(180deg,#FFFCF8,#F5E6CF)}
-.tier b{font-family:var(--display);font-size:1.25rem;font-weight:500;display:block}
-.tier .range{font-family:var(--mono);font-size:1.05rem;margin:.45rem 0;color:var(--navy)}
-.tier .blurb{font-size:.9rem;color:var(--ink-2);margin:0}
-.linkish{background:none;border:0;color:var(--navy);border-bottom:1px solid var(--line-strong);cursor:pointer;padding:0;font-size:.95rem}
-.field{display:grid;gap:.4rem;margin-bottom:1.1rem}
-.field label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.field input,.field select,.field textarea{
-  border:0;border-bottom:1px solid var(--line-strong);background:transparent;
-  padding:.7rem 0;border-radius:0;color:var(--ink);width:100%
-}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--navy)}
-.seg{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0}
-.seg button{
-  border:0;border-bottom:1px solid transparent;background:transparent;padding:.45rem .15rem;margin-right:1rem;
-  cursor:pointer;color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-radius:0
-}
-.seg button[aria-pressed="true"]{color:var(--navy);border-bottom-color:var(--gold)}
-
-.result-card{
-  background:
-    radial-gradient(120% 80% at 100% 0%, rgba(201,164,108,.16), transparent 55%),
-    linear-gradient(180deg,#FFFCF8,#F7EBDA);
-  color:var(--navy);border:1px solid var(--line);
-  border-radius:0;padding:1.75rem 1.6rem;
-  position:sticky;top:calc(var(--banner-h) + 5.2rem);box-shadow:none
-}
-.result-card .eyebrow{color:var(--muted)}
-.result-card .big{
-  font-family:var(--display);font-size:clamp(2.4rem,4.2vw,3.3rem);margin:.35rem 0 .55rem;line-height:1;font-weight:500;color:var(--navy)
-}
-.result-card .sub{color:var(--ink-2);margin:0 0 1.1rem}
-.result-card .rows{display:grid;gap:.55rem;margin:1.1rem 0}
-.result-card .row{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;border-top:1px solid var(--line);padding-top:.6rem;color:var(--ink)}
-.progress-track{height:2px;background:var(--line);border-radius:0;overflow:hidden;margin:1.1rem 0 .45rem}
-.progress-fill{height:100%;background:var(--gold);width:0;transition:width .5s ease}
-.chart-box{margin-top:.8rem;color:var(--navy)}
-.chart-box svg{width:100%;height:auto}
-.err{color:var(--rose);font-size:.88rem;margin:.4rem 0 0}
-.calc-note{font-size:.88rem;color:var(--muted);margin-top:1rem}
-.calc-shell{display:grid;gap:1.5rem}
-@media(min-width:900px){.calc-shell{grid-template-columns:1.15fr .85fr;align-items:start}}
-
-/* Founder */
-.founder-grid{display:grid;gap:2.5rem;align-items:start}
-@media(min-width:900px){.founder-grid{grid-template-columns:.85fr 1.15fr;gap:3.5rem}}
-.portrait-slot{
-  position:relative;aspect-ratio:4/5;overflow:hidden;
-  background:var(--ivory-2);border:0;box-shadow:none
-}
-.portrait-slot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.portrait-slot .credit{
-  position:absolute;left:0;right:0;bottom:0;padding:.85rem 1rem;
-  background:linear-gradient(transparent,rgba(18,36,48,.7));color:rgba(250,247,240,.92);
-  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase
-}
-.draft-tag{
-  display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--warn);background:transparent;border-bottom:1px solid #E5D3B5;border-radius:0;padding:.15rem 0;margin-bottom:1rem
-}
-.pull{
-  font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,2.2vw,1.55rem);line-height:1.35;
-  color:var(--navy);margin:1.1rem 0 1.4rem;font-weight:500
-}
-
-/* Banking */
-.bank-grid{display:grid;gap:2rem}
-@media(min-width:800px){.bank-grid{grid-template-columns:1.15fr .85fr;gap:3rem}}
-.wordmark{
-  font-family:var(--display);font-size:clamp(2rem,3.5vw,2.6rem);font-weight:500;margin:.4rem 0;letter-spacing:.02em;color:var(--navy)
-}
-.checkin-card{
-  background:linear-gradient(180deg,#FFFCF8,#F7E8DA);
-  border:1px solid var(--line);padding:1.75rem 1.5rem
-}
-.checkin-card h3{color:var(--navy);margin:.35rem 0 0}
-.checkin-card .muted{color:var(--ink-2)}
-.press-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:1.5rem;border-top:1px solid var(--line)}
-@media(min-width:720px){.press-strip{grid-template-columns:repeat(4,1fr)}}
-.press-item{
-  padding:1.4rem 1rem;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line)
-}
-.press-item .wm{font-family:var(--display);font-size:1.45rem;font-weight:500;letter-spacing:.04em;color:var(--navy)}
-
-/* Providers */
-.prov-grid{display:grid;gap:0;margin-top:1.5rem;border-top:1px solid var(--line)}
-@media(min-width:800px){.prov-grid{grid-template-columns:repeat(3,1fr)}}
-.prov{padding:1.5rem 0;border-bottom:1px solid var(--line)}
-@media(min-width:800px){
-  .prov{border-right:1px solid var(--line);padding:1.5rem 1.25rem 1.5rem 0}
-  .prov:nth-child(3n){border-right:0;padding-right:0}
-  .prov:not(:nth-child(3n+1)){padding-left:1.25rem}
-}
-.prov .ph{
-  height:6.5rem;margin:0 0 1rem;display:grid;place-items:end start;
-  padding:0;color:var(--navy);font-family:var(--display);font-size:1.35rem;font-weight:500;
-  background:linear-gradient(160deg,#F7EBDA,#EFD3C4)!important;border-bottom:1px solid var(--line)
-}
-
-/* Testimonials */
-.quotes{display:grid;gap:0;margin-top:2rem;border-top:1px solid var(--line)}
-@media(min-width:800px){.quotes{grid-template-columns:repeat(3,1fr)}}
-.quote-card{padding:1.6rem 0;border-bottom:1px solid var(--line)}
-@media(min-width:800px){
-  .quote-card{border-bottom:0;border-right:1px solid var(--line);padding:1.75rem 1.4rem 1.75rem 0}
-  .quote-card:last-child{border-right:0;padding-right:0}
-  .quote-card:not(:first-child){padding-left:1.4rem}
-}
-.quote-card p{margin:0 0 1.1rem;color:var(--ink);font-family:var(--display);font-size:1.25rem;font-style:italic;line-height:1.4;font-weight:500}
-.quote-card .who{font-size:.78rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-style:normal;font-family:var(--sans)}
-
-/* FAQ */
-.faq{display:grid;gap:0;max-width:42rem;margin-top:1.5rem;border-top:1px solid var(--line)}
-.faq details{padding:0;border-bottom:1px solid var(--line);background:transparent}
-.faq summary{
-  list-style:none;cursor:pointer;padding:1.15rem 0;font-family:var(--display);font-size:1.25rem;font-weight:500;color:var(--navy)
-}
-.faq summary::-webkit-details-marker{display:none}
-.faq details[open] summary{border-bottom:0;padding-bottom:.35rem}
-.faq details p{margin:0;padding:0 0 1.2rem;color:var(--ink-2)}
-
-/* Demo chrome */
-.demo-bar{background:transparent;border-bottom:1px solid var(--line);padding:.65rem 0;position:sticky;top:calc(var(--banner-h) + 4.4rem);z-index:40;backdrop-filter:blur(12px);background:rgba(251,244,236,.9)}
-.demo-tabs{display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
-.demo-tabs a{
-  text-decoration:none;color:var(--muted);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
-  padding:.4rem 0;border-bottom:1px solid transparent;border-radius:0;background:transparent
-}
-.demo-tabs a[aria-current="page"]{background:transparent;color:var(--navy);border-bottom-color:var(--gold)}
-.view-pad{padding:2.5rem 0 4rem}
-.plan-layout,.acct-layout,.gift-layout{display:grid;gap:1.5rem}
-@media(min-width:860px){
-  .plan-layout{grid-template-columns:1.15fr .85fr;gap:2.5rem}
-  .gift-layout{grid-template-columns:1fr 1fr;gap:2.5rem}
-  .acct-layout{grid-template-columns:1fr 1fr;gap:2.5rem}
-  .dash-layout{display:grid;grid-template-columns:1.3fr .8fr;gap:2rem}
-}
-.plan-summary{
-  background:linear-gradient(180deg,#FFFCF8,#F2E6DA);border:1px solid var(--line)
-}
-.plan-summary .bigbal{color:var(--navy);font-family:var(--display);font-size:clamp(2.3rem,4vw,3rem);margin:.25rem 0;font-weight:500}
-.plan-row{display:flex;justify-content:space-between;padding:.5rem 0;border-top:1px solid var(--line);color:var(--ink)}
-.chart-on-light{color:var(--navy)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:1.4rem;border-top:1px solid var(--line)}
-.kpis > div{padding:1rem .85rem 1rem 0;border-right:1px solid var(--line)}
-.kpis > div:last-child{border-right:0;padding-right:0}
-.kpis b{display:block;font-family:var(--display);font-size:1.45rem;font-weight:500}
-.kpis span{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.timeline{display:grid;gap:.85rem;margin-top:1.2rem}
-.tl{display:grid;grid-template-columns:4.5rem 1fr auto;gap:.7rem;align-items:start;padding:.5rem 0;border-top:1px solid var(--line)}
-.tx{display:grid;gap:.45rem}
-.nudge{background:linear-gradient(180deg,#F7EBDA,#F1DFC8);border:1px solid var(--line);border-radius:0;padding:1.3rem;box-shadow:none}
-.streak{display:flex;gap:.3rem;margin:.7rem 0}
-.streak i{width:.4rem;height:.4rem;border-radius:50%;background:var(--gold);display:block}
-.streak i.off{background:var(--line-strong)}
-.gift-card{
-  min-height:240px;border-radius:0;padding:1.6rem;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)
-}
-.gift-card .amt{font-family:var(--display);font-size:2.6rem;font-weight:500}
-.designs{display:flex;gap:.4rem;flex-wrap:wrap}
-.designs button{width:2rem;height:2rem;border-radius:0;border:1px solid var(--line);cursor:pointer}
-.designs button[aria-pressed="true"]{border-color:var(--navy)}
-.picks{display:flex;flex-wrap:wrap;gap:.45rem}
-.picks button{
-  border:1px solid var(--line);background:transparent;border-radius:0;padding:.55rem .85rem;
-  cursor:pointer;font-size:.88rem;color:var(--ink-2)
-}
-.picks button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--navy);color:var(--navy);font-weight:600}
-.bigbal{font-family:var(--display);font-weight:500}
-
-.scrim{position:fixed;inset:0;background:rgba(18,36,48,.4);z-index:90;display:grid;place-items:center;padding:1rem}
-.modal{width:min(28rem,100%);background:var(--ivory);border-radius:0;padding:1.5rem;border:1px solid var(--line)}
-.banks{display:grid;gap:.5rem;margin:1rem 0}
-.bank{
-  width:100%;text-align:left;border:1px solid var(--line);background:transparent;border-radius:0;
-  padding:.9rem 1rem;cursor:pointer;font-weight:500
-}
-.bank:hover{border-color:var(--gold)}
-.toast{
-  position:fixed;left:50%;bottom:1.3rem;transform:translateX(-50%) translateY(120%);
-  background:var(--navy);color:var(--on-dark);padding:.8rem 1.2rem;border-radius:0;
-  z-index:100;transition:transform .3s ease;font-size:.9rem;max-width:min(92vw,28rem);text-align:center;letter-spacing:.03em
-}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-/* Footer */
-.site-footer{background:var(--navy);color:rgba(255,249,243,.8);padding:4rem 0 2.4rem;margin-top:0;border-top:1px solid rgba(201,164,108,.25)}
-.site-footer a{color:var(--gold);text-decoration:none}
-.site-footer a:hover{opacity:.85}
-.footer-grid{display:grid;gap:2rem}
-@media(min-width:800px){.footer-grid{grid-template-columns:1.5fr 1fr 1.1fr;gap:3rem}}
-.site-footer h3{color:var(--on-dark);margin-bottom:.75rem;font-weight:500;font-size:1.35rem}
-.site-footer p,.site-footer li{font-size:.92rem;line-height:1.6}
-.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
-.signup{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem}
-.signup input{
-  flex:1;min-width:12rem;border-radius:0;border:0;border-bottom:1px solid rgba(250,247,240,.3);
-  background:transparent;color:var(--on-dark);padding:.75rem 0
-}
-.signup input::placeholder{color:rgba(250,247,240,.45)}
-.legal{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid rgba(250,247,240,.12);font-size:.82rem;color:rgba(250,247,240,.58)}
-.legal p{margin:.4rem 0}
-.disc-inline{font-size:.85rem;color:var(--muted);margin-top:1rem}
-.site-footer .socials{display:flex;margin-top:1.1rem}
-.site-footer .socials a{
-  width:2.1rem;height:2.1rem;border:1px solid rgba(250,247,240,.22);border-radius:0;
-  display:grid;place-items:center;color:rgba(250,247,240,.85)
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
+/* Big laptops and desktops: one more step up. The Robin box also shrinks on short screens so her answer buttons stay above the fold */
+@media(min-width:1280px){html{font-size:20px}.in,.candy-card,footer{max-width:780px}.top{max-width:min(1160px,calc((100vh - 13rem)*16/9))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sound.invite svg{animation:none}.bubble{transition:none}}
 </style>
+</head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="concept-banner" role="status">
-  <strong>Illustrative concept.</strong> Face Fund is not yet a live product.
-</div>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#home" aria-label="Face Fund home">
-      <span class="brand-mark" aria-hidden="true">F</span>
-      <span class="brand-name">Face Fund<span>.</span></span>
-    </a>
-    <nav class="nav-desktop" aria-label="Primary">
-      <a href="#why">Why it exists</a>
-      <a href="#how">How it works</a>
-      <a href="#calc">Calculator</a>
-      <a href="#robin">Robin’s story</a>
-      <a href="#account">Try the plan</a>
-      <a class="btn navy nav-cta" href="#account" style="padding:.65rem 1.1rem;font-size:.78rem">Start my plan</a>
-    </nav>
-    <div class="header-actions">
-      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navSheet">
-        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        Menu
-      </button>
-    </div>
-  </div>
+<p class="note">Concept preview &middot; Face Fund isn&rsquo;t open yet &middot; join the list to be first</p>
+<header>
+  <a class="logo" href="/"><i>F.</i>Face Fund</a>
+  <a class="btn" href="#start">Get my number</a>
 </header>
 
-<div class="nav-sheet" id="navSheet" hidden>
-  <div class="nav-panel" role="dialog" aria-modal="true" aria-label="Menu">
-    <header>
-      <strong>Menu</strong>
-      <button class="btn ghost" type="button" id="menuClose" style="padding:.4rem .8rem">Close</button>
-    </header>
-    <a href="#why">Why it exists</a>
-    <a href="#how">How it works</a>
-    <a href="#calc">Calculator</a>
-    <a href="#robin">Robin’s story</a>
-    <a href="#banking">Banking &amp; security</a>
-    <a href="#providers">Practitioners</a>
-    <a href="#faq">FAQ</a>
-    <a href="#gift">Gift</a>
-    <a href="planner.html">Build a plan</a>
-    <a href="#account">Open account</a>
-    <a href="#dashboard">My Fund</a>
-    <a class="btn navy sheet-cta" href="#account">Start my plan</a>
-    <div class="sheet-social socials">
-      <a href="#" aria-label="Instagram (placeholder)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-      <a href="#" aria-label="TikTok (placeholder)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3c.4 2.4 1.9 4.1 4.2 4.5v2.3c-1.5-.1-2.9-.6-4-1.5v6.4c0 3.3-2.6 5.8-5.9 5.8S3 17.9 3 14.6s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v2.5c-.3-.1-.6-.2-.9-.2-1.9 0-3.4 1.5-3.4 3.4s1.5 3.4 3.4 3.4 3.4-1.5 3.4-3.4V3h2.3z"/></svg></a>
-      <a href="#" aria-label="YouTube (placeholder)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.2c0-2.4-.2-4-.4-4.9-.3-1.1-1.1-1.9-2.2-2.2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.4.4c-1.1.3-1.9 1.1-2.2 2.2-.3.9-.4 2.5-.4 4.9s.2 4 .4 4.9c.3 1.1 1.1 1.9 2.2 2.2 1.6.4 7.4.4 7.4.4s5.8 0 7.4-.4c1.1-.3 1.9-1.1 2.2-2.2.3-.9.4-2.5.4-4.9zM10 15.5v-6.6l5.5 3.3-5.5 3.3z"/></svg></a>
+<main>
+  <!-- 1 · Robin + calculator -->
+  <h1 id="start">Saving face. <em>Literally.</em></h1>
+  <div class="top">
+    <div class="stage" id="stage">
+      <video id="robinVideo" src="media/robin/step1.mp4" poster="images/robin-editorial.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <p class="tag"><b>Robin</b> &nbsp;Founder, Face Fund</p>
+      <button type="button" class="pill sound invite" id="robinSound" aria-pressed="false"></button>
+      <button type="button" class="pill back" id="chatBack" hidden>&lsaquo; Back</button>
     </div>
-  </div>
-</div>
-
-<main id="main">
-<section class="view" data-view="home">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div class="reveal in">
-        <div class="hero-copy">
-        <p class="kicker">Robin’s answer to the question women kept asking her: how did you pay for it?</p>
-        <p class="hero-tagline">Saving face. Literally.</p>
-        <h1>A private savings plan for the facelift — and whatever you’re quietly planning next.</h1>
-        <hr class="gold-rule">
-        <p class="lede">Your money stays in your name, in a high-yield savings account at our banking partner — earning if you want it to, yours to withdraw any time. No debt. No rush. Ready when you are.</p>
-        </div>
-        <div class="hero-actions">
-        <div class="btn-row">
-          <a class="btn navy" href="#account">Start my plan</a>
-          <a class="text-link" href="#calc">See my timeline</a>
-        </div>
-        <p class="disc-inline">Face Fund is not a bank and does not hold your money. This page is an internal concept preview.</p>
-        </div>
-      </div>
-      <aside class="hero-art reveal" aria-label="Brand illustration">
-        <svg class="deco-botanical" viewBox="0 0 220 280" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.1">
-            <path d="M110 260 C108 180 40 140 70 70"/>
-            <path d="M110 260 C112 190 170 150 150 80"/>
-            <path d="M110 200 C70 170 55 120 80 95"/>
-            <path d="M110 180 C145 155 160 115 140 95"/>
-            <ellipse cx="78" cy="72" rx="18" ry="28" transform="rotate(-25 78 72)"/>
-            <ellipse cx="148" cy="82" rx="16" ry="26" transform="rotate(20 148 82)"/>
-            <ellipse cx="88" cy="100" rx="12" ry="20" transform="rotate(-10 88 100)"/>
-            <ellipse cx="138" cy="105" rx="11" ry="18" transform="rotate(15 138 105)"/>
-          </g>
-        </svg>
-        <div class="ornament" aria-hidden="true">F.</div>
-        <p class="quote">“Everyone is helping women spend.<br>Who is helping them save?”</p>
-        <p class="meta">Your face. Your money.</p>
-      </aside>
+    <div class="chat" id="chat">
+      <div class="say"><img src="images/robin-editorial.jpg" alt=""><p class="bubble" id="robinSay" aria-live="polite"></p></div>
+      <div class="chips" id="chips"></div>
     </div>
   </div>
 
-  <section class="section reveal" id="why">
-    <div class="wrap">
-      <p class="eyebrow">Why it exists</p>
-      <h2>The facelift has entered the group chat. The savings plan hasn’t.</h2>
-      <p class="lede">Women kept asking Robin the same thing: how did you pay for it, and how long did you save? Facelifts are part of the midlife beauty conversation now — candidly — but the number is still serious money. The industry is excellent at helping you borrow or prepay. It’s much quieter about helping you save, keep the money yours, and pick the surgeon when you’re actually ready.</p>
-      <p class="lede" style="margin-top:1rem">Face Fund exists so women can plan the care they want — and save for it in their own name — without debt as the default.</p>
-      <div class="grid-3" style="margin-top:1.8rem">
-        <article class="panel">
-          <h3>Intention isn’t a plan</h3>
-          <p class="muted" style="margin:.5rem 0 0">When the money sits in everyday checking, the facelift fund becomes next month’s dinner, trip, or “I’ll start again.”</p>
-        </article>
-        <article class="panel">
-          <h3>Visible money gets spent</h3>
-          <p class="muted" style="margin:.5rem 0 0">When the balance is easy to tap for everyday life, the facelift fund quietly disappears.</p>
-        </article>
-        <article class="panel">
-          <h3>Prices move while you wait</h3>
-          <p class="muted" style="margin:.5rem 0 0">Especially for women planning years ahead — today’s estimate isn’t tomorrow’s bill. <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-        </article>
+  <!-- 2 · her number + sign-up -->
+  <section class="num" id="open">
+    <div class="in">
+      <p class="eyebrow" id="planLabel"></p>
+      <p class="amount" id="monthly"></p>
+      <p class="sub" id="readyLine"></p>
+      <ol class="steps" id="steps" aria-label="Your Face Fund in three steps">
+        <li class="ok">Your plan</li>
+        <li class="now">Your details</li>
+        <li>Link your bank<small>at launch</small></li>
+      </ol>
+      <form id="signup" novalidate>
+        <input class="hp" id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="email" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email" required>
+        <input class="email" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile, if you&rsquo;d rather text (optional)" aria-label="Mobile number, optional">
+        <label class="consent" id="smsWrap" hidden>
+          <input type="checkbox" id="smsOk">
+          <span><b>Text me about my plan.</b> I agree to get texts from Face Fund at this number, including automated ones. Not required to sign up. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/terms#sms" target="_blank">Texting terms</a> &middot; <a href="/privacy" target="_blank">Privacy</a></span>
+        </label>
+        <button class="btn big" id="signupBtn" type="submit">Save my plan</button>
+        <p class="status" id="status" role="status"></p>
+        <p class="fine">Face Fund isn&rsquo;t open yet. We&rsquo;ll save your plan and let you in first. Prefer to chat? Add your mobile and Robin&rsquo;s team will text you. At launch, you&rsquo;ll link your bank securely in a few taps. No spam.</p>
+      </form>
+      <div id="joined" hidden>
+        <p class="done">You&rsquo;re on Robin&rsquo;s list. We&rsquo;ll write when your Face Fund can open.</p>
+        <a class="substack" data-umami-event="substack-click" href="https://www.byrobinlevine.com/subscribe" target="_blank" rel="noopener">
+          <img src="images/robin-story.jpg" alt="">
+          <span><small>One more thing</small><b>Follow me on Substack.</b><span class="muted-line">Beauty, aging and money, with total transparency.</span><i>Subscribe &rarr;</i></span>
+        </a>
+      </div>
+      <a class="bridge" href="#cost">What does that number cover? <span>&darr;</span></a>
+    </div>
+  </section>
+
+  <!-- 3 · the whole bill -->
+  <section id="cost">
+    <div class="in">
+      <h2 id="billHead">A facelift isn&rsquo;t one bill.</h2>
+      <p class="kick">Your Face Fund plans for all of it.</p>
+      <ul class="inv" id="bill"></ul>
+      <p class="fine">Estimates, not quotes. Your surgeon&rsquo;s quote decides the real number.</p>
+      <a class="bridge" href="#story">Robin learned this the hard way <span>&darr;</span></a>
+    </div>
+  </section>
+
+  <!-- Robin's story (dramatized) -->
+  <section class="story" id="story">
+    <div class="in">
+      <p class="eyebrow">How Robin did it the hard way</p>
+      <h2>Seven years. One spreadsheet. <em>One facelift.</em></h2>
+      <div class="storyhead">
+        <img src="images/robin-story.jpg" alt="Robin Levine Shobin">
+        <p class="sub">Robin spent 15 years in finance at J.P. Morgan. At 40, she decided she&rsquo;d have a facelift one day. Even she did it the hard way: a regular savings account and a spreadsheet.</p>
+      </div>
+      <div class="sheet" aria-label="Robin's spreadsheet of beauty spending and facelift savings">
+        <div class="cap"><span>Robin&rsquo;s facelift savings, tracked by hand (illustrative)</span></div>
+        <div><span>Mar &middot; Set aside for face</span><span>+$700</span></div>
+        <div><span>Apr &middot; Set aside for face</span><span>+$700</span></div>
+        <div><span>May &middot; Roof deposit, same account</span><span>&minus;$8,000</span></div>
+        <div><span>Jun &middot; Botox, same account</span><span>&minus;$1,150</span></div>
+        <div class="h"><span>Face money left?</span><span>??</span></div>
+        <div><span>Row 412 of 412&hellip;</span><span></span></div>
+      </div>
+      <ol class="time">
+        <li><b>Age 40</b><strong>She starts saving the hard way.</strong><span>$700 a month into her everyday savings, alongside the bills and everything else. Every transfer gets a row in a spreadsheet.</span></li>
+        <li><b>Years 2&ndash;5</b><strong>Her face money gets spent. Twice.</strong><span>It sat in the same accounts as her checking and other savings, so it was hard to tell what was really for her face. A new roof, then a trip. In one pot, nothing marked it as hers, and nothing asked if she was sure.</span></li>
+        <li><b>Age 46</b><strong>Thirteen consults. About $5,000.</strong><span>New York, Florida, Texas and California, plus Zoom calls with Seoul and Istanbul, at $250&ndash;$1,000 each. One cost top dollar for 15 minutes.</span></li>
+        <li><b>Age 47</b><strong>A deep-plane face and neck lift.</strong><span>In Palm Beach, with a surgeon she chose for his natural-looking results, 25 years of experience and bedside manner. Four nights in a recovery hotel with a private nurse: $6,400.</span></li>
+        <li><b>Day 10</b><strong>&ldquo;Post-facelift, I genuinely feel happier.&rdquo;</strong><span>About 400 stitches and 30 staples, gone. Paid in full from savings. Nothing on a card.</span></li>
+      </ol>
+      <div class="twist" id="twist">
+        <p class="twist-pre">The end? <em>Not quite.</em></p>
+        <p class="twist-when">Eight months later&hellip;</p>
+        <p class="twist-head">She went back under the knife.</p>
+        <p class="twist-body">Robin had left a lip lift off her original plan. In October she booked it: a second surgery, a second bill, a second recovery. Her one regret? Not planning for it the first time.</p>
+        <p class="twist-kick">The bill nobody plans for is the second one.</p>
+      </div>
+      <a class="press" data-umami-event="allure-click" href="https://www.allure.com/story/post-facelift-recovery-process" target="_blank" rel="noopener">
+        <small>Robin&rsquo;s recovery, in Allure</small>
+        <span>&ldquo;I Spent a Week As My Friend&rsquo;s Facelift Nurse&rdquo;</span>
+        <i>Read the story by Michele Promaulayko &rarr;</i>
+      </a>
+      <p class="fine">Dramatized from Robin&rsquo;s real facelift (Allure, June 2026) and lip lift (her Substack). Savings details are illustrative.</p>
+      <a class="bridge" href="#how">There&rsquo;s an easier way <span>&darr;</span></a>
+    </div>
+  </section>
+
+  <!-- 4 · how it works -->
+  <section class="dark" id="how">
+    <div class="in">
+      <h2>A separate account, just for your face.</h2>
+      <p class="kick" style="color:#D9CFC2">Not your checking. Not your rainy-day fund. A high-yield savings account with one job.</p>
+      <div class="tiles">
+        <div class="tile"><b>In your name</b><span>At a partner bank. We never hold your money.</span></div>
+        <div class="tile"><b>High yield</b><span>Your face money earns while it waits. No account fees.</span></div>
+        <div class="tile"><b>No debt</b><span>Ever. You pay from your own savings.</span></div>
+        <div class="tile"><b>Your timeline</b><span>Book when the number&rsquo;s there.</span></div>
+      </div>
+      <div class="check">
+        <p class="eyebrow">Your built-in pause</p>
+        <p class="q">&ldquo;Still saving for your facelift?&rdquo;</p>
+        <p class="sub" style="font-size:.9rem;margin-bottom:.9rem">We ask this once before any withdrawal. Your money is always yours to take.</p>
+        <div class="row" aria-hidden="true"><span class="keep">Keep saving</span><span class="out">Withdraw</span></div>
+      </div>
+      <div class="later" style="margin-top:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)">
+        <p class="eyebrow">Coming later to Face Fund</p>
+        <h3>No more spreadsheet.</h3>
+        <p style="margin:0;line-height:1.5">Link your cards and Face Fund spots your beauty spending, so you can see what it adds up to.</p>
+        <div class="ping" aria-hidden="true"><b>Face Fund &middot; now</b>$1,140 at the med spa this month. Move $300 to your Face Fund?</div>
+      </div>
+      <a class="btn big gold" href="#open" data-umami-event="how-save-plan" style="margin-top:1.4rem">Save my plan</a>
+    </div>
+  </section>
+
+  <!-- 5 · Robin, FAQ, close -->
+  <section>
+    <div class="in">
+      <h2>Questions</h2>
+      <div style="margin-top:1rem">
+        <details><summary>Is Face Fund a bank?</summary><p>No. Your money goes into a savings account in your name at our partner bank, where it earns interest. Face Fund never holds it.</p></details>
+        <details><summary>Can I take my money out?</summary><p>Any time. We ask once if you&rsquo;re still saving for it, and transfers usually take 1&ndash;3 business days.</p></details>
+        <details><summary>What does it cost?</summary><p>No account fees. Your rate comes from our partner bank, to be announced.</p></details>
+        <details><summary>Why not just use my savings account?</summary><p>Because face money in a shared account gets spent. Robin&rsquo;s did, twice. A separate high-yield account keeps it visible, earns more, and asks before it leaves. For example, $700 a month for seven years earns about $8,900 in interest at 4%, versus about $800 at 0.4%. (Illustrative; rates vary.)</p></details>
       </div>
     </div>
   </section>
 
-  <section class="section reveal" id="how">
-    <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>Save first. Pay cash.</h2>
-      <p class="lede">No loans. An account in your name. Cash when you book the surgeon you trust.</p>
-      <div class="grid-3" style="margin-top:1.8rem">
-        <article class="step-card">
-          <p class="step-num">01</p>
-          <h3>We map the number</h3>
-          <p>Start with the facelift — priced by city and surgeon tier. Add eyelids, laser, or injectables only if you want them in the same plan.</p>
-        </article>
-        <article class="step-card">
-          <p class="step-num">02</p>
-          <h3>Save in your own name</h3>
-          <p>Money sits in a high-yield savings account at our banking partner. Withdraw any time — we’ll only ask a quick “still saving?” before you do.</p>
-        </article>
-        <article class="step-card">
-          <p class="step-num">03</p>
-          <h3>Pay cash when you’re ready</h3>
-          <p>Book the surgeon you trust. Pay from your fund. Face Fund is not a loan.</p>
-        </article>
+  <!-- Robin's Substack (latest headline is a placeholder; update by hand) -->
+  <section class="candy" aria-label="Robin's Substack">
+    <div class="candy-card">
+      <span class="candy-sticker">New post &#10022;</span>
+      <div class="candy-top">
+        <img src="images/robin-story.jpg" alt="">
+        <p style="margin:0"><b>Not ready? Start with Robin.</b><span>Beauty, aging and money, on her Substack. No filter.</span></p>
       </div>
+      <a class="candy-post" data-umami-event="substack-latest" href="https://www.byrobinlevine.com/p/mindy-kalings-paid-confession-thinness" target="_blank" rel="noopener">
+        <img src="https://substack-post-media.s3.amazonaws.com/public/images/47cdff15-045e-491d-b048-3129ec93904c_1000x500.jpeg" alt="" loading="lazy">
+        <div>
+          <small>Latest &middot; Dec 8</small>
+          <strong>Mindy Kaling&rsquo;s Paid Confession: Thinness Is Good Business</strong>
+          <p>The commercialization of celebrity honesty, and why Robin isn&rsquo;t clapping.</p>
+        </div>
+      </a>
+      <a class="candy-btn" data-umami-event="substack-follow" href="https://www.byrobinlevine.com/subscribe" target="_blank" rel="noopener">Click to claim your free Substack subscription &rarr;</a>
     </div>
   </section>
 
-  <section class="section reveal" id="calc">
-    <div class="wrap">
-      <p class="eyebrow">Savings plan <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>What does your facelift take?</h2>
-      <p class="lede">Three quiet questions. We estimate the rest — then show what to set aside each month. Estimates, not quotes.</p>
-
-      <div class="guide-shell panel" style="margin-top:1.6rem">
-        <div class="guide-steps" id="guideSteps" aria-label="Progress">
-          <span data-s="1" class="on">1 · Procedure</span>
-          <span data-s="2">2 · City</span>
-          <span data-s="3">3 · When</span>
-          <span data-s="4">Your plan</span>
-        </div>
-
-        <div class="guide-pane" id="stepProc">
-          <h3 class="guide-q">What are you planning?</h3>
-          <p class="hint">Facelift is selected to start. Tap another if you like.</p>
-          <div class="choice-grid" id="procChoices" role="listbox" aria-label="Procedure"></div>
-          <div class="guide-nav">
-            <button type="button" class="btn navy" id="toCity">Continue</button>
-          </div>
-        </div>
-
-        <div class="guide-pane" id="stepCity" hidden>
-          <h3 class="guide-q">Where will you most likely book?</h3>
-          <div class="choice-grid" id="cityChoices" role="listbox" aria-label="City"></div>
-          <div class="guide-nav">
-            <button type="button" class="btn ghost" id="backProc">Back</button>
-            <button type="button" class="btn navy" id="toWhen">Continue</button>
-          </div>
-        </div>
-
-        <div class="guide-pane" id="stepWhen" hidden>
-          <h3 class="guide-q">When do you want to be ready?</h3>
-          <div class="choice-grid" id="whenChoices" role="listbox" aria-label="Timeline"></div>
-          <p style="margin:1.2rem 0 .4rem"><button type="button" class="linkish" id="toggleHeadstart">+ Add a head start (optional)</button></p>
-          <div id="headstartBox" hidden>
-            <div class="field">
-              <label for="cHave">Already saved</label>
-              <input id="cHave" class="num" inputmode="decimal" value="0" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="cGifts">Expected gifts</label>
-              <input id="cGifts" class="num" inputmode="decimal" value="0" autocomplete="off">
-            </div>
-          </div>
-          <div class="guide-nav">
-            <button type="button" class="btn ghost" id="backCity">Back</button>
-            <button type="button" class="btn navy" id="toResult">See my plan</button>
-          </div>
-        </div>
-
-        <div class="guide-pane" id="stepResult" hidden>
-          <p class="eyebrow">For you in <span id="rCityLbl">New York</span> <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-          <h3 class="guide-q" id="rProcLbl">Your facelift plan</h3>
-          <p class="hint">Estimates, not quotes. Pick the path that feels right — we’ll do the monthly math.</p>
-          <div class="tier-grid" id="tierGrid"></div>
-          <div class="plan-summary" id="planSummary" aria-live="polite">
-            <div class="plan-ring-wrap">
-              <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="Plan progress">
-                <circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="12"/>
-                <circle id="rRing" cx="85" cy="85" r="72" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" transform="rotate(-90 85 85)"/>
-                <text x="85" y="82" text-anchor="middle" font-size="28" id="rRingPct">0%</text>
-                <text x="85" y="108" text-anchor="middle" font-size="11" style="font-family:var(--sans);fill:var(--muted);letter-spacing:.1em">READY</text>
-              </svg>
-              <div>
-                <p class="eyebrow" style="margin:0">Set aside about</p>
-                <p class="bigbal num" id="rMonthly">—</p>
-                <p class="muted" id="rDateLine">Ready by —</p>
-                <p class="muted num" id="rTotalLine">Toward —</p>
-              </div>
-            </div>
-            <button class="btn navy block" type="button" id="calcStart" style="margin-top:1.2rem">Start my plan</button>
-            <details class="how-est">
-              <summary>How we estimated this <span class="illust"><i class="illust-dot"></i>Illustrative</span></summary>
-              <p>We use city and surgeon-tier ranges (all-in style estimates), bake in a conservative <b>0% yield</b> and about <b>2% per year</b> modest cost growth over your timeline, then divide what’s left by the months you chose. Not a rate offer, not a quote, and not financial advice.</p>
-            </details>
-            <div class="guide-nav" style="margin-top:.8rem">
-              <button type="button" class="btn ghost" id="backWhen">Change answers</button>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- close -->
+  <section class="close">
+    <div class="in">
+      <h2>Your face. Your money. <em>Your timeline.</em></h2>
+      <a class="btn big" href="#open" data-umami-event="close-save-plan" style="margin-top:1.4rem">Save my plan</a>
     </div>
   </section>
-
-  <section class="section reveal" id="robin">
-    <div class="wrap">
-      <p class="eyebrow">Why she’s the face of Face Fund</p>
-      <h2>Robin Levine Shobin</h2>
-      <p class="lede">The woman women already trust to tell the truth about beauty, aging, and money — now building the savings plan she wished she’d had.</p>
-    </div>
-    <div class="wrap founder-grid" style="margin-top:1.8rem">
-      <div class="portrait-slot">
-        <img src="/images/robin-portrait.jpg" width="640" height="800" alt="Robin Levine Shobin with her dog">
-        <p class="credit">Photo: Robin Levine Shobin</p>
-      </div>
-      <div>
-        <span class="draft-tag">Draft, pending Robin’s review</span>
-        <p class="muted" style="margin:.35rem 0 0">Founder, Face Fund · Founder, <a href="https://www.charlottesbook.com/" rel="noopener noreferrer" target="_blank">Charlotte’s Book</a></p>
-        <p class="pull">“I had the facelift. Then women asked how I paid for it — and how long I saved. Face Fund is the answer I wish I’d had: a private place to save, in your own name, without the pressure to finance.” <span class="illust" style="margin-left:.35rem"><i class="illust-dot"></i>Draft quote</span></p>
-        <div class="proof-row">
-          <div class="proof"><b>15 years</b><span>in finance at J.P. Morgan — she knows how money actually works.</span></div>
-          <div class="proof"><b>10+ years</b><span>running Charlotte’s Book — trusted in cosmetic surgery and beauty.</span></div>
-          <div class="proof"><b>On your side</b><span>She had a facelift herself, talks about it openly, and fights for consumers.</span></div>
-        </div>
-        <div class="side-note">
-          <strong>Why she’s on your side.</strong> Robin is not selling procedures. She is helping women pay for them honestly — in their own name, on their own timeline, without hype and without euphemism.
-        </div>
-        <p class="eyebrow" style="margin-top:1.2rem">A note from the founder</p>
-        <p>She tells the truth about beauty, aging, and money — and wants it possible to save for care without giving up financial independence. The point isn’t the facelift. The point is having options.</p>
-        <div class="btn-row">
-          <a class="btn ghost" href="https://www.charlottesbook.com/" rel="noopener noreferrer" target="_blank">Read Charlotte’s Book</a>
-          <a class="btn navy" href="#account">Start my plan</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="banking">
-    <div class="wrap">
-      <p class="eyebrow">Banking &amp; security <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>Your money stays yours.</h2>
-      <div class="bank-grid" style="margin-top:1.4rem">
-        <article class="panel">
-          <p class="eyebrow">Banking partner <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-          <p class="wordmark">J.P. Morgan</p>
-          <p class="muted" style="margin:.5rem 0 0">Tasteful text wordmark only — illustrative placeholder, not an endorsement or real affiliation.</p>
-          <ul style="margin:1rem 0 0;padding-left:1.1rem;color:var(--ink-2)">
-            <li>Held in the member’s own name at our banking partner</li>
-            <li>High-yield savings account — the rate is set by the partner and can change</li>
-            <li>Withdraw any time with no penalty</li>
-            <li>Before a withdrawal, we ask once: “Still saving for your facelift?” — a pause, never a lock</li>
-          </ul>
-          <p class="disc-inline">Face Fund is not a bank. Deposits, if offered in a future product, would be held at a partner bank. No FDIC claim is made for Face Fund itself. Concept preview only.</p>
-        </article>
-        <article class="panel checkin-card">
-          <p class="eyebrow">Withdrawal check-in</p>
-          <h3>Still saving for your facelift?</h3>
-          <p class="muted" style="margin:.55rem 0 0">You’re 42% of the way to your goal. You can withdraw everything now — this is just a pause to confirm.</p>
-          <div class="btn-row">
-            <span class="btn gold" style="pointer-events:none">Keep saving</span>
-            <span class="btn ghost" style="pointer-events:none">Withdraw anyway</span>
-          </div>
-          <p class="hint" style="margin-top:.9rem">UI preview · illustrative · not a live account</p>
-        </article>
-      </div>
-
-      <div style="margin-top:2.2rem;text-align:center">
-        <p class="eyebrow">As featured in <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-        <div class="press-strip">
-          <div class="press-item"><div class="wm">Vogue</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
-          <div class="press-item"><div class="wm">goop</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
-          <div class="press-item"><div class="wm">Canyon Ranch</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
-          <div class="press-item"><div class="wm">Town &amp; Country</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
-        </div>
-        <p class="disc-inline">Concept preview. Partner, press and testimonial content is illustrative and not an endorsement or real affiliation.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="providers">
-    <div class="wrap">
-      <p class="eyebrow">Surgeons &amp; practices <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>Surgeons we’d trust with our own faces.</h2>
-      <p class="lede">We’re building a short list of board-certified plastic surgeons, dermatologists, and aesthetic practices — New York and Los Angeles first; Dallas, Miami, and the suburbs next.</p>
-      <div class="seg" id="provSeg" role="group" aria-label="Provider city filter" style="margin-top:1.2rem">
-        <button type="button" data-c="all" aria-pressed="true">All</button>
-        <button type="button" data-c="ny" aria-pressed="false">New York</button>
-        <button type="button" data-c="la" aria-pressed="false">Los Angeles</button>
-      </div>
-      <div class="prov-grid" id="provGrid" style="margin-top:.6rem"></div>
-      <p class="disc-inline">Provider listings below are a design preview only — not real practices, offers, or vetted claims.</p>
-    </div>
-  </section>
-
-  <section class="section reveal" id="testimonials">
-    <div class="wrap">
-      <p class="eyebrow">Quiet notes from savers <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>How women are saving for it.</h2>
-      <div class="quotes" style="margin-top:1.4rem">
-        <article class="quote-card">
-          <p>“I move $600 on the 1st so I don’t negotiate with myself mid-month.”</p>
-          <p class="who">Claire M. · Dallas</p>
-        </article>
-        <article class="quote-card">
-          <p>“Having the facelift line item separate is what finally made the number feel real.”</p>
-          <p class="who">Helen R. · New York</p>
-        </article>
-        <article class="quote-card">
-          <p>“My sister added to the fund for my birthday instead of another candle.”</p>
-          <p class="who">Priya S. · Los Angeles</p>
-        </article>
-      </div>
-      <p class="disc-inline">Illustrative testimonials for this concept preview — not real patient or customer stories.</p>
-    </div>
-  </section>
-
-  <section class="section reveal" id="faq">
-    <div class="wrap">
-      <p class="eyebrow">FAQ</p>
-      <h2>Straight answers.</h2>
-      <div class="faq" style="margin-top:1.2rem">
-        <details open>
-          <summary>Is Face Fund a bank?</summary>
-          <p>No. Face Fund helps you plan and save. Your money would be held in your name at a banking partner. This page is not a live financial product.</p>
-        </details>
-        <details>
-          <summary>Who holds my money?</summary>
-          <p>You do — in your name at the banking partner. Face Fund does not take custody.</p>
-        </details>
-        <details>
-          <summary>Can I take my money out?</summary>
-          <p>Yes — any time, with no penalty in this product design. Before a withdrawal we ask once: “Still saving for your facelift?” That pause is intentional and never a lock.</p>
-        </details>
-        <details>
-          <summary>What if I change my mind about surgery?</summary>
-          <p>Withdraw any time, with no penalty. The check-in is only a pause — your money stays yours.</p>
-        </details>
-        <details>
-          <summary>Do you finance procedures?</summary>
-          <p>No. Face Fund is about saving, then paying cash. We don’t sell loans on this concept site.</p>
-        </details>
-        <details>
-          <summary>Is this only for facelifts?</summary>
-          <p>The facelift is our hero case. The same plan can cover eyelids, laser, injectables, and other care you choose.</p>
-        </details>
-        <details>
-          <summary>What does Face Fund cost?</summary>
-          <p>Pricing for members will be clear before anything goes live. We won’t invent a fee here.</p>
-        </details>
-        <details>
-          <summary>Is this medical or financial advice?</summary>
-          <p>Neither. Talk to your surgeon about care and a licensed advisor about your finances. Calculator outputs are illustrative math only.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-</section>
-
-<section class="view" data-view="gift" hidden>
-  <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
-  <div class="wrap view-pad">
-    <p class="eyebrow">Gift demo <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-    <h2>Give her the treatment. Not the bill.</h2>
-    <p class="lede">Preview only — nothing is charged. In a live product, gifts would deposit into her own account at the banking partner.</p>
-    <div class="gift-layout" style="margin-top:1.4rem">
-      <div class="panel">
-        <div class="seg" id="gAmts" role="group" aria-label="Gift amounts"></div>
-        <div class="field"><label for="gAmt">Amount</label><input id="gAmt" class="num" value="150"></div>
-        <div class="field"><label for="gTo">For</label><input id="gTo" value="Alex"></div>
-        <div class="field"><label for="gToward">Toward</label>
-          <select id="gToward">
-            <option>Alex's facelift fund</option>
-            <option>her eyelid lift</option>
-            <option>her skin plan</option>
-          </select>
-        </div>
-        <div class="field"><label for="gMsg">Note</label><textarea id="gMsg" rows="3" placeholder="Optional note"></textarea></div>
-        <fieldset id="gPay" style="border:0;padding:0;margin:0 0 1rem">
-          <legend class="eyebrow">Pay with</legend>
-          <label style="margin-right:1rem"><input type="radio" name="gpay" value="bank" checked> Bank</label>
-          <label><input type="radio" name="gpay" value="credit"> Card</label>
-          <p class="hint" id="gCreditNote" hidden>Illustrative 3% card fee in this preview.</p>
-        </fieldset>
-        <p class="eyebrow">Card design</p>
-        <div class="designs" id="gDesigns"></div>
-        <div class="rows num" style="margin:1rem 0" id="gTotals">
-          <div class="row" style="display:flex;justify-content:space-between"><span>Gift</span><span id="gT1">$150</span></div>
-          <div class="row" style="display:flex;justify-content:space-between"><span>Fee</span><span id="gT2">$0</span></div>
-          <div class="row" style="display:flex;justify-content:space-between"><span>Total</span><span id="gT3">$150</span></div>
-        </div>
-        <button class="btn navy" type="button" id="gSend">Send gift</button>
-        <p class="hint" id="gSent" style="margin-top:.8rem"></p>
-      </div>
-      <div>
-        <div class="gift-card" id="gCard" style="background:linear-gradient(145deg,#FFF9F3,#F5E6CF);color:#1E3140;border:1px solid rgba(201,164,108,.35)">
-          <div>
-            <p class="eyebrow" style="color:#8A6A3A" id="gFor">For Alex</p>
-            <p class="amt num" id="gCA">$150</p>
-            <p id="gCT">toward Alex's facelift fund</p>
-            <p id="gCM" style="opacity:.92"></p>
-          </div>
-          <p style="margin:0;opacity:.9;font-weight:600">Face Fund.</p>
-        </div>
-        <div class="panel" style="margin-top:1rem">
-          <p class="eyebrow">If it sits and earns <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-          <div id="gGrow"></div>
-          <p class="hint" id="gP1" style="margin-top:.8rem"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="view" data-view="plan" hidden>
-  <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
-  <div class="wrap view-pad">
-    <p class="eyebrow">Build a plan</p>
-    <h2>Pick treatments. Set a timeline.</h2>
-    <p class="lede">Demo planner — prices are illustrative city-adjusted estimates, not quotes.</p>
-    <div class="plan-layout" style="margin-top:1.4rem">
-      <div class="panel">
-        <div class="seg" id="citySeg" role="group" aria-label="Plan city">
-          <button type="button" data-city="us" aria-pressed="false">US</button>
-          <button type="button" data-city="ny" aria-pressed="true">NYC</button>
-          <button type="button" data-city="la" aria-pressed="false">LA</button>
-          <button type="button" data-city="dallas" aria-pressed="false">Dallas</button>
-          <button type="button" data-city="miami" aria-pressed="false">Miami</button>
-        </div>
-        <div id="treatments"></div>
-      </div>
-      <div class="panel plan-summary">
-        <p class="eyebrow">Plan summary <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-        <p class="bigbal num" id="sTotal">$0</p>
-        <p id="sItems" class="muted">Choose a procedure to begin.</p>
-        <div class="field" style="margin-top:1rem">
-          <label for="months">Months to save · <span id="sMonthsLbl">10 months</span></label>
-          <input id="months" type="range" min="3" max="36" value="10">
-        </div>
-        <div class="rows" style="margin:1rem 0">
-          <div class="plan-row"><span>Monthly</span><span class="num" id="sMonth">$0</span></div>
-          <div class="plan-row"><span>Every 2 weeks</span><span class="num" id="sPay">$0</span></div>
-          <div class="plan-row"><span>Modeled interest</span><span class="num" id="sInt">+$0</span></div>
-        </div>
-        <div id="chart" class="chart-box chart-on-light"></div>
-        <button class="btn gold block" type="button" id="savePlan" style="margin-top:1rem">Save my plan</button>
-        <p class="hint" style="margin-top:.9rem">Uses a 0% default yield unless you change assumptions in the calculator. Not a guaranteed return.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="view" data-view="account" hidden>
-  <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
-  <div class="wrap view-pad">
-    <p class="eyebrow">Start my plan</p>
-    <h2>One name. Then you’re in.</h2>
-    <p class="lede">Local demo only — nothing opens at a real bank. Your calculator choices carry over.</p>
-    <div class="acct-layout" style="margin-top:1.4rem">
-      <div class="panel">
-        <p class="eyebrow">Your plan</p>
-        <div id="planSnapshot"><p id="planSnapText">No plan yet — answer the three questions first.</p></div>
-        <div class="btn-row">
-          <a class="btn ghost" href="#calc">Back to the three questions</a>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="field">
-          <label for="acctName">What should we call you?</label>
-          <input id="acctName" autocomplete="given-name" placeholder="First name">
-        </div>
-        <button class="btn navy block" type="button" id="openAcct">Open my Face Fund</button>
-        <button class="btn ghost block" type="button" id="linkAcct" style="margin-top:.6rem">Connect my bank</button>
-        <p class="hint" style="margin-top:.55rem">Local demo only — nothing opens at a real bank.</p>
-        <p class="disc-inline">Face Fund is not a bank. Partner bank references are illustrative.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="view" data-view="dashboard" hidden>
-  <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
-  <div class="wrap view-pad">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:end;margin-bottom:1.2rem">
-      <div>
-        <p class="eyebrow" id="dashGreeting">Hello</p>
-        <h2 id="dashTitle">Face Fund</h2>
-      </div>
-      <span class="illust" id="dashBadge"><i class="illust-dot"></i>Example account</span>
-    </div>
-    <div class="dash-layout" id="dashRoot"></div>
-  </div>
-</section>
-
-<section class="view" data-view="providers" hidden>
-  <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
-  <div class="wrap view-pad">
-    <p class="eyebrow">Surgeons &amp; practices <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-    <h2>Surgeons we’d trust with our own faces.</h2>
-    <p class="lede">Same short list shown on the homepage. Illustrative only — not real clinics.</p>
-    <div class="seg" id="provSeg2" role="group" aria-label="Provider city filter" style="margin-top:1.2rem">
-      <button type="button" data-c="all" aria-pressed="true">All</button>
-      <button type="button" data-c="ny" aria-pressed="false">New York</button>
-      <button type="button" data-c="la" aria-pressed="false">Los Angeles</button>
-    </div>
-    <div class="prov-grid" id="provGrid2" style="margin-top:.6rem"></div>
-  </div>
-</section>
 </main>
 
-<div class="scrim" id="scrim" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <h3 id="mTitle">Connect a bank</h3>
-    <p id="mMsg" class="muted">Illustrative list — not real connections.</p>
-    <div class="banks">
-      <button class="bank" type="button" data-bank="J.P. Morgan">J.P. Morgan <span class="illust"><i class="illust-dot"></i>Illustrative</span></button>
-      <button class="bank" type="button" data-bank="Bank of America">Bank of America <span class="illust"><i class="illust-dot"></i>Illustrative</span></button>
-      <button class="bank" type="button" data-bank="Capital One">Capital One <span class="illust"><i class="illust-dot"></i>Illustrative</span></button>
-    </div>
-    <button class="btn ghost" type="button" id="mClose">Close</button>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <h3>Face Fund.</h3>
-      <p>Saving face. Literally. A private savings plan for the facelift — and whatever you’re quietly planning next. Founded by Robin Levine Shobin.</p>
-      <div class="socials" style="margin-top:1rem">
-        <a href="#" aria-label="Instagram (placeholder)" style="border-color:rgba(250,247,240,.25);color:var(--on-dark)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-        <a href="#" aria-label="TikTok (placeholder)" style="border-color:rgba(250,247,240,.25);color:var(--on-dark)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3c.4 2.4 1.9 4.1 4.2 4.5v2.3c-1.5-.1-2.9-.6-4-1.5v6.4c0 3.3-2.6 5.8-5.9 5.8S3 17.9 3 14.6s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v2.5c-.3-.1-.6-.2-.9-.2-1.9 0-3.4 1.5-3.4 3.4s1.5 3.4 3.4 3.4 3.4-1.5 3.4-3.4V3h2.3z"/></svg></a>
-        <a href="#" aria-label="YouTube (placeholder)" style="border-color:rgba(250,247,240,.25);color:var(--on-dark)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.2c0-2.4-.2-4-.4-4.9-.3-1.1-1.1-1.9-2.2-2.2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.4.4c-1.1.3-1.9 1.1-2.2 2.2-.3.9-.4 2.5-.4 4.9s.2 4 .4 4.9c.3 1.1 1.1 1.9 2.2 2.2 1.6.4 7.4.4 7.4.4s5.8 0 7.4-.4c1.1-.3 1.9-1.1 2.2-2.2.3-.9.4-2.5.4-4.9zM10 15.5v-6.6l5.5 3.3-5.5 3.3z"/></svg></a>
-      </div>
-    </div>
-    <div>
-      <h3>Explore</h3>
-      <ul>
-        <li><a href="#why">Why it exists</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#calc">Calculator</a></li>
-        <li><a href="#robin">Robin’s story</a></li>
-        <li><a href="#banking">Banking</a></li>
-        <li><a href="#providers">Surgeons</a></li>
-        <li><a href="#account">Start my plan</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Email updates</h3>
-      <p>For the founding list — we’ll write rarely, and only when there’s news.</p>
-      <form class="signup" id="signupForm">
-        <label class="skip" for="signupEmail">Email</label>
-        <input id="signupEmail" type="email" required placeholder="you@email.com" autocomplete="email">
-        <button class="btn gold" type="submit">Save my place</button>
-      </form>
-      <p class="hint" id="signupNote" style="color:rgba(250,247,240,.6);margin-top:.5rem"></p>
-    </div>
-  </div>
-  <div class="wrap legal">
-    <p><strong>Concept preview.</strong> Partner, press and testimonial content is illustrative and not an endorsement or real affiliation.</p>
-    <p><strong>Face Fund</strong> is not a bank and is not FDIC-insured. Face Fund does not provide medical or financial advice. Treatment prices and calculator outputs are estimates. Banking partners, rates, practitioners, press mentions, and testimonials shown here are illustrative placeholders for this internal concept.</p>
-    <p>© 2026 Face Fund. Domain: myfacefund.com.</p>
-  </div>
-</footer>
+<footer>Concept preview. Face Fund is not a bank or a lender, and nothing here is medical or financial advice. No live accounts yet. Banking partner and rate to be announced. Prices are estimates, not quotes. Robin&rsquo;s story is dramatized. &copy; 2026 Face Fund. &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></footer>
 
 <script>
-const $ = id => document.getElementById(id);
-const STORE_KEY = "facefund-demo-v2";
-const MULT = {us:1, ny:1.3, nyc:1.3, la:1.25, dallas:1.08, miami:1.12};
-const CITY_LABEL = {us:"US average", ny:"New York", nyc:"New York City", la:"Los Angeles", dallas:"Dallas", miami:"Miami"};
-const T = [
-  {g:"Injectables", id:"botox", nm:"Botox or Dysport", meta:"Forehead and 11s · lasts 3–4 months", p:500, q:0, unit:"session"},
-  {g:"Injectables", id:"lip", nm:"Lip filler", meta:"1 syringe · lasts 6–12 months", p:750, q:0, unit:"syringe"},
-  {g:"Injectables", id:"cheek", nm:"Cheek filler", meta:"2 syringes · lasts about a year", p:1500, q:0, unit:"treatment"},
-  {g:"Skin", id:"hydra", nm:"HydraFacial", meta:"Monthly maintenance", p:225, q:0, unit:"session"},
-  {g:"Skin", id:"rfmn", nm:"RF microneedling", meta:"Series of 3 recommended", p:900, q:0, unit:"session"},
-  {g:"Skin", id:"laser", nm:"Laser resurfacing", meta:"Fractional · 1 to 3 sessions", p:1500, q:0, unit:"session"},
-  {g:"Surgical", id:"bleph", nm:"Eyelid lift", meta:"Upper blepharoplasty, all-in estimate", p:6000, q:0, unit:"procedure"},
-  {g:"Surgical", id:"rhino", nm:"Rhinoplasty", meta:"All-in estimate incl. facility and anesthesia", p:11000, q:0, unit:"procedure"},
-  {g:"Surgical", id:"face", nm:"Facelift", meta:"All-in estimate incl. facility and anesthesia", p:25000, q:1, unit:"procedure"}
-];
-let city = "ny";
-const fmt = n => "$" + Math.round(Math.max(0,n)).toLocaleString("en-US");
-const money2 = n => "$" + (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const shortDate = n => { const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+n); return d.toLocaleDateString("en-US",{month:"short",year:"numeric"}); };
-const monthName = n => { const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+n); return d.toLocaleDateString("en-US",{month:"long",year:"numeric"}); };
-const calLabel = n => { const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+n); return d.toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase(); };
-const greeting = () => { const h=new Date().getHours(); return h<12?"Good morning":h<18?"Good afternoon":"Good evening"; };
-const num = el => { const v=parseFloat(String(el.value).replace(/[^0-9.]/g,"")); return isFinite(v)?v:0; };
-const money = n => "$"+(Math.abs(n)<100 && n%1 ? Number(n).toFixed(2) : Math.round(n).toLocaleString("en-US"));
-const dur = n => { const y=Math.floor(n/12),m=n%12; return [y?y+(y>1?" years":" year"):"",m?m+(m>1?" months":" month"):""].filter(Boolean).join(" ")||"0 months"; };
-const FREQ={"12":"a month","26":"every 2 weeks","24":"twice a month","52":"a week"};
+const $=id=>document.getElementById(id);
+// Funnel events for Umami analytics; does nothing until the Umami script is on the page.
+const track=(name,data)=>{ try{ window.umami&&umami.track(name,data); }catch(_){} };
+// Kit (kit.com) public form: no key needed. Tag IDs were created in the Face Fund Kit account.
+const KIT_FORM="https://app.kit.com/forms/10314806/subscriptions";
+const KIT_TAGS={source:27197416, sms:27198659,
+  proc:{face:27197403,neck:27197404,eyes:27197405,nose:27197406},
+  city:{nyc:27197411,la:27197412,miami:27197413,dallas:27197414,other:27197415}};
+const amountTag=t=>t<25000?27197407:t<50000?27197408:t<100000?27197409:27197410;
+const JOINED_KEY="facefund-joined";
+const COST_GROWTH=0.02; // a year
 
-function loadState(){
-  try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"null") || {plan:null,account:null}; }
-  catch{ return {plan:null,account:null}; }
+// What she can pick. Surgeon fee (with OR and anesthesia) for a sought-after facelift surgeon, by city.
+const PROCS=[["face","Facelift",1],["neck","Neck lift",.55],["eyes","Eyelid lift",.18],["nose","Rhinoplasty",.3]];
+const CITIES=[["nyc","New York",85000],["la","Los Angeles",80000],["miami","Miami",65000],["dallas","Dallas",55000],["other","Somewhere else",45000]];
+const WHENS=[[12,"12 months"],[18,"18 months"],[24,"24 months"],[36,"36 months"]];
+const TIERS=[["top","Sought-after surgeon",1],["mid","Experienced surgeon",.5]];
+// The rest of the bill, per procedure: [consults, nurse & recovery hotel, aftercare, revision ~10 years out]
+const EXTRAS={face:[1500,6400,2500,.15],neck:[1200,4800,1800,.15],eyes:[900,1500,600,0],nose:[900,2000,800,0]};
+
+let plan={proc:"face",city:"nyc",when:24,tier:"top"};
+const picked=new Set(); // steps she actually answered; defaults are not shown as her picks
+
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const name=(list,k)=>list.find(x=>x[0]===k)[1];
+
+function bill(){
+  const p=PROCS.find(x=>x[0]===plan.proc), c=CITIES.find(x=>x[0]===plan.city), t=TIERS.find(x=>x[0]===plan.tier);
+  const grow=Math.pow(1+COST_GROWTH, plan.when/12);
+  const surgeon=Math.round(c[2]*p[2]*t[2]*grow/500)*500;
+  const [consults,nurse,after,rev]=EXTRAS[plan.proc];
+  const lines=[["Consults",consults],["Surgeon, OR &amp; anesthesia",surgeon],["Private nurse &amp; recovery hotel",nurse],["Aftercare",after]];
+  const total=lines.reduce((s,l)=>s+l[1],0);
+  return {lines,total,revision:rev?Math.round(surgeon*rev/500)*500:0};
 }
-function saveState(s){ localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
-let state = loadState();
-
-function toast(msg){
-  const el=$("toast"); el.textContent=msg; el.classList.add("show");
-  clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2800);
+function render(){
+  const b=bill();
+  $("planLabel").textContent=`Your ${name(PROCS,plan.proc).toLowerCase()} plan · ${name(CITIES,plan.city)}${picked.size?"":" (example)"}`;
+  $("monthly").innerHTML=`${money(b.total/plan.when)}<small> / month</small>`;
+  const pn=name(PROCS,plan.proc).toLowerCase();
+  $("billHead").textContent=`${/^[aeiou]/.test(pn)?"An":"A"} ${pn} isn’t one bill.`;
+  $("readyLine").textContent=`Ready in ${plan.when} months, before interest. Nothing on a card.`;
+  $("bill").innerHTML=b.lines.map(([l,v])=>`<li><span>${l}</span><span>${money(v)}</span></li>`).join("")
+    +`<li class="total"><span>Your plan total</span><span>${money(b.total)}</span></li>`
+    +(b.revision?`<li><span>Not included: a possible revision, about 10 years out</span><span>${money(b.revision)}</span></li>`:"");
 }
 
-/* ---------- mobile nav ---------- */
-const sheet=$("navSheet"), menuBtn=$("menuBtn");
-function openMenu(){ sheet.hidden=false; requestAnimationFrame(()=>sheet.classList.add("open")); menuBtn.setAttribute("aria-expanded","true"); $("menuClose").focus(); }
-function closeMenu(){ sheet.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); setTimeout(()=>{sheet.hidden=true;},200); }
-menuBtn.addEventListener("click",()=> sheet.classList.contains("open")?closeMenu():openMenu());
-$("menuClose").addEventListener("click",closeMenu);
-sheet.addEventListener("click",e=>{ if(e.target===sheet) closeMenu(); });
-sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    if(!sheet.hidden) closeMenu();
-    if(!$("scrim").hidden) closeModal();
-  }
+// Robin's four clips; each answer swaps her clip and line in place.
+const ROBIN={
+  1:{line:"Hi, I'm Robin. Women ask me all the time how I paid for my facelift. So let's work out your number together. What are you planning?",items:PROCS,key:"proc"},
+  2:{line:"Good choice. Prices change a lot from city to city. Where do you think you'll book?",items:CITIES,key:"city"},
+  3:{line:"And when do you want to be ready? There's no wrong answer here.",items:WHENS,key:"when"},
+  4:{line:"Here's your plan. Pick the surgeon that feels right, and I'll show you what to set aside each month.",items:TIERS,key:"tier"}
+};
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+let soundOn=false, touched=false, engaged=false, step=1;
+const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function paintSound(){
+  const v=$("robinVideo"), on=!v.muted, invite=!on&&!touched;
+  $("robinSound").innerHTML=(on?ICON_ON:ICON_PLAY)+`<span>${on?"Sound on":invite?"Hear Robin":"Tap to hear Robin"}</span>`;
+  $("robinSound").setAttribute("aria-label",on?"Mute Robin":"Play Robin with sound");
+  $("robinSound").setAttribute("aria-pressed",on);
+  $("robinSound").classList.toggle("invite",invite);
+}
+function play(n){
+  const v=$("robinVideo");
+  v.muted=!soundOn; v.loop=!touched; // the silent preview loops until she taps play
+  v.src=`media/robin/step${n}.mp4`;
+  v.addEventListener("loadeddata",()=>v.play().catch(()=>{v.muted=true;paintSound();v.play().catch(()=>{});}),{once:true});
+  paintSound();
+}
+$("stage").addEventListener("click",()=>{
+  const v=$("robinVideo");
+  touched=true; v.loop=false; soundOn=v.muted; v.muted=!soundOn;
+  if(soundOn) track("robin-sound-on",{step});
+  if(soundOn){v.currentTime=0;v.play().catch(()=>{});}
+  paintSound();
 });
-
-/* ---------- demo tab strip ---------- */
-const DEMO_LINKS = [
-  ["#home","Home"],["#calc","Calculator"],["#gift","Gift"],["#plan","Plan"],["#account","Account"],["#dashboard","My Fund"],["#providers","Providers"]
-];
-function paintDemoNav(active){
-  document.querySelectorAll("[data-demo-nav]").forEach(box=>{
-    box.innerHTML = DEMO_LINKS.map(([href,label])=>{
-      const key=href.slice(1);
-      const cur = active===key || (active==="home" && key==="home") ? ' aria-current="page"' : "";
-      return `<a href="${href}"${cur}>${label}</a>`;
-    }).join("");
-  });
-}
-
-/* ---------- plan builder ---------- */
-function planTotal(plan){
-  if(!plan) return 0;
-  if(plan.goal && !(plan.items&&plan.items.length)) return plan.goal;
-  return plan.items.reduce((s,it)=>{
-    const t=T.find(x=>x.id===it.id); return s+(t? t.p*it.q*(MULT[plan.city]||1):0);
-  },0) || (plan.goal||0);
-}
-function currentPlanFromUI(){
-  return {
-    city, months:+$("months").value,
-    items:T.filter(t=>t.q).map(t=>({id:t.id,q:t.q})),
-    label: T.filter(t=>t.q).map(t=>`${t.q}× ${t.nm}`).join(" · ") || "Custom goal"
-  };
-}
-function applyPlanToUI(plan){
-  if(!plan) return;
-  city=plan.city||"ny";
-  if(city==="nyc") city="ny";
-  document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.city===city?"true":"false"));
-  T.forEach(t=>{ const hit=(plan.items||[]).find(i=>i.id===t.id); t.q=hit?hit.q:0; });
-  if(plan.months) $("months").value=plan.months;
-  renderTreatments(); calcPlan();
-}
-function refreshPlanSnapshot(){
-  const plan=state.plan || currentPlanFromUI();
-  const total=planTotal(plan) || (plan.goal||0);
-  const items=plan.label || "Choose a procedure to begin.";
-  $("planSnapText").textContent = total
-    ? `${items} · ${fmt(total)} over ${plan.months||10} months · ${CITY_LABEL[plan.city]||"US"} pricing`
-    : "No plan yet — build one in the calculator or planner.";
-}
-
-function renderTreatments(){
-  const box = $("treatments"); if(!box) return; box.innerHTML = "";
-  [...new Set(T.map(t=>t.g))].forEach(g=>{
-    const wrap = document.createElement("div"); wrap.className="tgroup";
-    wrap.innerHTML = `<h4>${g}</h4>`;
-    T.filter(t=>t.g===g).forEach(t=>{
-      const r = document.createElement("div"); r.className = "treat" + (t.q? " on":"");
-      r.innerHTML = `<div><div class="nm">${t.nm}</div><div class="meta">${t.meta}</div></div>
-        <div class="px num">${fmt(t.p*(MULT[city]||1))}<br><span style="font-size:.72rem;color:var(--muted)">per ${t.unit}</span></div>
-        <div class="qty" role="group" aria-label="${t.nm} quantity"><button type="button" aria-label="Fewer" data-d="-1">−</button><span>${t.q}</span><button type="button" aria-label="More" data-d="1">+</button></div>`;
-      r.querySelectorAll("button").forEach(b=>b.onclick=()=>{t.q=Math.max(0,Math.min(12,t.q+ +b.dataset.d));renderTreatments();calcPlan();});
-      wrap.appendChild(r);
-    });
-    box.appendChild(wrap);
-  });
-}
-function calcPlan(){
-  const total = T.reduce((s,t)=>s+t.p*t.q*(MULT[city]||1),0);
-  const n = +$("months").value;
-  const apy = 0; // conservative in plan builder; calculator owns yield assumptions
-  const i = Math.pow(1+apy,1/12)-1;
-  const dep = total ? (i? total*i/(Math.pow(1+i,n)-1): total/n) : 0;
-  const interest = Math.max(total - dep*n, 0);
-  const picked = T.filter(t=>t.q).map(t=>`${t.q}× ${t.nm}`);
-  $("sTotal").textContent = fmt(total);
-  $("sItems").textContent = picked.length ? picked.join(" · ") : "Choose a procedure to begin.";
-  $("sMonthsLbl").textContent = n + " months";
-  $("sPay").textContent = fmt(dep*12/26);
-  $("sMonth").textContent = fmt(dep);
-  $("sInt").textContent = "+" + fmt(interest);
-  $("chart").innerHTML = chartSVG(total,0,dep,i,Math.max(n,1), false);
-}
-$("months").addEventListener("input",calcPlan);
-document.querySelectorAll("#citySeg button").forEach(b=>b.onclick=()=>{
-  city=b.dataset.city; document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-  renderTreatments();calcPlan();});
-$("savePlan").onclick=()=>{
-  const plan=currentPlanFromUI();
-  if(!plan.items.length){ toast("Pick at least one treatment first."); return; }
-  state.plan=plan; saveState(state); refreshPlanSnapshot();
-  toast("Plan saved locally."); location.hash="account";
-};
-
-/* ---------- providers ---------- */
-const P = [
-  {c:"ny", n:"Atelier Skin", a:"Williamsburg, Brooklyn", tags:["Botox","Filler","RF microneedling"], perk:"Member note · consult credit (preview)", g:["#F7EBDA","#E8D0B8"]},
-  {c:"ny", n:"Madison Facial Plastics", a:"Upper East Side", tags:["Facelift","Eyelid lift","Board-certified"], perk:"Member note · consult credit (preview)", g:["#F3E6CF","#DCC4A4"]},
-  {c:"ny", n:"The Quiet Room", a:"Tribeca", tags:["HydraFacial","Laser","Peels"], perk:"Member note · series credit (preview)", g:["#F7E8DA","#EFD3C4"]},
-  {c:"la", n:"Canyon Aesthetics", a:"Silver Lake", tags:["Botox","Lip filler","Nurse injectors"], perk:"Member note · visit credit (preview)", g:["#F5E6CF","#E8C9B4"]},
-  {c:"la", n:"Wilshire Plastic Surgery", a:"Beverly Hills", tags:["Rhinoplasty","Facelift","Board-certified"], perk:"Member note · consult credit (preview)", g:["#F3E6CF","#D4BE8A"]},
-  {c:"la", n:"Salt & Skin", a:"Santa Monica", tags:["Laser","RF microneedling","HydraFacial"], perk:"Member note · series credit (preview)", g:["#F7EBDA","#E5D3B5"]}
-];
-function renderProv(c, gridId){
-  const g=$(gridId); if(!g) return; g.innerHTML="";
-  P.filter(p=>c==="all"||p.c===c).forEach(p=>{
-    const el=document.createElement("article"); el.className="prov";
-    el.innerHTML=`<div class="ph" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})"><span>${p.n}</span></div>
-      <p class="eyebrow">${p.c==="ny"?"New York":"Los Angeles"} · ${p.a} <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
-      <p style="margin:.7rem 0;font-size:.92rem;color:var(--ink-2)"><b>Member note</b> · ${p.perk}</p>
-      <button class="btn ghost" type="button" style="padding:9px 14px;font-size:.85rem" data-prov="${p.n}">Save for later</button>`;
-    el.querySelector("button").onclick=()=>{
-      if(!state.account){ toast("Open or link an account first, then save a practice note."); location.hash="account"; return; }
-      state.account.perk={provider:p.n, text:p.perk}; saveState(state); toast(`Saved ${p.n} note to your fund.`); renderDashboard();
-    };
-    g.appendChild(el);
-  });
-}
-function bindProvSeg(segId, gridId){
-  document.querySelectorAll("#"+segId+" button").forEach(b=>b.onclick=()=>{
-    document.querySelectorAll("#"+segId+" button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-    renderProv(b.dataset.c, gridId);
-  });
-}
-bindProvSeg("provSeg","provGrid");
-bindProvSeg("provSeg2","provGrid2");
-
-/* ---------- account / dashboard ---------- */
-function openModal(){ $("mMsg").textContent="Illustrative list — not real connections."; $("scrim").hidden=false; $("mClose").focus(); }
-function closeModal(){ $("scrim").hidden=true; }
-const scrim=$("scrim");
-$("linkAcct").onclick=openModal;
-$("mClose").onclick=closeModal;
-scrim.addEventListener("click",e=>{if(e.target===scrim)closeModal();});
-scrim.querySelectorAll(".bank").forEach(b=>b.onclick=()=>{ createAccount({method:"linked", bank:b.dataset.bank}); closeModal(); });
-
-function createAccount({method, bank}){
-  const name=($("acctName").value.trim()||"Member").replace(/[<>]/g,"");
-  if(!state.plan || !(state.plan.goal||planTotal(state.plan))){
-    const ui=currentPlanFromUI();
-    state.plan = ui.items.length ? ui : {city:"ny", months:24, items:[{id:"face",q:1}], label:"Facelift · top-tier · New York", goal:65000};
-  }
-  const goal=Math.max(planTotal(state.plan), state.plan.goal||0, 500);
-  const months=state.plan.months||24;
-  const head=state.plan.headstart||0;
-  const monthly = Math.round((Math.max(goal-head,0)/months)*100)/100;
-  const biweekly = Math.round(monthly*12/26*100)/100;
-  state.account={
-    name, method, bank: bank||"J.P. Morgan (illustrative)",
-    openedAt: Date.now(),
-    balance: monthly,
-    goal,
-    deposit: biweekly,
-    streak: 1,
-    interest: 0,
-    txs:[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label: method==="linked"?"Linked transfer":"Opening deposit", amt:monthly}],
-    perk: state.account&&state.account.perk || null
-  };
-  $("acctName").value=name;
-  saveState(state);
-  claimPendingGift();
-  toast(method==="linked" ? `Linked ${bank} — illustrative.` : "Face Fund opened in this browser.");
-  location.hash="dashboard";
-  renderDashboard();
-}
-$("openAcct").onclick=()=>createAccount({method:"facefund"});
-
-function exampleDashboard(){
-  return {
-    example:true, name:"Member", pct:42, bal:10500, goal:25000,
-    bank:"Face Fund Savings · J.P. Morgan (illustrative)",
-    fundedBy:"Oct 2027", deposit:500, streak:6, interest:0,
-    label:"Facelift plan · NYC pricing",
-    calendar:[
-      {d:"MAR 14", title:"Consult hold", meta:"illustrative · not a booking", pill:"Planned", kind:"later"},
-      {d:"OCT 12", title:"Facelift", meta:"est. $25,000", pill:"$14,500 to go", kind:"soon"}
-    ],
-    txs:[
-      {d:"Nov 1", label:"Transfer", amt:500},{d:"Oct 1", label:"Transfer", amt:500},
-      {d:"Sep 1", label:"Transfer", amt:500},{d:"Aug 12", label:"Gift", amt:1000}
-    ],
-    nudge:"Your next transfer keeps the plan on pace.",
-    perk:null
-  };
-}
-function liveDashboard(){
-  const a=state.account, plan=state.plan;
-  const goal=a.goal||planTotal(plan)||2000;
-  const bal=a.balance||0;
-  const pct=Math.max(0,Math.min(100,Math.round(bal/goal*100)));
-  const left=Math.max(goal-bal,0);
-  const monthly = a.deposit*26/12;
-  let monthsLeft=0, b=bal;
-  while(b<goal && monthsLeft<600){ b=b+monthly; monthsLeft++; }
-  const items=(plan&&plan.items||[]).map(it=>{
-    const t=T.find(x=>x.id===it.id); if(!t) return null;
-    return {nm:t.nm, q:it.q, cost:t.p*it.q*(MULT[plan.city||"ny"]||1), meta:t.meta};
-  }).filter(Boolean);
-  let running=bal;
-  const span=(state.plan&&state.plan.months)||18;
-  const calendar=items.length? items.map((it,idx)=>{
-    const funded=running>=it.cost; if(funded) running-=it.cost;
-    const when=calLabel(Math.max(1, Math.ceil((idx+1)*span/Math.max(items.length,1))));
-    return {
-      d:when, title:it.nm, meta:`${it.q}× · est. ${fmt(it.cost)}`,
-      pill:funded?"Funded":(idx===0?`${fmt(Math.max(it.cost-bal,0))} to go`:"Saving next"),
-      kind:funded?"ok":(idx===0?"soon":"later")
-    };
-  }):[{d:calLabel(Math.max(monthsLeft,1)), title:"Your goal", meta:`est. ${fmt(goal)}`, pill:left?`${fmt(left)} to go`:"Funded", kind:left?"soon":"ok"}];
-  return {
-    example:false, name:a.name, pct, bal, goal,
-    bank: a.method==="linked" ? `Linked · ${a.bank}` : "Face Fund Savings · J.P. Morgan (illustrative)",
-    fundedBy: monthName(monthsLeft||1),
-    deposit:a.deposit, streak:a.streak||1, interest:a.interest||0,
-    label:(plan&&plan.label)||"Your plan",
-    calendar, txs:a.txs||[],
-    nudge: `Your next ${money2(a.deposit)} keeps this plan on pace.`,
-    perk:a.perk
-  };
-}
-function renderDashboard(){
-  const d = state.account ? liveDashboard() : exampleDashboard();
-  $("dashGreeting").textContent=greeting();
-  $("dashTitle").textContent=d.example ? "Your Face Fund" : `${d.name}'s Face Fund`;
-  $("dashBadge").innerHTML = `<i class="illust-dot"></i>${d.example?"Preview":"Your demo fund"}`;
-  const circ=2*Math.PI*72, offset=circ*(1-d.pct/100);
-  const streakDots=Array.from({length:10},(_,i)=>`<i class="${i<Math.min(d.streak,10)?"":"off"}"></i>`).join("");
-  const txs=(d.txs||[]).slice(0,6).map(t=>`<div><span>${t.d} · ${t.label}</span><span>+${Number(t.amt).toFixed(2)}</span></div>`).join("")||`<div><span>No deposits yet</span><span>+0.00</span></div>`;
-  const cal=(d.calendar||[]).map(c=>`<div class="tl"><span class="d">${c.d}</span><div><b>${c.title}</b><br><span style="font-size:.85rem;color:var(--muted)">${c.meta}</span></div><span class="pill ${c.kind}">${c.pill}</span></div>`).join("");
-  const perk=d.perk
-    ? `<div class="panel"><p class="eyebrow">Saved for later</p><h3 style="margin:8px 0">${d.perk.text}</h3><p style="font-size:.9rem;color:var(--ink-2)">At ${d.perk.provider} (illustrative). Show your Face Fund pass when you book.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`
-    : `<div class="panel"><p class="eyebrow">Notes for later</p><h3 style="margin:8px 0">Save a practice for later</h3><p style="font-size:.9rem;color:var(--ink-2)">Browse the short list and save a practice note to this fund.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`;
-  const actions = d.example ? "" : `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-      <button class="btn navy" type="button" id="demoDeposit" style="padding:10px 16px;font-size:.88rem">Add ${money2(d.deposit)} deposit</button>
-      <button class="btn ghost" type="button" id="demoWithdraw" style="padding:10px 16px;font-size:.88rem">Withdraw…</button>
-      <button class="btn ghost" type="button" id="resetDemo" style="padding:10px 16px;font-size:.88rem">Reset demo</button>
-    </div>`;
-  const balWhole=Math.floor(d.bal), balFrac=((d.bal%1).toFixed(2)).slice(1);
-  $("dashRoot").innerHTML=`
-    <div style="display:grid;gap:24px;align-content:start">
-      <div class="panel">
-        <div class="goal">
-          <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="${d.pct} percent funded">
-            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="12"/>
-            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 85 85)"/>
-            <text x="85" y="88" text-anchor="middle" font-size="38">${d.pct}%</text>
-            <text x="85" y="112" text-anchor="middle" font-size="11" style="font-family:var(--sans);fill:var(--muted);letter-spacing:.12em">FUNDED</text>
-          </svg>
-          <div>
-            <p class="eyebrow">${d.label}</p>
-            <p class="bigbal num" style="margin-top:8px">$${balWhole.toLocaleString("en-US")}<small>${balFrac} of ${fmt(d.goal)}</small></p>
-            <p style="color:var(--ink-2);margin-top:8px">On track to be fully funded by <b>${d.fundedBy}</b>. ${d.bank}</p>
-            ${actions}
-          </div>
-        </div>
-        <div class="kpis num">
-          <div><b>${d.streak}</b><span>transfers so far</span></div>
-          <div><b>${money2(d.deposit)}</b><span>each transfer</span></div>
-          <div><b style="color:var(--good)">+${money2(d.interest).slice(1)}</b><span>interest modeled</span></div>
-        </div>
-      </div>
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>Treatment calendar</h3><a href="planner.html" style="font-size:.88rem">Edit plan</a></div>
-        <div class="timeline num">${cal}</div>
-      </div>
-    </div>
-    <div class="side" style="display:grid;gap:1rem;align-content:start">
-      <div class="nudge">
-        <p class="eyebrow" style="color:var(--warn)">This week</p>
-        <h3>${d.nudge}</h3>
-        <div class="streak" aria-label="Transfer progress">${streakDots}</div>
-        <p style="font-size:.88rem;color:var(--ink-2)">${d.example?"Example account for layout only.":"Demo only — deposits stay in this browser."}</p>
-      </div>
-      <div class="panel">
-        <h3 style="margin-bottom:8px">Recent deposits</h3>
-        <div class="tx num">${txs}</div>
-      </div>
-      ${perk}
-    </div>`;
-  const depBtn=$("demoDeposit"), resetBtn=$("resetDemo"), wdBtn=$("demoWithdraw");
-  if(depBtn) depBtn.onclick=()=>{
-    const a=state.account; if(!a) return;
-    a.balance=Math.round((a.balance+a.deposit)*100)/100;
-    a.streak=(a.streak||0)+1;
-    a.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Transfer", amt:a.deposit},...(a.txs||[])];
-    saveState(state); toast(`Added ${money2(a.deposit)}.`); renderDashboard();
-  };
-  if(wdBtn) wdBtn.onclick=()=>{
-    const a=state.account; if(!a) return;
-    const pct=Math.round((a.balance/(a.goal||1))*100);
-    const ok=confirm(`Still saving for your facelift?\n\nYou're about ${pct}% of the way to your goal (${fmt(a.balance)} of ${fmt(a.goal)}).\n\nYou can withdraw any time with no penalty. Withdraw $100 in this demo?`);
-    if(!ok) return;
-    const amt=Math.min(100, a.balance);
-    a.balance=Math.round((a.balance-amt)*100)/100;
-    a.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Withdrawal", amt:-amt},...(a.txs||[])];
-    saveState(state); toast(`Withdrew ${money2(amt)} — local demo.`); renderDashboard();
-  };
-  if(resetBtn) resetBtn.onclick=()=>{
-    state={plan:state.plan, account:null}; saveState(state); toast("Demo fund cleared."); renderDashboard();
-  };
-}
-
-/* ---------- guided calculator ---------- */
-const YIELD = 0;          // conservative baked default
-const COST_GROWTH = 0.02; // modest baked cost growth
-const PROCS = [
-  {k:"face", nm:"Facelift", blurb:"The hero case — all-in style estimate."},
-  {k:"bleph", nm:"Eyelid lift", blurb:"Upper lids, all-in style estimate."},
-  {k:"rhino", nm:"Rhinoplasty", blurb:"Nose surgery, all-in style estimate."},
-  {k:"laser", nm:"Laser resurfacing", blurb:"A significant skin reset."}
-];
-const CITIES = [
-  {k:"nyc", nm:"New York", prep:"in New York"},
-  {k:"la", nm:"Los Angeles", prep:"in Los Angeles"},
-  {k:"dallas", nm:"Dallas", prep:"in Dallas"},
-  {k:"miami", nm:"Miami", prep:"in Miami"},
-  {k:"other", nm:"Other", prep:"near you"}
-];
-const WHENS = [
-  {k:12, nm:"In 12 months", blurb:"Soon — a focused year."},
-  {k:18, nm:"In 18 months", blurb:"Steady and realistic."},
-  {k:24, nm:"In 24 months", blurb:"Room to breathe."},
-  {k:36, nm:"In 36 months", blurb:"A longer, gentler climb."},
-  {k:"unsure", nm:"I’m not sure yet", blurb:"We’ll use 24 months as a calm default."}
-];
-// Illustrative all-in ranges by procedure + city + tier [lo, hi]
-const RANGES = {
-  face:{
-    nyc:{mid:[22000,38000], top:[45000,85000]},
-    la:{mid:[20000,35000], top:[42000,78000]},
-    dallas:{mid:[18000,30000], top:[32000,58000]},
-    miami:{mid:[18000,32000], top:[35000,65000]},
-    other:{mid:[16000,28000], top:[30000,55000]}
-  },
-  bleph:{
-    nyc:{mid:[4500,7500], top:[8000,14000]},
-    la:{mid:[4200,7000], top:[7500,13000]},
-    dallas:{mid:[3500,6000], top:[6500,11000]},
-    miami:{mid:[3800,6500], top:[7000,12000]},
-    other:{mid:[3200,5800], top:[6000,10000]}
-  },
-  rhino:{
-    nyc:{mid:[9000,16000], top:[18000,32000]},
-    la:{mid:[8500,15000], top:[17000,30000]},
-    dallas:{mid:[7500,13000], top:[14000,24000]},
-    miami:{mid:[8000,14000], top:[15000,26000]},
-    other:{mid:[7000,12000], top:[13000,22000]}
-  },
-  laser:{
-    nyc:{mid:[1800,3500], top:[4000,8000]},
-    la:{mid:[1600,3200], top:[3800,7500]},
-    dallas:{mid:[1400,2800], top:[3200,6000]},
-    miami:{mid:[1500,3000], top:[3500,6500]},
-    other:{mid:[1200,2600], top:[3000,5500]}
-  }
-};
-const TIER_COPY = {
-  top:{label:"Top-tier surgeon", note:"A highly sought-after board-certified surgeon with a deep facelift (or specialty) practice — longer waits, fuller all-in pricing."},
-  mid:{label:"Experienced mid-tier surgeon", note:"A solid, board-certified surgeon with strong experience — still excellent care, typically a calmer fee range."}
-};
-
-let guide = {proc:"face", city:"nyc", when:24, tier:"top", step:1};
-function rangeMoney(lo,hi){ return `${money(lo)} to ${money(hi)}`; }
-function growRange(lo,hi,months){
-  const years = Math.max(months,1)/12;
-  const f = Math.pow(1+COST_GROWTH, years);
-  return [Math.round(lo*f), Math.round(hi*f)];
-}
-function midpoint(lo,hi){ return Math.round((lo+hi)/2); }
-function whenMonths(){
-  return guide.when==="unsure" ? 24 : +guide.when;
-}
-function currentRanges(){
-  const block = RANGES[guide.proc][guide.city];
-  const m = whenMonths();
-  return {
-    mid: growRange(block.mid[0], block.mid[1], m),
-    top: growRange(block.top[0], block.top[1], m)
-  };
-}
-function setGuideStep(n, opts={}){
-  guide.step=n;
-  ["stepProc","stepCity","stepWhen","stepResult"].forEach((id,i)=>{ $(id).hidden = (i+1)!==n; });
-  document.querySelectorAll("#guideSteps span").forEach(s=>{
-    s.classList.toggle("on", +s.dataset.s===n);
-  });
-  if(n===4) renderResult();
-  if(opts.scroll!==false) window.scrollTo({top: $("calc").offsetTop - 80, behavior:"smooth"});
-}
-function paintChoices(boxId, items, selected, onPick, map){
-  const box=$(boxId); box.innerHTML="";
-  items.forEach(it=>{
+function turn(n){
+  step=n; play(n);
+  const r=ROBIN[n], say=$("robinSay"), fade=engaged&&!still();
+  say.classList.toggle("swap",fade);
+  setTimeout(()=>{say.textContent=r.line;say.classList.remove("swap");},fade?160:0);
+  $("chatBack").hidden=n===1;
+  const chips=$("chips"); chips.innerHTML="";
+  r.items.forEach(([k,label])=>{
     const b=document.createElement("button");
-    b.type="button"; b.className="choice"; b.setAttribute("role","option");
-    b.setAttribute("aria-pressed", it.k===selected?"true":"false");
-    const m=map(it);
-    b.innerHTML=`<b>${m.title}</b><span>${m.sub}</span>`;
-    b.onclick=()=>onPick(it.k);
-    box.appendChild(b);
+    b.type="button"; b.className="chip"; b.textContent=label;
+    b.setAttribute("aria-pressed",picked.has(n)&&plan[r.key]===k);
+    b.onclick=()=>{
+      engaged=true; picked.add(n); plan[r.key]=k; render();
+      track("answer-"+r.key,{value:label});
+      if(n<4) turn(n+1);
+      else{ turn(4); $("open").scrollIntoView({behavior:still()?"auto":"smooth"}); }
+    };
+    chips.appendChild(b);
   });
 }
-function renderGuideChoices(){
-  paintChoices("procChoices", PROCS, guide.proc, k=>{ guide.proc=k; renderGuideChoices(); }, it=>({title:it.nm, sub:it.blurb}));
-  paintChoices("cityChoices", CITIES, guide.city, k=>{ guide.city=k; renderGuideChoices(); }, it=>({title:it.nm, sub:"Illustrative pricing for this market"}));
-  paintChoices("whenChoices", WHENS, guide.when, k=>{ guide.when=k; renderGuideChoices(); }, it=>({title:it.nm, sub:it.blurb}));
-}
-function renderResult(){
-  const city=CITIES.find(c=>c.k===guide.city);
-  const proc=PROCS.find(p=>p.k===guide.proc);
-  const ranges=currentRanges();
-  $("rCityLbl").textContent=city.nm;
-  $("rProcLbl").textContent=`Your ${proc.nm.toLowerCase()} plan`;
-  const tiers=[["top",ranges.top],["mid",ranges.mid]];
-  $("tierGrid").innerHTML = tiers.map(([key,rg])=>{
-    const copy=TIER_COPY[key];
-    return `<button type="button" class="tier" data-tier="${key}" aria-pressed="${guide.tier===key?"true":"false"}">
-      <p class="tier-label">${copy.label} ${city.prep}</p>
-      <p class="tier-range num">about ${rangeMoney(rg[0],rg[1])}</p>
-      <p class="tier-note">${copy.note}</p>
-    </button>`;
-  }).join("");
-  $("tierGrid").querySelectorAll(".tier").forEach(b=>b.onclick=()=>{ guide.tier=b.dataset.tier; renderResult(); });
-  updatePlanNumbers();
-}
-function updatePlanNumbers(){
-  const ranges=currentRanges();
-  const rg = guide.tier==="top" ? ranges.top : ranges.mid;
-  const months=whenMonths();
-  const have=Math.max(0, num($("cHave"))) + Math.max(0, num($("cGifts")));
-  // conservative: 0% yield; goal uses range midpoint after modest growth already applied
-  const goal=midpoint(rg[0], rg[1]);
-  const need=Math.max(goal-have,0);
-  const monthly = months? Math.ceil(need/months) : 0;
-  const pct=Math.max(0,Math.min(100, Math.round(have/Math.max(goal,1)*100)));
-  const circ=2*Math.PI*72;
-  $("rMonthly").textContent = need===0 ? "$0 / month" : `${money(monthly)} / month`;
-  $("rDateLine").textContent = need===0
-    ? "You already cover this illustrative midpoint."
-    : `Ready around ${monthName(months)} · ${dur(months)}${guide.when==="unsure"?" (our calm default)":""}`;
-  $("rTotalLine").textContent = `Toward about ${rangeMoney(rg[0],rg[1])} · estimates, not quotes`;
-  $("rRingPct").textContent = pct+"%";
-  $("rRing").setAttribute("stroke-dashoffset", (circ*(1-pct/100)).toFixed(1));
-}
-function chartSVG(goal,have,perMonth,i,n, light){
-  const W=300,H=100,pad=6; let b=have; const pts=[[0,b]];
-  for(let k=1;k<=n;k++){b=b*(1+i)+perMonth;pts.push([k,Math.min(b,Math.max(goal,1)*1.02)]);}
-  const top=Math.max(goal,1), x=k=>pad+(W-2*pad)*k/Math.max(n,1), y=v=>H-pad-(H-2*pad)*v/top;
-  const line=pts.map((p,j)=>(j?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
-  const stroke = light ? "rgba(255,249,243,.9)" : "currentColor";
-  return `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Savings grow over ${n} months">
-    <path d="${line}" fill="none" stroke="${stroke}" stroke-width="2.2"/></svg>`;
-}
+$("chatBack").addEventListener("click",e=>{e.stopPropagation();engaged=true;turn(step-1);});
 
-$("toCity").onclick=()=>setGuideStep(2);
-$("backProc").onclick=()=>setGuideStep(1);
-$("toWhen").onclick=()=>setGuideStep(3);
-$("backCity").onclick=()=>setGuideStep(2);
-$("toResult").onclick=()=>setGuideStep(4);
-$("backWhen").onclick=()=>setGuideStep(3);
-$("toggleHeadstart").onclick=()=>{
-  const box=$("headstartBox");
-  box.hidden=!box.hidden;
-  $("toggleHeadstart").textContent = box.hidden ? "+ Add a head start (optional)" : "Hide head start";
-};
-["cHave","cGifts"].forEach(id=>$(id).addEventListener("input",()=>{ if(guide.step===4) updatePlanNumbers(); }));
-["cHave","cGifts"].forEach(id=>$(id).addEventListener("blur",()=>{const v=num($(id)); $(id).value=v? v.toLocaleString("en-US"):"0";}));
-
-$("calcStart").onclick=()=>{
-  const ranges=currentRanges();
-  const rg = guide.tier==="top" ? ranges.top : ranges.mid;
-  const months=whenMonths();
-  const have=Math.max(0,num($("cHave")))+Math.max(0,num($("cGifts")));
-  const goal=midpoint(rg[0],rg[1]);
-  const cityKey = guide.city==="nyc"?"ny":(guide.city==="other"?"us":guide.city);
-  const pickMap={face:"face",bleph:"bleph",rhino:"rhino",laser:"laser"};
-  const tid=pickMap[guide.proc];
-  T.forEach(t=>t.q=0); const row=T.find(t=>t.id===tid); if(row) row.q=1;
-  city=cityKey;
-  document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.city===city?"true":"false"));
-  $("months").value=Math.min(36,Math.max(3,months));
-  state.plan=currentPlanFromUI();
-  state.plan.goal=goal;
-  state.plan.months=Math.min(36,Math.max(3,months));
-  state.plan.label=`${PROCS.find(p=>p.k===guide.proc).nm} · ${guide.tier==="top"?"top-tier":"mid-tier"} · ${CITIES.find(c=>c.k===guide.city).nm}`;
-  state.plan.range=rg;
-  state.plan.headstart=have;
-  state.plan.guide={...guide};
-  saveState(state); refreshPlanSnapshot(); toast("Plan ready — one name and you’re in."); location.hash="account";
-};
-renderGuideChoices();
-setGuideStep(1, {scroll:false});
-
-/* ---------- gifting ---------- */
-const GDES=[
-  {bg:"linear-gradient(145deg,#FFF9F3,#F5E6CF)",fg:"#1E3140"},
-  {bg:"linear-gradient(145deg,#F7E8DA,#EFD3C4)",fg:"#1E3140"},
-  {bg:"#C9A46C",fg:"#1E3140"},
-  {bg:"linear-gradient(135deg,#1E3140,#2A4038)",fg:"#FFF9F3"}
-];
-let gDes=0;
-function renderGift(){
-  const raw=num($("gAmt"));
-  const amt=Math.min(Math.max(raw||0,0),500), to=$("gTo").value.trim()||"her";
-  const pay=document.querySelector("#gPay input:checked").value, fee=pay==="credit"? Math.round(amt*3)/100 : 0;
-  $("gAmts").innerHTML=[50,100,150,250,500].map(a=>`<button type="button" aria-pressed="${a===amt}" data-a="${a}">$${a}</button>`).join("");
-  $("gAmts").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("gAmt").value=b.dataset.a;renderGift();});
-  $("gDesigns").innerHTML=GDES.map((d,k)=>`<button type="button" aria-pressed="${k===gDes}" aria-label="Design ${k+1}" data-k="${k}" style="background:${d.bg}"></button>`).join("");
-  $("gDesigns").querySelectorAll("button").forEach(b=>b.onclick=()=>{gDes=+b.dataset.k;renderGift();});
-  const d=GDES[gDes], c=$("gCard"); c.style.background=d.bg; c.style.color=d.fg;
-  $("gFor").style.color = d.fg === "#FFF9F3" ? "#E2C48A" : "#8A6A3A";
-  $("gFor").textContent="For "+to; $("gCA").textContent=money(amt);
-  $("gCT").textContent="toward "+$("gToward").value.replace(/^her /,to==="her"?"her ":to+"'s ");
-  $("gCM").textContent=$("gMsg").value? "“"+$("gMsg").value+"”" : "";
-  $("gT1").textContent=money(amt); $("gT2").textContent=fee? "$"+fee.toFixed(2) : "$0"; $("gT3").textContent="$"+(amt+fee).toFixed(2);
-  $("gCreditNote").hidden=pay!=="credit";
-  $("gGrow").innerHTML=[3,6,12].map(m=>`<div style="display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid var(--line)"><span>After ${m} months @ 0% (conservative)</span><span>${money(amt)}</span></div>`).join("");
-  $("gP1").textContent=`“${to==="her"?"Someone":"A friend"} sent you ${money(amt)}”`;
+// US mobile to +1XXXXXXXXXX; other countries need a leading +. Returns "" if it doesn't look like a phone number.
+function toPhone(v){
+  const d=v.replace(/[^\d+]/g,"");
+  if(/^\+\d{10,15}$/.test(d)) return d;
+  const n=d.replace(/\D/g,"");
+  if(n.length===10) return "+1"+n;
+  if(n.length===11&&n[0]==="1") return "+"+n;
+  return "";
 }
-["gAmt","gTo","gMsg","gToward"].forEach(id=>$(id).addEventListener("input",renderGift));
-$("gPay").addEventListener("change",renderGift);
-$("gAmt").addEventListener("blur",()=>{const v=Math.min(Math.max(num($("gAmt"))||25,25),500);$("gAmt").value=v;renderGift();});
-$("gSend").onclick=()=>{
-  const amt=Math.min(Math.max(num($("gAmt"))||25,25),500);
-  $("gAmt").value=amt;
-  const to=$("gTo").value.trim()||"her";
-  if(state.account && to.toLowerCase()===state.account.name.toLowerCase()){
-    state.account.balance=Math.round((state.account.balance+amt)*100)/100;
-    state.account.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Gift", amt},...(state.account.txs||[])];
-    saveState(state);
-    $("gSent").textContent=`Demo gift of ${money(amt)} added to ${state.account.name}'s fund. Nothing was charged.`;
-    toast(`Gift applied to ${state.account.name}'s demo fund.`);
-    renderDashboard();
-  } else {
-    $("gSent").textContent=`Demo only: gift of ${money(amt)} for ${to} is ready to claim. Open a fund named "${to}" (or match the name) to apply it. Nothing was charged.`;
-    state.pendingGift={amt, to, toward:$("gToward").value, msg:$("gMsg").value}; saveState(state);
-    toast("Gift saved in this browser. Open a fund to claim it.");
-  }
-  renderGift();
-};
-renderGift();
-
-function claimPendingGift(){
-  if(!state.account || !state.pendingGift) return;
-  const g=state.pendingGift;
-  if(g.to && g.to.toLowerCase()!==state.account.name.toLowerCase()) return;
-  state.account.balance=Math.round((state.account.balance+g.amt)*100)/100;
-  state.account.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Gift", amt:g.amt},...(state.account.txs||[])];
-  toast(`Claimed ${money(g.amt)} gift.`);
-  state.pendingGift=null; saveState(state);
-}
-
-/* ---------- signup ---------- */
-$("signupForm").addEventListener("submit",e=>{
+$("phone").addEventListener("input",()=>{ $("smsWrap").hidden=!$("phone").value.trim(); });
+// Sign-up: the plan she built goes with her email.
+function showJoined(){ $("signup").hidden=true; $("joined").hidden=false; const st=$("steps").children; st[1].className="ok"; st[2].className="now"; }
+if(localStorage.getItem(JOINED_KEY)) showJoined();
+$("signup").addEventListener("submit",async e=>{
   e.preventDefault();
-  const email=$("signupEmail").value.trim();
-  if(!email || !email.includes("@")){ $("signupNote").textContent="Enter a valid email."; return; }
-  $("signupNote").textContent="Saved locally for this preview — no email was sent.";
-  $("signupEmail").value="";
-  toast("Email captured in this browser only.");
+  const status=$("status"), btn=$("signupBtn"), email=$("email").value.trim();
+  const say=(msg,state)=>{status.textContent=msg;status.dataset.state=state||"";};
+  if($("company").value){ showJoined(); return; } // bot
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("Enter a real email so we can reach you.","error"); return; }
+  const phone=toPhone($("phone").value);
+  if($("phone").value.trim() && !phone){ say("Check your mobile number, or leave it blank.","error"); return; }
+  if(phone && !$("smsOk").checked){ say("Tick the box so we can text you, or leave your number blank.","error"); return; }
+  btn.disabled=true; btn.textContent="Saving…"; say("");
+  const b=bill();
+  try{
+    // Tag only what she actually answered, so the example plan never counts as demand.
+    const fd=new FormData(), tags=[KIT_TAGS.source];
+    fd.append("email_address",email);
+    if(phone){ fd.append("fields[phone]",phone); fd.append("fields[sms_consent]",`yes ${new Date().toISOString()} ${location.href}`); tags.push(KIT_TAGS.sms); }
+    if(picked.has(1)) tags.push(KIT_TAGS.proc[plan.proc]);
+    if(picked.has(2)){ tags.push(KIT_TAGS.city[plan.city]); fd.append("fields[city]",name(CITIES,plan.city)); }
+    if(picked.has(3)) fd.append("fields[timing]",plan.when+" months");
+    if(picked.has(4)) fd.append("fields[surgeon]",name(TIERS,plan.tier));
+    if(picked.has(1)&&picked.has(2)){
+      tags.push(amountTag(b.total));
+      fd.append("fields[plan_total]",b.total);
+      fd.append("fields[plan_monthly]",Math.round(b.total/plan.when));
+    }
+    tags.forEach(t=>fd.append("tags[]",t));
+    const res=await fetch(KIT_FORM,{method:"POST",body:fd,headers:{"Accept":"application/json"}});
+    const data=await res.json().catch(()=>null);
+    if(data&&data.status==="quarantined"&&data.url){ // Kit's spam guard: she finishes one quick check on Kit's page
+      status.innerHTML=`One quick check to finish: <a href="${data.url}" target="_blank" rel="noopener">confirm you&rsquo;re human</a>.`;
+      btn.disabled=false; btn.textContent="Save my plan"; return;
+    }
+    if(!res.ok||!data||data.status!=="success") throw new Error((data&&data.errors&&data.errors.join(", "))||"");
+    localStorage.setItem(JOINED_KEY,"1");
+    track("signup",{procedure:picked.has(1)?name(PROCS,plan.proc):"none",answered:picked.size});
+    showJoined();
+    $("robinSay").textContent="You're on my list. I'll write the moment your Face Fund can open.";
+  }catch(err){
+    say(err.message?`We couldn't save that: ${err.message}`:"Something went wrong. Try again in a moment.","error");
+    btn.disabled=false; btn.textContent="Save my plan";
+  }
 });
 
-/* ---------- routing ---------- */
-const views=["home","calc","gift","plan","account","dashboard","providers"];
-const homeSections=new Set(["why","how","robin","banking","testimonials","faq"]);
-function route(){
-  const hash=location.hash.slice(1) || "home";
-  let v = views.includes(hash) ? hash : "home";
-  // calc is embedded on home; deep link scrolls there
-  if(hash==="calc"){ v="home"; }
-  if(homeSections.has(hash)) v="home";
-  document.querySelectorAll("[data-view]").forEach(d=>d.hidden=d.dataset.view!==v);
-  paintDemoNav(hash==="calc"?"calc":v);
-  document.querySelectorAll(".nav-desktop a, .nav-panel a").forEach(a=>{
-    const href=a.getAttribute("href")||"";
-    if(href==="#"+hash || (v==="home" && href==="#home" && (hash==="home"||hash===""))) a.setAttribute("aria-current","page");
-    else a.removeAttribute("aria-current");
-  });
-  if(v==="account") refreshPlanSnapshot();
-  if(v==="dashboard"){ claimPendingGift(); renderDashboard(); }
-  if(v==="plan" && state.plan && state.plan.items) applyPlanToUI(state.plan);
-  if(v==="home"){
-    window.scrollTo(0,0);
-    const el = document.getElementById(hash);
-    if(el && hash!=="home") setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),40);
-  } else {
-    window.scrollTo(0,0);
-  }
+render(); turn(1);
+
+// Robin's plot twist plays in when she scrolls to it.
+if(!still() && "IntersectionObserver" in window){
+  const tw=$("twist"); tw.classList.add("hide");
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ tw.classList.remove("hide"); track("twist-seen"); o.disconnect(); } }),{threshold:.5}).observe(tw);
 }
-addEventListener("hashchange",route);
-if(state.account) $("acctName").value=state.account.name||"";
-if(state.plan) applyPlanToUI(state.plan);
-else { renderTreatments(); calcPlan(); }
-refreshPlanSnapshot();
-renderProv("all","provGrid");
-renderProv("all","provGrid2");
-renderDashboard();
-route();
-
-
-/* Luxury motion + sticky header polish */
-(function(){
-  const header=document.querySelector('.site-header');
-  const onScroll=()=>{
-    if(!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY>8);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, {passive:true});
-
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const els=[...document.querySelectorAll('.reveal')];
-  if(reduce){ els.forEach(el=>el.classList.add('in')); return; }
-  if(!('IntersectionObserver' in window)){ els.forEach(el=>el.classList.add('in')); return; }
-  const io=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
-  els.forEach(el=>io.observe(el));
-  // hero copy visible immediately
-  const hero=document.querySelector('.hero .reveal, .hero-grid > div');
-  if(hero) hero.classList.add('in');
-})();
-
 </script>
 </body>
 </html>
